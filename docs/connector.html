@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Connector Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Connector</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero Section -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400 mr-4">
+ <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+ </div>
+ <div>
+ <h1 class="text-4xl font-bold text-white">Noundry.Connector</h1>
+ <p class="text-lg text-zinc-400">Strongly-Typed API Client Library built on Refit</p>
+ </div>
+ </div>
+ <p class="text-zinc-500 mb-6 max-w-3xl">
+ A powerful, flexible API connector library that provides strongly-typed HTTP clients with automatic authentication, smart caching, rate limiting, request deduplication, automatic pagination, and OpenTelemetry integration. Supports Token, API Key, Basic, and full OAuth 2.0 authentication flows.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 inline-block">
+ <pre><code>dotnet add package Noundry.Connector</code></pre>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Feature Grid -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Multi-Auth Support</h3>
+ <p class="text-sm text-zinc-400">Token, API Key, Basic Auth, and full OAuth 2.0 (Client Credentials, Auth Code + PKCE, Device Code, Password).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Smart Caching</h3>
+ <p class="text-sm text-zinc-400">ETag and Last-Modified validation, configurable expiration, LRU eviction, and automatic invalidation on mutations.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Rate Limiting</h3>
+ <p class="text-sm text-zinc-400">Token bucket algorithm with sliding window, 429 retry handling, concurrent request limits, and per-endpoint configuration.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Automatic Pagination</h3>
+ <p class="text-sm text-zinc-400">Page-based, offset, cursor, and Link header pagination styles with IAsyncEnumerable streaming.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Request Deduplication</h3>
+ <p class="text-sm text-zinc-400">Identical in-flight requests share a single HTTP call. Reduces duplicate API calls automatically.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">OpenTelemetry</h3>
+ <p class="text-sm text-zinc-400">Built-in metrics (request duration, response size, status codes) and distributed tracing with W3C propagation.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Define a Refit Interface</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Refit</span>;
+
+<span class="text-purple-400">public interface</span> <span class="text-yellow-400">IMyApi</span>
+{
+ [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users"</span>)]
+ Task&lt;<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">User</span>&gt;&gt; <span class="text-green-400">GetUsersAsync</span>(<span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">ct</span> = <span class="text-purple-400">default</span>);
+
+ [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users/{id}"</span>)]
+ Task&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-green-400">GetUserAsync</span>(<span class="text-purple-400">int</span> <span class="text-blue-400">id</span>, <span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">ct</span> = <span class="text-purple-400">default</span>);
+
+ [<span class="text-yellow-400">Post</span>(<span class="text-orange-400">"/users"</span>)]
+ Task&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-green-400">CreateUserAsync</span>([<span class="text-yellow-400">Body</span>] <span class="text-yellow-400">User</span> <span class="text-blue-400">user</span>, <span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">ct</span> = <span class="text-purple-400">default</span>);
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Register Services</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Connector.Extensions</span>;
+
+<span class="text-zinc-500">// Add authentication</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTokenAuthentication</span>(<span class="text-orange-400">"your-api-token"</span>);
+
+<span class="text-zinc-500">// Register the API client</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddConnector</span>&lt;<span class="text-yellow-400">IMyApi</span>&gt;(<span class="text-blue-400">options</span> =>
+{
+ <span class="text-blue-400">options</span>.BaseUrl = <span class="text-orange-400">"https://api.example.com"</span>;
+ <span class="text-blue-400">options</span>.MaxRetries = <span class="text-orange-400">3</span>;
+ <span class="text-blue-400">options</span>.UseExponentialBackoff = <span class="text-purple-400">true</span>;
+});</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">3. Inject and Use</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">UserService</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IMyApi</span> <span class="text-blue-400">_api</span>;
+ <span class="text-purple-400">public</span> <span class="text-green-400">UserService</span>(<span class="text-yellow-400">IMyApi</span> <span class="text-blue-400">api</span>) => <span class="text-blue-400">_api</span> = <span class="text-blue-400">api</span>;
+
+ <span class="text-purple-400">public async</span> Task&lt;<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">User</span>&gt;&gt; <span class="text-green-400">GetActiveUsersAsync</span>()
+ {
+ <span class="text-purple-400">var</span> <span class="text-blue-400">users</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_api</span>.<span class="text-green-400">GetUsersAsync</span>();
+ <span class="text-purple-400">return</span> <span class="text-blue-400">users</span>.<span class="text-green-400">Where</span>(u => u.IsActive).<span class="text-green-400">ToList</span>();
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Authentication -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Authentication Providers</h2>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">// Bearer Token</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTokenAuthentication</span>(<span class="text-orange-400">"your-bearer-token"</span>);
+
+<span class="text-zinc-500">// API Key (header or query parameter)</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddApiKeyAuthentication</span>(<span class="text-orange-400">"your-api-key"</span>);
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddApiKeyAuthentication</span>(<span class="text-orange-400">"your-key"</span>, <span class="text-orange-400">"api_key"</span>, <span class="text-yellow-400">ApiKeyLocation</span>.QueryParameter);
+
+<span class="text-zinc-500">// Basic Auth</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddBasicAuthentication</span>(<span class="text-orange-400">"username"</span>, <span class="text-orange-400">"password"</span>);
+
+<span class="text-zinc-500">// OAuth 2.0 Client Credentials</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddOAuthAuthentication</span>(<span class="text-blue-400">oauth</span> =>
+{
+ <span class="text-blue-400">oauth</span>.ClientId = <span class="text-orange-400">"client-id"</span>;
+ <span class="text-blue-400">oauth</span>.ClientSecret = <span class="text-orange-400">"client-secret"</span>;
+ <span class="text-blue-400">oauth</span>.TokenEndpoint = <span class="text-orange-400">"https://auth.example.com/oauth/token"</span>;
+ <span class="text-blue-400">oauth</span>.Scope = <span class="text-orange-400">"api:read api:write"</span>;
+ <span class="text-blue-400">oauth</span>.GrantType = <span class="text-orange-400">"client_credentials"</span>;
+});</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">OAuth 2.0 Authorization Code with PKCE</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">config</span> = <span class="text-yellow-400">OAuthConfiguration</span>.<span class="text-green-400">ForAuthorizationCode</span>(
+ clientId: <span class="text-orange-400">"my-client"</span>,
+ authorizationEndpoint: <span class="text-orange-400">"https://auth.example.com/authorize"</span>,
+ tokenEndpoint: <span class="text-orange-400">"https://auth.example.com/token"</span>,
+ redirectUri: <span class="text-orange-400">"https://myapp.com/callback"</span>,
+ scope: <span class="text-orange-400">"openid profile"</span>,
+ usePkce: <span class="text-purple-400">true</span>);
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">provider</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">OAuthAuthenticationProvider</span>(<span class="text-blue-400">httpClient</span>, <span class="text-blue-400">config</span>);
+
+<span class="text-zinc-500">// Step 1: Redirect user</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">authUrl</span> = <span class="text-blue-400">provider</span>.<span class="text-green-400">GetAuthorizationUrl</span>();
+
+<span class="text-zinc-500">// Step 2: Exchange code for token</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">token</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">provider</span>.<span class="text-green-400">ExchangeCodeForTokenAsync</span>(<span class="text-blue-400">code</span>, <span class="text-blue-400">state</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- ConnectorOptions -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Configuration Options</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-blue-400">services</span>.<span class="text-green-400">AddConnector</span>&lt;<span class="text-yellow-400">IMyApi</span>&gt;(<span class="text-blue-400">options</span> =>
+{
+ <span class="text-blue-400">options</span>.BaseUrl = <span class="text-orange-400">"https://api.example.com"</span>;
+ <span class="text-blue-400">options</span>.Timeout = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">30</span>);
+
+ <span class="text-zinc-500">// Retry Policy (Polly)</span>
+ <span class="text-blue-400">options</span>.MaxRetries = <span class="text-orange-400">3</span>; <span class="text-zinc-500">// 0 = disabled</span>
+ <span class="text-blue-400">options</span>.RetryDelay = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">1</span>);
+ <span class="text-blue-400">options</span>.UseExponentialBackoff = <span class="text-purple-400">true</span>; <span class="text-zinc-500">// 2^n + RetryDelay</span>
+
+ <span class="text-zinc-500">// Circuit Breaker</span>
+ <span class="text-blue-400">options</span>.EnableCircuitBreaker = <span class="text-purple-400">true</span>;
+ <span class="text-blue-400">options</span>.CircuitBreakerThreshold = <span class="text-orange-400">5</span>; <span class="text-zinc-500">// Failures before open</span>
+ <span class="text-blue-400">options</span>.CircuitBreakerDuration = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">30</span>);
+
+ <span class="text-zinc-500">// Custom headers</span>
+ <span class="text-blue-400">options</span>.DefaultHeaders[<span class="text-orange-400">"X-Custom"</span>] = <span class="text-orange-400">"value"</span>;
+});</code></pre>
+ </div>
+ </div>
+
+ <!-- HTTP Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">HTTP Feature Handlers</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-blue-400">services</span>.<span class="text-green-400">AddHttpClient</span>&lt;<span class="text-yellow-400">IMyApi</span>&gt;()
+ .<span class="text-green-400">AddConnectorFeatures</span>(<span class="text-blue-400">options</span> =>
+ {
+ <span class="text-blue-400">options</span>.EnableCaching = <span class="text-purple-400">true</span>;
+ <span class="text-blue-400">options</span>.EnableRateLimiting = <span class="text-purple-400">true</span>;
+ <span class="text-blue-400">options</span>.EnableDeduplication = <span class="text-purple-400">true</span>;
+ <span class="text-blue-400">options</span>.EnableTelemetry = <span class="text-purple-400">true</span>;
+
+ <span class="text-blue-400">options</span>.ConfigureCaching = <span class="text-blue-400">cache</span> =>
+ {
+ <span class="text-blue-400">cache</span>.UseETag = <span class="text-purple-400">true</span>;
+ <span class="text-blue-400">cache</span>.DefaultExpiration = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromMinutes</span>(<span class="text-orange-400">5</span>);
+ <span class="text-blue-400">cache</span>.MaxCacheSize = <span class="text-orange-400">500</span>;
+ };
+
+ <span class="text-blue-400">options</span>.ConfigureRateLimiting = <span class="text-blue-400">rate</span> =>
+ {
+ <span class="text-blue-400">rate</span>.MaxRequestsPerSecond = <span class="text-orange-400">10</span>;
+ <span class="text-blue-400">rate</span>.MaxConcurrentRequests = <span class="text-orange-400">5</span>;
+ <span class="text-blue-400">rate</span>.RespectRetryAfterHeader = <span class="text-purple-400">true</span>;
+ };
+ });</code></pre>
+ </div>
+ </div>
+
+ <!-- Automatic Pagination -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Automatic Pagination</h2>
+ <p class="text-zinc-500 mb-4">Transparently fetch all pages using IAsyncEnumerable. Supports Page-based, Offset-based, Cursor-based, and Link Header styles.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Connector.Pagination</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">client</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">PaginatedClient</span>(<span class="text-blue-400">httpClient</span>);
+
+<span class="text-zinc-500">// GitHub-style Link header pagination</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">allRepos</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">client</span>
+ .<span class="text-green-400">GetAllWithLinkHeaderAsync</span>&lt;<span class="text-yellow-400">Repository</span>&gt;(<span class="text-orange-400">"/users/octocat/repos"</span>)
+ .<span class="text-green-400">ToListAsync</span>();
+
+<span class="text-zinc-500">// Cursor-based pagination (Slack, Twitter style)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">messages</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">client</span>
+ .<span class="text-green-400">GetAllWithCursorAsync</span>&lt;<span class="text-yellow-400">Message</span>&gt;(
+ <span class="text-orange-400">"/conversations.history"</span>,
+ cursorParam: <span class="text-orange-400">"cursor"</span>,
+ nextCursorPath: <span class="text-orange-400">"$.response_metadata.next_cursor"</span>)
+ .<span class="text-green-400">TakeAsync</span>(<span class="text-orange-400">100</span>)
+ .<span class="text-green-400">ToListAsync</span>();
+
+<span class="text-zinc-500">// Batch processing</span>
+<span class="text-purple-400">await foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">batch</span> <span class="text-purple-400">in</span> <span class="text-blue-400">client</span>.<span class="text-green-400">GetAllAsync</span>&lt;<span class="text-yellow-400">Order</span>&gt;(<span class="text-orange-400">"/orders"</span>).<span class="text-green-400">BatchAsync</span>(<span class="text-orange-400">100</span>))
+{
+ <span class="text-purple-400">await</span> <span class="text-green-400">ProcessBatchAsync</span>(<span class="text-blue-400">batch</span>);
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Request Deduplication -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Request Deduplication</h2>
+ <p class="text-zinc-500 mb-4">Identical in-flight GET requests automatically share a single HTTP call:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">task1</span> = <span class="text-blue-400">api</span>.<span class="text-green-400">GetUserAsync</span>(<span class="text-orange-400">1</span>); <span class="text-zinc-500">// Makes HTTP request</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">task2</span> = <span class="text-blue-400">api</span>.<span class="text-green-400">GetUserAsync</span>(<span class="text-orange-400">1</span>); <span class="text-zinc-500">// Joins task1</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">task3</span> = <span class="text-blue-400">api</span>.<span class="text-green-400">GetUserAsync</span>(<span class="text-orange-400">1</span>); <span class="text-zinc-500">// Joins task1</span>
+<span class="text-purple-400">await</span> <span class="text-yellow-400">Task</span>.<span class="text-green-400">WhenAll</span>(<span class="text-blue-400">task1</span>, <span class="text-blue-400">task2</span>, <span class="text-blue-400">task3</span>);
+<span class="text-zinc-500">// Only ONE HTTP request was made, all three get the same result</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Exception Hierarchy -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Exception Hierarchy</h2>
+ <div class="space-y-2">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>ConnectorException</code></h3>
+ <p class="text-sm text-zinc-400">Base exception for all Connector errors.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 ml-4">
+ <h3 class="font-semibold text-white mb-1"><code>AuthenticationException</code></h3>
+ <p class="text-sm text-zinc-400">Authentication failures (invalid token, expired credentials).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 ml-4">
+ <h3 class="font-semibold text-white mb-1"><code>HttpException</code></h3>
+ <p class="text-sm text-zinc-400">HTTP errors with StatusCode and ResponseContent properties.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 ml-4">
+ <h3 class="font-semibold text-white mb-1"><code>ValidationException</code></h3>
+ <p class="text-sm text-zinc-400">Validation errors with field-level error details.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 ml-4">
+ <h3 class="font-semibold text-white mb-1"><code>ConfigurationException</code></h3>
+ <p class="text-sm text-zinc-400">Configuration errors (missing base URL, invalid options).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>RateLimitExceededException</code></h3>
+ <p class="text-sm text-zinc-400">Queue full or timeout waiting for a rate limit slot.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- CLI Generator -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CLI Code Generator</h2>
+ <p class="text-zinc-500 mb-4">Automatically generate strongly-typed API clients from any REST API:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># Install the generator</span>
+dotnet tool install -g Noundry.Connector.Cli
+
+<span class="text-zinc-500"># Generate a complete API client (interactive wizard)</span>
+connector-gen generate
+
+<span class="text-zinc-500"># The wizard guides you through:</span>
+<span class="text-zinc-500"># 1. API base URL and connectivity check</span>
+<span class="text-zinc-500"># 2. Authentication method selection</span>
+<span class="text-zinc-500"># 3. Endpoint discovery (OpenAPI)</span>
+<span class="text-zinc-500"># 4. Model generation from JSON responses</span>
+<span class="text-zinc-500"># 5. Output: Models, Refit interfaces, DI extensions</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Real-World Example -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Real-World Example: GitHub API Client</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>[<span class="text-yellow-400">Headers</span>(<span class="text-orange-400">"User-Agent: MyApp/1.0"</span>, <span class="text-orange-400">"Accept: application/vnd.github.v3+json"</span>)]
+<span class="text-purple-400">public interface</span> <span class="text-yellow-400">IGitHubApi</span>
+{
+ [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users/{username}"</span>)]
+ Task&lt;<span class="text-yellow-400">GitHubUser</span>&gt; <span class="text-green-400">GetUserAsync</span>(<span class="text-purple-400">string</span> <span class="text-blue-400">username</span>, <span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">ct</span> = <span class="text-purple-400">default</span>);
+
+ [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users/{username}/repos"</span>)]
+ Task&lt;<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">GitHubRepository</span>&gt;&gt; <span class="text-green-400">GetUserReposAsync</span>(
+ <span class="text-purple-400">string</span> <span class="text-blue-400">username</span>,
+ [<span class="text-yellow-400">Query</span>] <span class="text-purple-400">string</span>? <span class="text-blue-400">sort</span> = <span class="text-purple-400">null</span>,
+ [<span class="text-yellow-400">Query</span>(<span class="text-orange-400">"per_page"</span>)] <span class="text-purple-400">int</span> <span class="text-blue-400">pageSize</span> = <span class="text-orange-400">30</span>,
+ <span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">ct</span> = <span class="text-purple-400">default</span>);
+}
+
+<span class="text-zinc-500">// Registration with all features</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTokenAuthentication</span>(<span class="text-yellow-400">Environment</span>.<span class="text-green-400">GetEnvironmentVariable</span>(<span class="text-orange-400">"GITHUB_TOKEN"</span>)!);
+
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddConnector</span>&lt;<span class="text-yellow-400">IGitHubApi</span>&gt;(<span class="text-blue-400">options</span> =>
+{
+ <span class="text-blue-400">options</span>.BaseUrl = <span class="text-orange-400">"https://api.github.com"</span>;
+ <span class="text-blue-400">options</span>.MaxRetries = <span class="text-orange-400">3</span>;
+ <span class="text-blue-400">options</span>.EnableCircuitBreaker = <span class="text-purple-400">true</span>;
+});</code></pre>
+ </div>
+ </div>
+
+ <!-- Related Packages -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Related Packages</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <a href="tuxedo.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Tuxedo</h3>
+ <p class="text-sm text-zinc-400">Core ORM for database access with CRUD, query builder, and bulk operations.</p>
+ </a>
+ <a href="bowtie.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Bowtie</h3>
+ <p class="text-sm text-zinc-400">Attribute-based database migrations for Tuxedo models.</p>
+ </a>
+ <a href="slurp.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Slurp</h3>
+ <p class="text-sm text-zinc-400">High-performance CSV-to-database ingestion tool.</p>
+ </a>
+ <a href="cufflink.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Cufflink</h3>
+ <p class="text-sm text-zinc-400">Fake data generation for testing and database seeding.</p>
+ </a>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

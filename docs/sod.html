@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Sod Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Sod</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Sod</h1>
+ <p class="text-xl text-zinc-400 mb-6">Schema-first validation library for .NET inspired by <a href="https://github.com/colinhacks/zod" class="text-indigo-400 hover:underline" target="_blank">Zod</a>. Build immutable, composable validation schemas with a fluent API. Parse data with detailed error messages and type-safe results.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-500/10 text-purple-800">.NET 8.0+</span>
+ <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-white/[0.05] text-zinc-200">Zero Dependencies</span>
+ <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-emerald-500/10 text-emerald-400">MIT License</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Sod</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <p class="text-zinc-400 mb-4">Define schemas using the <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">Sod</code> static factory, then parse data to get a strongly-typed result with success/failure and error messages.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Sod</span>;
+
+<span class="text-zinc-500">// Define a schema</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">emailSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Email</span>().<span class="text-green-400">Max</span>(<span class="text-orange-400">255</span>).<span class="text-green-400">ToLowerCase</span>();
+
+<span class="text-zinc-500">// Parse and validate</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-blue-400">emailSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-orange-400">"John@Example.COM"</span>);
+
+<span class="text-purple-400">if</span> (<span class="text-blue-400">result</span>.Success)
+{
+ <span class="text-zinc-500">// result.Data = "john@example.com" (validated + transformed)</span>
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-blue-400">result</span>.Data);
+}
+<span class="text-purple-400">else</span>
+{
+ <span class="text-zinc-500">// result.Errors contains detailed validation messages</span>
+ <span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">error</span> <span class="text-purple-400">in</span> <span class="text-blue-400">result</span>.Errors)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-blue-400">error</span>);
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Core Concepts -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core Concepts</h2>
+ <div class="grid md:grid-cols-2 gap-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Immutable Schemas</h4>
+ <p class="text-zinc-400 text-sm">All schemas follow an immutable, fluent builder pattern. Define once, reuse everywhere.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Result Pattern</h4>
+ <p class="text-zinc-400 text-sm"><code class="bg-white/[0.05] px-1 rounded text-sm">SodResult&lt;T&gt;</code> returns Success, Data, and Errors -- no exceptions in normal flow.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Type Coercion</h4>
+ <p class="text-zinc-400 text-sm">Use <code class="bg-white/[0.05] px-1 rounded text-sm">Sod.Coerce.*</code> to automatically convert string inputs from HTTP/JSON to typed values.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Composable</h4>
+ <p class="text-zinc-400 text-sm">Nest schemas inside objects, arrays, unions, and transforms for complex data structures.</p>
+ </div>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Parsing Methods</h3>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Method</th>
+ <th class="px-4 py-3 font-semibold text-white">Returns</th>
+ <th class="px-4 py-3 font-semibold text-white">Throws</th>
+ <th class="px-4 py-3 font-semibold text-white">Use Case</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">Parse(input)</td>
+ <td class="px-4 py-2 font-mono text-sm">SodResult&lt;T&gt;</td>
+ <td class="px-4 py-2 text-zinc-400">No</td>
+ <td class="px-4 py-2 text-zinc-400">Standard parsing</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">SafeParse(input)</td>
+ <td class="px-4 py-2 font-mono text-sm">SodResult&lt;T&gt;</td>
+ <td class="px-4 py-2 text-zinc-400">No</td>
+ <td class="px-4 py-2 text-zinc-400">Catches all exceptions</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">ParseOrThrow(input)</td>
+ <td class="px-4 py-2 font-mono text-sm">T</td>
+ <td class="px-4 py-2 font-mono text-sm text-red-400">SodValidationException</td>
+ <td class="px-4 py-2 text-zinc-400">Exception-based flow</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Primitive Schemas -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Primitive Schemas</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Sod.String()</h3>
+ <p class="text-zinc-400 mb-3">Validates and transforms string values with length, format, and content constraints.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">// Length constraints</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">3</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">100</span>)
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Length</span>(<span class="text-orange-400">8</span>) <span class="text-zinc-500">// Exact length</span>
+
+<span class="text-zinc-500">// Format validators</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Email</span>() <span class="text-zinc-500">// Valid email</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Url</span>() <span class="text-zinc-500">// Valid HTTP/HTTPS URL</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Uuid</span>() <span class="text-zinc-500">// Valid UUID/GUID</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Ip</span>() <span class="text-zinc-500">// Valid IP address</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Regex</span>(<span class="text-orange-400">@"^\d{3}-\d{4}$"</span>) <span class="text-zinc-500">// Custom regex</span>
+
+<span class="text-zinc-500">// Content validators</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">StartsWith</span>(<span class="text-orange-400">"https"</span>)
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">EndsWith</span>(<span class="text-orange-400">".com"</span>)
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Contains</span>(<span class="text-orange-400">"@"</span>)
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">NonEmpty</span>()
+
+<span class="text-zinc-500">// Transformers (modify the value)</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Trim</span>().<span class="text-green-400">ToLowerCase</span>()
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">ToUpperCase</span>()</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Sod.Number() / Sod.Float() / Sod.Decimal()</h3>
+ <p class="text-zinc-400 mb-3">Numeric validation with range, sign, and divisibility constraints.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">// Integer</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">ageSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">0</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">150</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">qtySchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Positive</span>().<span class="text-green-400">MultipleOf</span>(<span class="text-orange-400">1</span>);
+
+<span class="text-zinc-500">// Decimal (currency)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">priceSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Decimal</span>()
+ .<span class="text-green-400">NonNegative</span>()
+ .<span class="text-green-400">MultipleOf</span>(<span class="text-orange-400">0.01m</span>); <span class="text-zinc-500">// Two decimal places</span>
+
+<span class="text-zinc-500">// Float</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">tempSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Float</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">-273.15f</span>).<span class="text-green-400">Finite</span>();
+
+<span class="text-zinc-500">// Available constraints: Min, Max, Gte, Gt, Lte, Lt</span>
+<span class="text-zinc-500">// Positive, Negative, NonPositive, NonNegative, MultipleOf, Finite</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Sod.Boolean() / Sod.Date()</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Boolean with coercion: "true"/"1"/"yes"/"on" → true</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">boolSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Boolean</span>();
+<span class="text-purple-400">var</span> <span class="text-blue-400">coercedBool</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Boolean</span>(); <span class="text-zinc-500">// Accepts strings</span>
+
+<span class="text-zinc-500">// DateTime with range</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">birthdateSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Date</span>()
+ .<span class="text-green-400">Min</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">DateTime</span>(<span class="text-orange-400">1900</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">1</span>))
+ .<span class="text-green-400">Max</span>(<span class="text-yellow-400">DateTime</span>.Now);
+
+<span class="text-zinc-500">// Date coercion: accepts DateTime, string, long (Unix ms), int (Unix s)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">coercedDate</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Date</span>();
+
+<span class="text-zinc-500">// DateOnly, TimeOnly, TimeSpan</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">DateOnly</span>().<span class="text-green-400">Min</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">DateOnly</span>(<span class="text-orange-400">2024</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">1</span>));
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">TimeOnly</span>().<span class="text-green-400">Min</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">TimeOnly</span>(<span class="text-orange-400">9</span>, <span class="text-orange-400">0</span>));
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Time</span>().<span class="text-green-400">Max</span>(<span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromHours</span>(<span class="text-orange-400">8</span>));</code></pre>
+ </div>
+ </div>
+
+ <!-- Enum & Literal Schemas -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Enums and Literals</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public enum</span> <span class="text-yellow-400">Status</span> { Pending, Active, Inactive }
+
+<span class="text-zinc-500">// C# enum - accepts value, string name, or int</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">statusSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Enum</span>&lt;<span class="text-yellow-400">Status</span>&gt;();
+<span class="text-blue-400">statusSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-orange-400">"Active"</span>); <span class="text-zinc-500">// Status.Active</span>
+<span class="text-blue-400">statusSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-orange-400">1</span>); <span class="text-zinc-500">// Status.Active</span>
+<span class="text-blue-400">statusSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-yellow-400">Status</span>.Active); <span class="text-zinc-500">// Status.Active</span>
+
+<span class="text-zinc-500">// Subset of enum values</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">activeOnly</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Enum</span>&lt;<span class="text-yellow-400">Status</span>&gt;(<span class="text-yellow-400">Status</span>.Active, <span class="text-yellow-400">Status</span>.Inactive);
+
+<span class="text-zinc-500">// String enum (no C# enum needed)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">roleSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">NativeEnum</span>(<span class="text-orange-400">"admin"</span>, <span class="text-orange-400">"user"</span>, <span class="text-orange-400">"guest"</span>);
+
+<span class="text-zinc-500">// Literal values</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">trueOnly</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Literal</span>(<span class="text-purple-400">true</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">constant</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Literal</span>(<span class="text-orange-400">"CONST"</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">magic</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Literal</span>(<span class="text-orange-400">42</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Object Schemas -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Object Schemas</h2>
+ <p class="text-zinc-400 mb-4">Define structured validation for C# classes using <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">Sod.Object&lt;T&gt;()</code>. Fields are defined with expression selectors for type safety.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">User</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Name { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Email { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> Age { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span>? Bio { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">userSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">User</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">u</span> =&gt; <span class="text-blue-400">u</span>.Name, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">1</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">100</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">u</span> =&gt; <span class="text-blue-400">u</span>.Email, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Email</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">u</span> =&gt; <span class="text-blue-400">u</span>.Age, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">0</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">150</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">u</span> =&gt; <span class="text-blue-400">u</span>.Bio, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Max</span>(<span class="text-orange-400">500</span>).<span class="text-green-400">Optional</span>());
+
+<span class="text-zinc-500">// Parse from Dictionary</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-blue-400">userSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-yellow-400">string</span>, <span class="text-yellow-400">object</span>&gt;
+{
+ { <span class="text-orange-400">"Name"</span>, <span class="text-orange-400">"John"</span> },
+ { <span class="text-orange-400">"Email"</span>, <span class="text-orange-400">"john@example.com"</span> },
+ { <span class="text-orange-400">"Age"</span>, <span class="text-orange-400">30</span> }
+});</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Object Mode Modifiers</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Modifier</th>
+ <th class="px-4 py-3 font-semibold text-white">Behavior</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Strict()</td><td class="px-4 py-2 text-zinc-400">Fail on unknown keys</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Strip()</td><td class="px-4 py-2 text-zinc-400">Remove unknown keys (default)</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Passthrough()</td><td class="px-4 py-2 text-zinc-400">Allow unknown keys through</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Partial()</td><td class="px-4 py-2 text-zinc-400">Make all fields optional</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Required()</td><td class="px-4 py-2 text-zinc-400">Make all fields required</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Pick("A", "B")</td><td class="px-4 py-2 text-zinc-400">Include only specified fields</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Omit("Password")</td><td class="px-4 py-2 text-zinc-400">Exclude specified fields</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Partial updates (PATCH endpoint)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">updateSchema</span> = <span class="text-blue-400">userSchema</span>.<span class="text-green-400">Partial</span>();
+
+<span class="text-zinc-500">// Response schema (omit sensitive data)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">responseSchema</span> = <span class="text-blue-400">fullUserSchema</span>.<span class="text-green-400">Omit</span>(<span class="text-orange-400">"Password"</span>);
+
+<span class="text-zinc-500">// Summary schema (pick specific fields)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">summarySchema</span> = <span class="text-blue-400">fullUserSchema</span>.<span class="text-green-400">Pick</span>(<span class="text-orange-400">"Id"</span>, <span class="text-orange-400">"Name"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Collection Schemas -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Collection Schemas</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Sod.Array&lt;T&gt;(elementSchema)</h3>
+ <p class="text-zinc-400 mb-3">Validates a list of elements, each against the provided schema. Output type is <code class="bg-white/[0.05] px-1 rounded text-sm">List&lt;T&gt;</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">tagsSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Array</span>(<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">NonEmpty</span>())
+ .<span class="text-green-400">Min</span>(<span class="text-orange-400">1</span>)
+ .<span class="text-green-400">Max</span>(<span class="text-orange-400">10</span>);
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-blue-400">tagsSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-purple-400">new</span>[] { <span class="text-orange-400">"tag1"</span>, <span class="text-orange-400">"tag2"</span> });
+<span class="text-zinc-500">// result.Data = List&lt;string&gt; { "tag1", "tag2" }</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Sod.Set&lt;T&gt;(elementSchema)</h3>
+ <p class="text-zinc-400 mb-3">Validates unique elements. Duplicates are automatically removed. Output type is <code class="bg-white/[0.05] px-1 rounded text-sm">HashSet&lt;T&gt;</code>.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Sod.Record&lt;T&gt;(valueSchema) / Sod.Map&lt;K,V&gt;(keySchema, valueSchema)</h3>
+ <p class="text-zinc-400 mb-3">Validate dictionary-like structures.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">// String-keyed dictionary</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">configSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Record</span>(<span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>());
+
+<span class="text-zinc-500">// With validated keys</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">typedConfig</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Record</span>(
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>(),
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Regex</span>(<span class="text-orange-400">@"^[a-z_]+$"</span>)); <span class="text-zinc-500">// Keys: lowercase + underscore</span>
+
+<span class="text-zinc-500">// Tuples</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">coordSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Tuple</span>(<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Float</span>(), <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Float</span>());</code></pre>
+ </div>
+ </div>
+
+ <!-- Union and Intersection -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Unions and Intersections</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Sod.Union&lt;T&gt;(schemas...)</h3>
+ <p class="text-zinc-400 mb-3">Validates against multiple schemas; returns the first successful match.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-4">Sod.DiscriminatedUnion&lt;T&gt;(discriminator)</h3>
+ <p class="text-zinc-400 mb-3">Uses a discriminator field to select the right schema. Best for polymorphic data.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public abstract class</span> <span class="text-yellow-400">Shape</span> { <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Type { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } }
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Circle</span> : <span class="text-yellow-400">Shape</span> { <span class="text-purple-400">public</span> <span class="text-yellow-400">double</span> Radius { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } }
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Rectangle</span> : <span class="text-yellow-400">Shape</span> {
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">double</span> Width { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">double</span> Height { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">shapeSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">DiscriminatedUnion</span>&lt;<span class="text-yellow-400">Shape</span>&gt;(<span class="text-orange-400">"Type"</span>)
+ .<span class="text-green-400">Option</span>(<span class="text-orange-400">"circle"</span>, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">Circle</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.Radius, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Float</span>().<span class="text-green-400">Positive</span>()))
+ .<span class="text-green-400">Option</span>(<span class="text-orange-400">"rectangle"</span>, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">Rectangle</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Width, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Float</span>().<span class="text-green-400">Positive</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Height, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Float</span>().<span class="text-green-400">Positive</span>()));</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Sod.Intersection&lt;T&gt;(schemas...)</h3>
+ <p class="text-zinc-400 mb-3">Must satisfy ALL schemas. Use <code class="bg-white/[0.05] px-1 rounded text-sm">.And()</code> to add additional schemas.</p>
+ </div>
+
+ <!-- Transforms and Utilities -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Transforms and Utilities</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Transform</h3>
+ <p class="text-zinc-400 mb-3">Convert validated data from one type to another.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">stringToInt</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Transform</span>(
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>(),
+ <span class="text-blue-400">str</span> =&gt; <span class="text-yellow-400">int</span>.<span class="text-green-400">Parse</span>(<span class="text-blue-400">str</span>));
+
+<span class="text-zinc-500">// Chain transforms</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">doubled</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>()
+ .<span class="text-green-400">Transform</span>(<span class="text-blue-400">s</span> =&gt; <span class="text-yellow-400">int</span>.<span class="text-green-400">Parse</span>(<span class="text-blue-400">s</span>))
+ .<span class="text-green-400">Transform</span>(<span class="text-blue-400">n</span> =&gt; <span class="text-blue-400">n</span> * <span class="text-orange-400">2</span>);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Lazy (Recursive Schemas)</h3>
+ <p class="text-zinc-400 mb-3">Define schemas that reference themselves for tree-like data structures.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">Category</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Name { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Category</span>&gt;? Subcategories { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+
+<span class="text-yellow-400">SodSchema</span>&lt;<span class="text-yellow-400">Category</span>&gt;? <span class="text-blue-400">categorySchema</span> = <span class="text-purple-400">null</span>;
+<span class="text-blue-400">categorySchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">Category</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.Name, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.Subcategories,
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Array</span>(<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Lazy</span>(() =&gt; <span class="text-blue-400">categorySchema</span>!)).<span class="text-green-400">Optional</span>());</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Catch (Fallback Values)</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">safeNumber</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Catch</span>(<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Positive</span>(), <span class="text-orange-400">0</span>);
+<span class="text-blue-400">safeNumber</span>.<span class="text-green-400">Parse</span>(<span class="text-orange-400">-5</span>); <span class="text-zinc-500">// Returns 0 (fallback)</span>
+<span class="text-blue-400">safeNumber</span>.<span class="text-green-400">Parse</span>(<span class="text-orange-400">"invalid"</span>); <span class="text-zinc-500">// Returns 0 (fallback)</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Base Schema Methods -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Base Schema Methods</h2>
+ <p class="text-zinc-400 mb-4">All schemas inherit these methods from <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">SodSchema&lt;T&gt;</code>:</p>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Method</th>
+ <th class="px-4 py-3 font-semibold text-white">Description</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Optional()</td><td class="px-4 py-2 text-zinc-400">Allows null/undefined input</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Nullable()</td><td class="px-4 py-2 text-zinc-400">Allows null input</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Default(value)</td><td class="px-4 py-2 text-zinc-400">Provides a default when input is null</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Refine(validator, message)</td><td class="px-4 py-2 text-zinc-400">Custom validation with a predicate</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Transform&lt;TOut&gt;(func)</td><td class="px-4 py-2 text-zinc-400">Transform validated value to another type</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Preprocess(func)</td><td class="px-4 py-2 text-zinc-400">Modify input before validation</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm text-emerald-400">.Describe(description)</td><td class="px-4 py-2 text-zinc-400">Add metadata description to the schema</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Coercion -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Type Coercion</h2>
+ <p class="text-zinc-400 mb-4">When input comes as strings from HTTP requests or JSON, use <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">Sod.Coerce.*</code> to automatically convert types.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">schema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">MyModel</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">m</span> =&gt; <span class="text-blue-400">m</span>.Id, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Number</span>()) <span class="text-zinc-500">// "123" → 123</span>
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">m</span> =&gt; <span class="text-blue-400">m</span>.Active, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Boolean</span>()) <span class="text-zinc-500">// "true" → true</span>
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">m</span> =&gt; <span class="text-blue-400">m</span>.Created, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Date</span>()) <span class="text-zinc-500">// "2024-01-01" → DateTime</span>
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">m</span> =&gt; <span class="text-blue-400">m</span>.Price, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Decimal</span>()); <span class="text-zinc-500">// "19.99" → 19.99m</span>
+
+<span class="text-zinc-500">// Available coercions:</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">String</span>() <span class="text-zinc-500">// Any → string</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Number</span>() <span class="text-zinc-500">// string/numeric → int</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Float</span>() <span class="text-zinc-500">// string/numeric → float</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Decimal</span>() <span class="text-zinc-500">// string/numeric → decimal</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Boolean</span>() <span class="text-zinc-500">// string/int → bool</span>
+<span class="text-yellow-400">Sod</span>.<span class="text-green-400">Coerce</span>.<span class="text-green-400">Date</span>() <span class="text-zinc-500">// string/timestamp → DateTime</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Real-World Patterns -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Real-World Patterns</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Form Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">LoginForm</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Email { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Password { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">bool</span> RememberMe { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">loginSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">LoginForm</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">f</span> =&gt; <span class="text-blue-400">f</span>.Email, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Email</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">f</span> =&gt; <span class="text-blue-400">f</span>.Password, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">8</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">f</span> =&gt; <span class="text-blue-400">f</span>.RememberMe, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Boolean</span>().<span class="text-green-400">Default</span>(<span class="text-purple-400">false</span>));</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">API Request with Password Rules</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">createUserSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">CreateUserRequest</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Username, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>()
+ .<span class="text-green-400">Min</span>(<span class="text-orange-400">3</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">20</span>)
+ .<span class="text-green-400">Regex</span>(<span class="text-orange-400">@"^[a-zA-Z0-9_]+$"</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Email, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Email</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Password, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>()
+ .<span class="text-green-400">Min</span>(<span class="text-orange-400">8</span>)
+ .<span class="text-green-400">Refine</span>(<span class="text-blue-400">p</span> =&gt; <span class="text-blue-400">p</span>.<span class="text-green-400">Any</span>(<span class="text-yellow-400">char</span>.IsDigit), <span class="text-orange-400">"Must contain a digit"</span>)
+ .<span class="text-green-400">Refine</span>(<span class="text-blue-400">p</span> =&gt; <span class="text-blue-400">p</span>.<span class="text-green-400">Any</span>(<span class="text-yellow-400">char</span>.IsUpper), <span class="text-orange-400">"Must contain uppercase"</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Age, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">13</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">120</span>).<span class="text-green-400">Optional</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">r</span> =&gt; <span class="text-blue-400">r</span>.Roles, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Array</span>(
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">NativeEnum</span>(<span class="text-orange-400">"admin"</span>, <span class="text-orange-400">"user"</span>, <span class="text-orange-400">"moderator"</span>)
+ ).<span class="text-green-400">Default</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; { <span class="text-orange-400">"user"</span> }));</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Nested Object Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">addressSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">Address</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">a</span> =&gt; <span class="text-blue-400">a</span>.Street, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">NonEmpty</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">a</span> =&gt; <span class="text-blue-400">a</span>.City, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">NonEmpty</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">a</span> =&gt; <span class="text-blue-400">a</span>.PostalCode, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">Regex</span>(<span class="text-orange-400">@"^\d{5}$"</span>));
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">personSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">Person</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">p</span> =&gt; <span class="text-blue-400">p</span>.Name, <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">NonEmpty</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">p</span> =&gt; <span class="text-blue-400">p</span>.Address, <span class="text-blue-400">addressSchema</span>);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Configuration Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">configSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Object</span>&lt;<span class="text-yellow-400">AppConfig</span>&gt;()
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.Environment,
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">NativeEnum</span>(<span class="text-orange-400">"development"</span>, <span class="text-orange-400">"staging"</span>, <span class="text-orange-400">"production"</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.Port,
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">1</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">65535</span>).<span class="text-green-400">Default</span>(<span class="text-orange-400">8080</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.ConnectionString,
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">String</span>().<span class="text-green-400">NonEmpty</span>())
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.EnableLogging,
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Boolean</span>().<span class="text-green-400">Default</span>(<span class="text-purple-400">true</span>))
+ .<span class="text-green-400">Field</span>(<span class="text-blue-400">c</span> =&gt; <span class="text-blue-400">c</span>.MaxRetries,
+ <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Number</span>().<span class="text-green-400">Min</span>(<span class="text-orange-400">0</span>).<span class="text-green-400">Max</span>(<span class="text-orange-400">10</span>).<span class="text-green-400">Default</span>(<span class="text-orange-400">3</span>));</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Error Handling</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Method 1: Check result</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-blue-400">schema</span>.<span class="text-green-400">Parse</span>(<span class="text-blue-400">input</span>);
+<span class="text-purple-400">if</span> (<span class="text-blue-400">result</span>.Success)
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">data</span> = <span class="text-blue-400">result</span>.Data;
+}
+<span class="text-purple-400">else</span>
+{
+ <span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">error</span> <span class="text-purple-400">in</span> <span class="text-blue-400">result</span>.Errors)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-blue-400">error</span>);
+}
+
+<span class="text-zinc-500">// Method 2: Exception-based</span>
+<span class="text-purple-400">try</span>
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">data</span> = <span class="text-blue-400">schema</span>.<span class="text-green-400">ParseOrThrow</span>(<span class="text-blue-400">input</span>);
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">SodValidationException</span> <span class="text-blue-400">ex</span>)
+{
+ <span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">error</span> <span class="text-purple-400">in</span> <span class="text-blue-400">ex</span>.Errors)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"- {error}"</span>);
+}
+
+<span class="text-zinc-500">// Method 3: Safe with fallback</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">safeSchema</span> = <span class="text-yellow-400">Sod</span>.<span class="text-green-400">Catch</span>(<span class="text-blue-400">originalSchema</span>, <span class="text-blue-400">defaultValue</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">data</span> = <span class="text-blue-400">safeSchema</span>.<span class="text-green-400">Parse</span>(<span class="text-blue-400">input</span>).Data; <span class="text-zinc-500">// Always succeeds</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Complete Type Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Schema Type Reference</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Factory Method</th>
+ <th class="px-4 py-3 font-semibold text-white">Output Type</th>
+ <th class="px-4 py-3 font-semibold text-white">Key Methods</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.String()</td><td class="px-4 py-2 font-mono text-sm">string</td><td class="px-4 py-2 text-zinc-400">Min, Max, Email, Url, Regex, Trim</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Number()</td><td class="px-4 py-2 font-mono text-sm">int</td><td class="px-4 py-2 text-zinc-400">Min, Max, Positive, MultipleOf</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Float()</td><td class="px-4 py-2 font-mono text-sm">float</td><td class="px-4 py-2 text-zinc-400">Min, Max, Positive, Finite</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Decimal()</td><td class="px-4 py-2 font-mono text-sm">decimal</td><td class="px-4 py-2 text-zinc-400">Min, Max, Positive, MultipleOf</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Boolean()</td><td class="px-4 py-2 font-mono text-sm">bool</td><td class="px-4 py-2 text-zinc-400">Coerce</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Date()</td><td class="px-4 py-2 font-mono text-sm">DateTime</td><td class="px-4 py-2 text-zinc-400">Min, Max, Coerce</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Array(s)</td><td class="px-4 py-2 font-mono text-sm">List&lt;T&gt;</td><td class="px-4 py-2 text-zinc-400">Min, Max, Length, NonEmpty</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Set(s)</td><td class="px-4 py-2 font-mono text-sm">HashSet&lt;T&gt;</td><td class="px-4 py-2 text-zinc-400">Min, Max, Size</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Object&lt;T&gt;()</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">Field, Strict, Partial, Pick, Omit</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Record(s)</td><td class="px-4 py-2 font-mono text-sm">Dictionary&lt;string,T&gt;</td><td class="px-4 py-2 text-zinc-400">-</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Enum&lt;T&gt;()</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">-</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.NativeEnum(...)</td><td class="px-4 py-2 font-mono text-sm">string</td><td class="px-4 py-2 text-zinc-400">-</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Union(...)</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">Or</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.DiscriminatedUnion(d)</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">Option</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Intersection(...)</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">And</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Lazy(f)</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">-</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Sod.Catch(s, f)</td><td class="px-4 py-2 font-mono text-sm">T</td><td class="px-4 py-2 text-zinc-400">-</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Best Practices -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Best Practices</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-emerald-500/10 border border-green-200 rounded-lg p-4">
+ <h4 class="font-semibold text-emerald-400 mb-2">Do</h4>
+ <ul class="space-y-1 text-sm text-emerald-400">
+ <li>Reuse schemas -- define once, use many times</li>
+ <li>Use <code class="bg-emerald-500/10 px-1 rounded">.Default()</code> for optional fields with defaults</li>
+ <li>Use <code class="bg-emerald-500/10 px-1 rounded">.Refine()</code> for custom validation rules</li>
+ <li>Use <code class="bg-emerald-500/10 px-1 rounded">.Strict()</code> when extra keys are errors</li>
+ <li>Use <code class="bg-emerald-500/10 px-1 rounded">Sod.Coerce.*</code> for string inputs</li>
+ </ul>
+ </div>
+ <div class="bg-red-500/10 border border-red-200 rounded-lg p-4">
+ <h4 class="font-semibold text-red-800 mb-2">Avoid</h4>
+ <ul class="space-y-1 text-sm text-red-700">
+ <li>Using <code class="bg-red-500/10 px-1 rounded">.ParseOrThrow()</code> in hot paths (exception overhead)</li>
+ <li>Forgetting <code class="bg-red-500/10 px-1 rounded">.Optional()</code> for nullable fields</li>
+ <li>Using <code class="bg-red-500/10 px-1 rounded">Sod.Any()</code> unless absolutely necessary</li>
+ <li>Mutating schemas after creation</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="assertive.html" class="block bg-zinc-950 rounded-lg border border-white/10 p-4 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white mb-1">Assertive</h3>
+ <p class="text-sm text-zinc-500">Fluent assertion library for expressive unit tests with method chaining.</p>
+ </a>
+ <a href="guardian.html" class="block bg-zinc-950 rounded-lg border border-white/10 p-4 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white mb-1">Guardian</h3>
+ <p class="text-sm text-zinc-500">Guard clauses for defensive programming and parameter validation.</p>
+ </a>
+ <a href="../libraries.html" class="block bg-zinc-950 rounded-lg border border-white/10 p-4 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white mb-1">All Libraries</h3>
+ <p class="text-sm text-zinc-500">Browse the complete Noundry library ecosystem.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

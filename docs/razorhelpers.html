@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>RazorHelpers Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">RazorHelpers</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">RazorHelpers</h1>
+ <p class="text-xl text-zinc-400 mb-6">A fluent HTML builder and server-side rendering library for ASP.NET Core Minimal APIs. Build HTML with C# using RenderFragment templates, the Html fluent API, TableBuilder, SelectBuilder, and ComponentHelper.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="bg-orange-500/10 text-orange-400 px-3 py-1 rounded-full text-sm font-medium">v1.1.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">.NET 9.0 / 10.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">109 Tests Passing</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">MIT License</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.RazorHelpers</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">RazorHelpers</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = <span class="text-yellow-400">WebApplication</span>.<span class="text-green-400">CreateBuilder</span>(args);
+builder.Services.<span class="text-green-400">AddRazorHelpers</span>(); <span class="text-zinc-500">// Required before Build()</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">app</span> = builder.<span class="text-green-400">Build</span>();
+
+<span class="text-zinc-500">// Return HTML from a Minimal API endpoint</span>
+app.<span class="text-green-400">MapGet</span>(<span class="text-orange-400">"/"</span>, () =&gt;
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">fragment</span> = <span class="text-yellow-400">Html</span>.<span class="text-green-400">Div</span>()
+ .<span class="text-green-400">Class</span>(<span class="text-orange-400">"container"</span>)
+ .<span class="text-green-400">Child</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">H1</span>(<span class="text-orange-400">"Hello World"</span>))
+ .<span class="text-green-400">Child</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">P</span>(<span class="text-orange-400">"Welcome to RazorHelpers"</span>))
+ .<span class="text-green-400">Render</span>();
+ <span class="text-purple-400">return</span> <span class="text-yellow-400">RazorResults</span>.<span class="text-green-400">Razor</span>(fragment);
+});
+
+app.<span class="text-green-400">Run</span>();</code></pre>
+ </div>
+ </div>
+
+ <!-- Core Patterns -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core Patterns</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">// Return IResult from a RenderFragment</span>
+<span class="text-yellow-400">RazorResults</span>.<span class="text-green-400">Razor</span>(fragment)
+<span class="text-yellow-400">RazorResults</span>.<span class="text-green-400">Razor</span>(fragment, model)
+
+<span class="text-zinc-500">// Render to HTML string</span>
+<span class="text-purple-400">await</span> fragment.<span class="text-green-400">RenderAsync</span>(services)
+<span class="text-purple-400">await</span> fragment.<span class="text-green-400">RenderAsync</span>(model, services)
+
+<span class="text-zinc-500">// Render component class to string</span>
+<span class="text-purple-400">await</span> <span class="text-yellow-400">ComponentHelper</span>.<span class="text-green-400">RenderComponentAsync</span>&lt;<span class="text-yellow-400">T</span>&gt;(services)
+
+<span class="text-zinc-500">// Build HTML fluently</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Div</span>().<span class="text-green-400">Class</span>(<span class="text-orange-400">"x"</span>).<span class="text-green-400">Child</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">P</span>(<span class="text-orange-400">"text"</span>)).<span class="text-green-400">Render</span>()
+
+<span class="text-zinc-500">// Build tables from collections</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Table</span>(items).<span class="text-green-400">Column</span>(<span class="text-orange-400">"Name"</span>, x =&gt; x.Name).<span class="text-green-400">Render</span>()
+
+<span class="text-zinc-500">// Build selects from collections</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Select</span>(items, <span class="text-orange-400">"name"</span>).<span class="text-green-400">Value</span>(x =&gt; x.Id).<span class="text-green-400">Render</span>()</code></pre>
+ </div>
+ </div>
+
+ <!-- Html Fluent API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Html Fluent API</h2>
+ <p class="text-zinc-400 mb-4">The <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">Html</code> static class provides factory methods for all standard HTML elements.</p>
+
+ <div class="grid md:grid-cols-2 gap-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Structure</h3>
+ <p class="text-sm text-zinc-400">Div, Span, P, Section, Article, Header, Footer, Main, Nav, Aside</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Headings</h3>
+ <p class="text-sm text-zinc-400">H1, H2, H3, H4, H5, H6</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Text Formatting</h3>
+ <p class="text-sm text-zinc-400">Strong, Em, B, I, U, Code, Pre, Kbd, Mark, Blockquote, and more</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Forms</h3>
+ <p class="text-sm text-zinc-400">Form, Input, Textarea, Button, Label, Select, Fieldset, Progress, Meter</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Links & Media</h3>
+ <p class="text-sm text-zinc-400">A, Img, Video, Audio, Iframe, Figure, Picture</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Lists</h3>
+ <p class="text-sm text-zinc-400">Ul, Ol, Li, Dl, Dt, Dd -- plus collection-based <code class="bg-white/[0.06] px-1 rounded text-xs">Ul&lt;T&gt;</code></p>
+ </div>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Fluent Methods</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-yellow-400">Html</span>.<span class="text-green-400">Div</span>()
+ .<span class="text-green-400">Id</span>(<span class="text-orange-400">"main"</span>)
+ .<span class="text-green-400">Class</span>(<span class="text-orange-400">"container"</span>, <span class="text-orange-400">"mt-4"</span>) <span class="text-zinc-500">// Multiple classes</span>
+ .<span class="text-green-400">ClassIf</span>(<span class="text-orange-400">"active"</span>, isActive) <span class="text-zinc-500">// Conditional class</span>
+ .<span class="text-green-400">Attr</span>(<span class="text-orange-400">"role"</span>, <span class="text-orange-400">"main"</span>) <span class="text-zinc-500">// Any attribute</span>
+ .<span class="text-green-400">Data</span>(<span class="text-orange-400">"id"</span>, <span class="text-orange-400">"123"</span>) <span class="text-zinc-500">// data-* attribute</span>
+ .<span class="text-green-400">Style</span>(<span class="text-orange-400">"color"</span>, <span class="text-orange-400">"red"</span>) <span class="text-zinc-500">// Inline style</span>
+ .<span class="text-green-400">Child</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">H1</span>(<span class="text-orange-400">"Title"</span>)) <span class="text-zinc-500">// Add child element</span>
+ .<span class="text-green-400">Children</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">P</span>(<span class="text-orange-400">"A"</span>), <span class="text-yellow-400">Html</span>.<span class="text-green-400">P</span>(<span class="text-orange-400">"B"</span>)) <span class="text-zinc-500">// Multiple children</span>
+ .<span class="text-green-400">Render</span>()</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Collection Lists</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">items</span> = <span class="text-purple-400">new</span>[] { <span class="text-orange-400">"Apple"</span>, <span class="text-orange-400">"Banana"</span>, <span class="text-orange-400">"Cherry"</span> };
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Ul</span>(items, x =&gt; x)
+<span class="text-zinc-500">// &lt;ul&gt;&lt;li&gt;Apple&lt;/li&gt;&lt;li&gt;Banana&lt;/li&gt;&lt;li&gt;Cherry&lt;/li&gt;&lt;/ul&gt;</span>
+
+<span class="text-zinc-500">// Or with Html.Each for custom elements</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Each</span>(products, p =&gt;
+ <span class="text-yellow-400">Html</span>.<span class="text-green-400">Div</span>().<span class="text-green-400">Class</span>(<span class="text-orange-400">"card"</span>)
+ .<span class="text-green-400">Child</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">H3</span>(p.Name))
+ .<span class="text-green-400">Child</span>(<span class="text-yellow-400">Html</span>.<span class="text-green-400">Span</span>($<span class="text-orange-400">"${p.Price:F2}"</span>)))</code></pre>
+ </div>
+ </div>
+
+ <!-- TableBuilder -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">TableBuilder API</h2>
+ <p class="text-zinc-400 mb-4">Build HTML tables from collections with column definitions, row styling, and rich content.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">// Column definitions (recommended)</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Table</span>(users)
+ .<span class="text-green-400">Class</span>(<span class="text-orange-400">"table"</span>, <span class="text-orange-400">"table-hover"</span>)
+ .<span class="text-green-400">Column</span>(<span class="text-orange-400">"Name"</span>, u =&gt; u.Name)
+ .<span class="text-green-400">Column</span>(<span class="text-orange-400">"Email"</span>, u =&gt; <span class="text-yellow-400">Html</span>.<span class="text-green-400">A</span>($<span class="text-orange-400">"mailto:{u.Email}"</span>, u.Email))
+ .<span class="text-green-400">Column</span>(<span class="text-orange-400">"Status"</span>, u =&gt; <span class="text-yellow-400">Html</span>.<span class="text-green-400">Span</span>(u.IsActive ? <span class="text-orange-400">"Active"</span> : <span class="text-orange-400">"Inactive"</span>)
+ .<span class="text-green-400">Class</span>(u.IsActive ? <span class="text-orange-400">"text-success"</span> : <span class="text-orange-400">"text-danger"</span>))
+ .<span class="text-green-400">RowClass</span>(u =&gt; u.IsActive ? <span class="text-orange-400">""</span> : <span class="text-orange-400">"table-secondary"</span>)
+ .<span class="text-green-400">Render</span>()</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Manual Table</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-yellow-400">Html</span>.<span class="text-green-400">Table</span>()
+ .<span class="text-green-400">Class</span>(<span class="text-orange-400">"table"</span>, <span class="text-orange-400">"table-striped"</span>)
+ .<span class="text-green-400">Caption</span>(<span class="text-orange-400">"User List"</span>)
+ .<span class="text-green-400">Header</span>(<span class="text-orange-400">"Name"</span>, <span class="text-orange-400">"Email"</span>, <span class="text-orange-400">"Role"</span>)
+ .<span class="text-green-400">Row</span>(<span class="text-orange-400">"John Doe"</span>, <span class="text-orange-400">"john@example.com"</span>, <span class="text-orange-400">"Admin"</span>)
+ .<span class="text-green-400">Row</span>(<span class="text-orange-400">"Jane Smith"</span>, <span class="text-orange-400">"jane@example.com"</span>, <span class="text-orange-400">"User"</span>)
+ .<span class="text-green-400">Render</span>()</code></pre>
+ </div>
+ </div>
+
+ <!-- SelectBuilder -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">SelectBuilder API</h2>
+ <p class="text-zinc-400 mb-4">Build HTML select elements from collections with grouping, selected state, and placeholder support.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">// From collection</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Select</span>(countries, <span class="text-orange-400">"country"</span>)
+ .<span class="text-green-400">Class</span>(<span class="text-orange-400">"form-select"</span>)
+ .<span class="text-green-400">Placeholder</span>(<span class="text-orange-400">"Select a country..."</span>)
+ .<span class="text-green-400">Value</span>(c =&gt; c.Code)
+ .<span class="text-green-400">Text</span>(c =&gt; c.Name)
+ .<span class="text-green-400">SelectedValue</span>(<span class="text-orange-400">"uk"</span>)
+ .<span class="text-green-400">Render</span>()
+
+<span class="text-zinc-500">// With automatic grouping</span>
+<span class="text-yellow-400">Html</span>.<span class="text-green-400">Select</span>(cars, <span class="text-orange-400">"car"</span>)
+ .<span class="text-green-400">Value</span>(c =&gt; c.Code)
+ .<span class="text-green-400">Text</span>(c =&gt; c.Name)
+ .<span class="text-green-400">GroupBy</span>(c =&gt; c.Country) <span class="text-zinc-500">// Creates &lt;optgroup&gt;</span>
+ .<span class="text-green-400">Render</span>()</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Manual Select with OptGroups</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-yellow-400">Html</span>.<span class="text-green-400">Select</span>(<span class="text-orange-400">"car"</span>)
+ .<span class="text-green-400">OptGroup</span>(<span class="text-orange-400">"Swedish Cars"</span>)
+ .<span class="text-green-400">Option</span>(<span class="text-orange-400">"volvo"</span>, <span class="text-orange-400">"Volvo"</span>)
+ .<span class="text-green-400">Option</span>(<span class="text-orange-400">"saab"</span>, <span class="text-orange-400">"Saab"</span>)
+ .<span class="text-green-400">EndGroup</span>()
+ .<span class="text-green-400">OptGroup</span>(<span class="text-orange-400">"German Cars"</span>)
+ .<span class="text-green-400">Option</span>(<span class="text-orange-400">"mercedes"</span>, <span class="text-orange-400">"Mercedes"</span>)
+ .<span class="text-green-400">Option</span>(<span class="text-orange-400">"bmw"</span>, <span class="text-orange-400">"BMW"</span>)
+ .<span class="text-green-400">EndGroup</span>()
+ .<span class="text-green-400">Render</span>()</code></pre>
+ </div>
+ </div>
+
+ <!-- RenderFragment Templates -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">RenderFragment Templates</h2>
+ <p class="text-zinc-400 mb-4">For more complex UI, use RenderFragment delegates with the RenderTreeBuilder API.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">public record</span> <span class="text-yellow-400">User</span>(<span class="text-yellow-400">string</span> Name, <span class="text-yellow-400">string</span> Email, <span class="text-yellow-400">int</span> Age);
+
+<span class="text-yellow-400">RenderFragment</span>&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-blue-400">userCard</span> = user =&gt; builder =&gt;
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">seq</span> = <span class="text-orange-400">0</span>;
+ builder.<span class="text-green-400">OpenElement</span>(seq++, <span class="text-orange-400">"div"</span>);
+ builder.<span class="text-green-400">AddAttribute</span>(seq++, <span class="text-orange-400">"class"</span>, <span class="text-orange-400">"user-card"</span>);
+
+ builder.<span class="text-green-400">OpenElement</span>(seq++, <span class="text-orange-400">"h2"</span>);
+ builder.<span class="text-green-400">AddContent</span>(seq++, user.Name); <span class="text-zinc-500">// Auto HTML-encoded</span>
+ builder.<span class="text-green-400">CloseElement</span>();
+
+ builder.<span class="text-green-400">OpenElement</span>(seq++, <span class="text-orange-400">"p"</span>);
+ builder.<span class="text-green-400">AddContent</span>(seq++, $<span class="text-orange-400">"Email: {user.Email}"</span>);
+ builder.<span class="text-green-400">CloseElement</span>();
+
+ builder.<span class="text-green-400">CloseElement</span>();
+};
+
+app.<span class="text-green-400">MapGet</span>(<span class="text-orange-400">"/user/{name}"</span>, (<span class="text-yellow-400">string</span> name) =&gt;
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">user</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">User</span>(name, $<span class="text-orange-400">"{name}@example.com"</span>, <span class="text-orange-400">30</span>);
+ <span class="text-purple-400">return</span> <span class="text-yellow-400">RazorResults</span>.<span class="text-green-400">Razor</span>(userCard, user);
+});</code></pre>
+ </div>
+ </div>
+
+ <!-- ComponentHelper -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">ComponentHelper API</h2>
+ <p class="text-zinc-400 mb-4">Render Razor component classes to HTML strings for use in Minimal API endpoints.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">// Without parameters</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">html</span> = <span class="text-purple-400">await</span> <span class="text-yellow-400">ComponentHelper</span>.<span class="text-green-400">RenderComponentAsync</span>&lt;<span class="text-yellow-400">GreetingComponent</span>&gt;(services);
+
+<span class="text-zinc-500">// With parameters dictionary</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">parameters</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-yellow-400">string</span>, <span class="text-yellow-400">object</span>?&gt;
+{
+ [<span class="text-orange-400">"Name"</span>] = name,
+ [<span class="text-orange-400">"ShowTime"</span>] = <span class="text-purple-400">true</span>
+};
+<span class="text-purple-400">var</span> <span class="text-blue-400">html</span> = <span class="text-purple-400">await</span> <span class="text-yellow-400">ComponentHelper</span>.<span class="text-green-400">RenderComponentAsync</span>&lt;<span class="text-yellow-400">GreetingComponent</span>&gt;(services, parameters);
+
+<span class="text-zinc-500">// With single parameter (convenience)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">html</span> = <span class="text-purple-400">await</span> <span class="text-yellow-400">ComponentHelper</span>.<span class="text-green-400">RenderComponentAsync</span>&lt;<span class="text-yellow-400">GreetingComponent</span>, <span class="text-yellow-400">string</span>&gt;(
+ services, <span class="text-orange-400">"Name"</span>, name);</code></pre>
+ </div>
+ </div>
+
+ <!-- Security -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Security</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-emerald-500/10 border border-green-200 rounded-lg p-4">
+ <h3 class="font-semibold text-emerald-400 mb-2">Safe (Auto-encoded)</h3>
+ <p class="text-sm text-emerald-400"><code class="bg-emerald-500/10 px-1 rounded">Html.Div(userInput)</code>, <code class="bg-emerald-500/10 px-1 rounded">.Text(userInput)</code>, <code class="bg-emerald-500/10 px-1 rounded">AddContent()</code> -- all auto-encode HTML to prevent XSS.</p>
+ </div>
+ <div class="bg-red-500/10 border border-red-200 rounded-lg p-4">
+ <h3 class="font-semibold text-red-800 mb-2">Dangerous (Raw HTML)</h3>
+ <p class="text-sm text-red-700"><code class="bg-red-500/10 px-1 rounded">.Raw(content)</code>, <code class="bg-red-500/10 px-1 rounded">AddMarkupContent()</code> -- never use with user input. Only for trusted/sanitized content.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Performance -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Performance Tips</h2>
+ <div class="space-y-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Cache Templates as Static Readonly</h3>
+ <p class="text-sm text-zinc-400">Define <code class="bg-white/[0.06] px-1 rounded text-xs">static readonly RenderFragment&lt;T&gt;</code> fields to avoid creating new delegates per request.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Use Column() Over Row() for Tables</h3>
+ <p class="text-sm text-zinc-400">Column definitions are more efficient and auto-generate headers from complex tables.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Builder Instances Are Not Thread-Safe</h3>
+ <p class="text-sm text-zinc-400">Create new builder instances per-request. Do not share across threads.</p>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="ui.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.UI</h3>
+ <p class="text-sm text-zinc-400">Pre-built TagHelper UI components for Razor views.</p>
+ </a>
+ <a href="taghelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">TagHelpers</h3>
+ <p class="text-sm text-zinc-400">Razor tag helpers for forms and conditional rendering.</p>
+ </a>
+ <a href="sanquhar.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Sanquhar</h3>
+ <p class="text-sm text-zinc-400">Use RazorHelpers to render email templates programmatically.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

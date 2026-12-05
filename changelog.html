@@ -1,322 +1,460 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: false, filter: 'all' }" :class="{ 'dark': darkMode }">
+<html lang="en" x-data="{ filter: 'all' }" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <title>Changelog - Noundry</title>
-    <%= head %>
+ <title>Changelog - Noundry</title>
+ <%= head %>
 </head>
-<body class="bg-white dark:bg-gray-900">
-    <nav class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b z-50">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
-            <a href="index.html"><img x-show="!darkMode" src="assets/nd-logo-sm.png" class="h-8"><img x-show="darkMode" src="assets/wh-nd-logo-sm.png" class="h-8"></a>
-        </div>
-    </nav>
-    <div class="pt-32 pb-20">
-        <div class="max-w-4xl mx-auto px-4">
-            <h1 class="text-5xl font-bold text-gray-900 dark:text-white mb-4 text-center">Changelog</h1>
-            <p class="text-center text-gray-600 dark:text-gray-300 mb-12">All notable changes to the Noundry platform</p>
-            
-            <div class="space-y-8">
-                <!-- January 2026 - AIGW API Release -->
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-primary-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.8.2</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2026-01-08</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ New Features</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.AIGW Hosted API</strong> - AI Gateway now deployed at <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">https://api.noundry.ai</code> as a BYOK (Bring Your Own Key) service</li>
-                                <li><strong>BYOK Model</strong> - Users provide their own provider API keys via <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">X-API-KEY</code> header; gateway relays to OpenAI/Anthropic/Google with no markup</li>
-                                <li><strong>Unified Relay Interface</strong> - Single endpoint proxies requests to any supported provider based on model string (e.g., <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">anthropic/claude-sonnet-4</code>)</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-orange-600 dark:text-orange-400 mb-2">🔧 Fixes</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Fixed ASP0019 warnings - changed <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">Headers.Add()</code> to <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">Headers.Append()</code> in streaming responses</li>
-                                <li>Fixed CA2024 warnings - replaced <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">EndOfStream</code> with proper async pattern in all providers</li>
-                                <li>Fixed CS8604/CS8620 nullability warnings in Core extensions</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">📚 Documentation</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Added "Hosted API" section to all AIGW documentation</li>
-                                <li>Updated AI Gateway page with BYOK explanation and usage examples</li>
-                                <li>Updated all URLs from <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">aigw.noundry.ai</code> to <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">api.noundry.ai</code></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
 
-                <!-- January 2026 Release -->
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-teal-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.8.1</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2026-01-07</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ New Features</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.AIGW - TOON Serialization</strong> - Token-Oriented Object Notation support for efficient LLM data transfer with ~40% token savings compared to JSON</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">🔄 Updated</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.AIG.Core</strong> - New <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">ToonExtensions</code> class with <code class="bg-gray-200 dark:bg-gray-700 px-1 rounded text-sm">ToToon()</code> extension methods for DataTable, DataSet, and IEnumerable&lt;T&gt;</li>
-                                <li><strong>ToonOptions</strong> - Configuration for delimiter (Comma, Tab, Pipe), indent size, and root naming</li>
-                                <li><strong>ToonSerializer</strong> - Full implementation of TOON spec including tabular arrays, proper quoting, escaping, and number normalization</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">📚 Documentation</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Added TOON tab to AI Gateway documentation page</li>
-                                <li>Updated LLM.md with comprehensive TOON serialization section</li>
-                                <li>TOON specification: <a href="https://github.com/toon-format/toon" class="text-primary-600 hover:underline">github.com/toon-format/toon</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <div class="pt-32 pb-20">
+ <div class="max-w-4xl mx-auto px-4">
+ <h1 class="text-5xl font-bold text-white mb-4 text-center">Changelog</h1>
+ <p class="text-center text-zinc-400 mb-12">All notable changes to the Noundry platform</p>
+ 
+ <div class="space-y-8">
+ <!-- March 2026 - 34-Package NuGet Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-green-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.11.0</h2>
+ <span class="text-sm text-zinc-500">2026-03-04</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">&#x2728; 34-Package NuGet Release (25 Libraries + 9 Tools)</h3>
+ <p class="text-zinc-400 mb-3">The largest Noundry release to date — every library and CLI tool published to NuGet in a single coordinated release.</p>
+ <h4 class="font-semibold text-zinc-200 mt-4 mb-2">Libraries</h4>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Assertive v1.0.0</strong> — Fluent assertion library with zero runtime dependencies</li>
+ <li><strong>Noundry.Sod v2.0.0</strong> — Zod-inspired schema validation for .NET</li>
+ <li><strong>Noundry.Guardian v1.0.0</strong> — Guard clauses for defensive programming</li>
+ <li><strong>Noundry.Authnz v1.3.0</strong> — OAuth 2.0 client library with multi-provider support</li>
+ <li><strong>Noundry.Connector v1.0.0</strong> — Type-safe HTTP API client built on Refit</li>
+ <li><strong>Noundry.DotEnvX v1.0.0</strong> — Environment variable management with AES-256 encryption</li>
+ <li><strong>Noundry.Jobs v1.0.0</strong> — Background job scheduling and automation</li>
+ <li><strong>Noundry.Slurp v1.0.0</strong> — High-performance CSV to database ingestion</li>
+ <li><strong>Noundry.Sanquhar v1.0.1</strong> — Provider-agnostic email library</li>
+ <li><strong>Noundry.Sanquhar.Mailgun v1.0.0</strong> — Mailgun email provider</li>
+ <li><strong>Noundry.Sanquhar.SendGrid v1.0.0</strong> — SendGrid email provider</li>
+ <li><strong>Noundry.AIG.Core v1.1.0</strong> — AI Gateway core abstractions</li>
+ <li><strong>Noundry.AIG.Providers v1.1.0</strong> — AI Gateway provider implementations</li>
+ <li><strong>Noundry.AIG.Client v1.1.0</strong> — AI Gateway client library</li>
+ <li><strong>Noundry.UI v1.53.0</strong> — 73+ server-side UI components with Alpine.js + Tailwind CSS</li>
+ <li><strong>Noundry.TagHelpers v1.1.0</strong> — Razor TagHelpers optimized for Tailwind CSS</li>
+ <li><strong>Noundry.RazorHelpers v1.1.0</strong> — Fluent HTML builder with 80+ elements</li>
+ <li><strong>Noundry.Tailbreeze v1.3.0</strong> — Zero-config Tailwind CSS integration for ASP.NET Core</li>
+ <li><strong>Noundry.Tailbreeze.Build v1.3.0</strong> — MSBuild integration for Tailbreeze</li>
+ <li><strong>Noundry.Tuxedo v0.12.0</strong> — Modern .NET ORM with high-performance queries</li>
+ <li><strong>Noundry.Tuxedo.Exceptions v0.10.0</strong> — Strongly-typed database exception translation</li>
+ <li><strong>Noundry.Tuxedo.Auditor v0.8.0</strong> — Automatic CRUD audit logging</li>
+ <li><strong>Noundry.Tuxedo.Bowtie v0.8.3</strong> — Attribute-based database schema synchronization</li>
+ <li><strong>Noundry.Tuxedo.Cufflink v0.4.0</strong> — Fake data generation library</li>
+ <li><strong>Noundry.Streams v1.0.0</strong> — High-performance event stream ingestion</li>
+ </ul>
+ <h4 class="font-semibold text-zinc-200 mt-4 mb-2">CLI Tools</h4>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Engine.Cli v3.1.31</strong> — Deployment CLI for containerized .NET apps</li>
+ <li><strong>Noundry.AuthnzNet.CLI v1.9.0</strong> — OAuth 2.0 + OIDC server CLI</li>
+ <li><strong>Noundry.Spinup v1.2.0</strong> — Multi-cloud VM provisioning CLI</li>
+ <li><strong>Noundry.Connector.Cli v1.0.0</strong> — API client code generator CLI</li>
+ <li><strong>Noundry.Jobs.Tool v1.0.0</strong> — Job scheduling CLI</li>
+ <li><strong>Noundry.Slurp.Tool v1.0.0</strong> — CSV ingestion CLI</li>
+ <li><strong>Noundry.Tuxedo.Bowtie.CLI v0.8.0</strong> — Schema sync CLI</li>
+ <li><strong>Noundry.Tuxedo.Cufflink.CLI v0.4.0</strong> — Fake data generation CLI</li>
+ <li><strong>Noundry.Streams.Service v1.0.0</strong> — Event stream relay service</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">&#x1F310; AuthnzNet — Now at authnz.net</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Launched <a href="https://authnz.net" class="text-indigo-400 hover:underline">authnz.net</a> — the developer-first IdentityServer alternative</li>
+ <li>OAuth 2.0 + OIDC server in three commands with RS256 JWT signing and PKCE support</li>
+ <li>Multi-tenant architecture with isolated users, clients, and credentials</li>
+ <li>Built-in Login & Consent UI — no HTML to write</li>
+ <li>Free forever — no license fees, no usage limits</li>
+ <li><strong>Noundry.AuthnzNet.CLI v1.9.0</strong> — Latest CLI with .NET 10 compatibility</li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <!-- December 2025 Release -->
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-emerald-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.8.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-12-15</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ New Products</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.Sentinel</strong> - Self-hosted APM platform with runtime metrics, exception tracking, log aggregation, and multi-tenant support (220 tests passing)</li>
-                                <li><strong>NounJS v0.9.25</strong> - Batteries-included client-side UI framework with ~8KB bundle, proxy-based reactivity, and hash routing</li>
-                                <li><strong>NoundryMCP v2.0.0</strong> - Model Context Protocol documentation server with 130+ indexed docs and full-text search</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">🔄 Updated</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.AIGW v1.1.0</strong> - AI Gateway with chain prompting, multi-provider fallback, and streaming support</li>
-                                <li><strong>Noundry.Tuxedo v0.5.0</strong> - Enhanced ORM with Sentinel integration</li>
-                                <li><strong>Noundry.Cli v1.3.0</strong> - Master CLI with 9 tool wrappers and auto-install</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-orange-600 dark:text-orange-400 mb-2">⚠️ Deprecated</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Logably</strong> - Merged into Sentinel as the logging module. Use Noundry.Sentinel for all APM and logging needs.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <!-- February 2026 - Tuxedo Ecosystem v0.12 Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-indigo-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.10.0</h2>
+ <span class="text-sm text-zinc-500">2026-02-28</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ New Versions</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Tuxedo v0.12.0</strong> - Critical bug fixes, 6 performance optimizations, and security hardening across core ORM</li>
+ <li><strong>Noundry.Tuxedo.Exceptions v0.10.0</strong> - Enhanced async support with <code class="bg-white/[0.06] px-1 rounded text-sm">ConfigureAwait(false)</code> across all async methods to prevent deadlocks</li>
+ <li><strong>Noundry.Tuxedo.Auditor v0.8.0</strong> - Thread-safe audit table creation using <code class="bg-white/[0.06] px-1 rounded text-sm">Interlocked.CompareExchange</code> across all providers</li>
+ <li><strong>Noundry.Tuxedo.Bowtie v0.8.0</strong> - DDL type mapping fixes, PostgreSQL quoting improvements, and SQL injection prevention in SQLite introspector</li>
+ <li><strong>Noundry.Tuxedo.Bowtie.CLI v0.8.0</strong> - Updated CLI with improved schema sync operations</li>
+ <li><strong>Noundry.Tuxedo.Cufflink v0.4.0</strong> - Enhanced wizard mode and improved fake data generation</li>
+ <li><strong>Noundry.Tuxedo.Cufflink.CLI v0.4.0</strong> - Wizard command enhancements</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-orange-400 mb-2">🔧 Critical Fixes</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Get/GetAll cache collision</strong> - <code class="bg-white/[0.06] px-1 rounded text-sm">Get&lt;T&gt;</code> and <code class="bg-white/[0.06] px-1 rounded text-sm">GetAll&lt;T&gt;</code> shared same cache, causing wrong rows after GetAll was called</li>
+ <li><strong>ProxyGenerator thread safety</strong> - Changed to <code class="bg-white/[0.06] px-1 rounded text-sm">ConcurrentDictionary</code> to prevent corruption under concurrent access</li>
+ <li><strong>GridReader not disposed</strong> - Added <code class="bg-white/[0.06] px-1 rounded text-sm">using</code> keyword in 4 locations to prevent resource leaks</li>
+ <li><strong>SQL Server pagination fallback</strong> - Fixed invalid expression that crashed at runtime</li>
+ <li><strong>MySQL upsert syntax</strong> - Fixed incorrect use of PostgreSQL <code class="bg-white/[0.06] px-1 rounded text-sm">EXCLUDED.column</code> syntax for MySQL; now uses <code class="bg-white/[0.06] px-1 rounded text-sm">VALUES(column)</code></li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">⚡ Performance</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>LINQ property computation cached with <code class="bg-white/[0.06] px-1 rounded text-sm">ConcurrentDictionary</code> - no longer recomputed on every CRUD call</li>
+ <li>BulkOperations batching improved from O(n&sup2;) to O(n) using <code class="bg-white/[0.06] px-1 rounded text-sm">List&lt;T&gt;.GetRange()</code></li>
+ <li>BulkUpdateAsync now builds batched multi-statement UPDATE instead of one-by-one execution</li>
+ <li>Reflection results cached across all bulk operations</li>
+ <li>Static readonly HashSets for transient error codes in resiliency provider</li>
+ <li>SQL keyword validation uses HashSet instead of array allocation per call</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-red-400 mb-2">🔒 Security</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>LIKE pattern escaping added to <code class="bg-white/[0.06] px-1 rounded text-sm">Contains</code>, <code class="bg-white/[0.06] px-1 rounded text-sm">StartsWith</code>, <code class="bg-white/[0.06] px-1 rounded text-sm">EndsWith</code> expressions with <code class="bg-white/[0.06] px-1 rounded text-sm">ESCAPE '\'</code> clause</li>
+ <li>Thread-safe <code class="bg-white/[0.06] px-1 rounded text-sm">MemoryQueryCache</code> with lock around HashSet mutations</li>
+ <li>SQL injection prevention in Bowtie SQLite introspector with compiled regex identifier validation</li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <!-- November 2025 Release -->
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-blue-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.7.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-11-15</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.Authnz v1.1.0</strong> - Production-ready OAuth 2.0 client library (10/10 score)</li>
-                                <li><strong>AuthnzNet</strong> - OAuth 2.0 development server (9/10 score)</li>
-                                <li><strong>Noundry.AIGW</strong> - Multi-provider AI gateway for OpenAI, Anthropic, and Google</li>
-                                <li><strong>Noundry.Connector</strong> - Type-safe API client library with LINQ-style queries</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">🔄 Changed</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Platform score improved from 59% to 68% ready</li>
-                                <li>Noundry.Tuxedo upgraded to 8.5/10 score with enhanced QueryBuilder</li>
-                                <li>All libraries updated to support .NET 10.0 preview</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <!-- February 2026 - Tuxedo Ecosystem Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-blue-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.9.0</h2>
+ <span class="text-sm text-zinc-500">2026-02-14</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ New Features</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Tuxedo v0.10.0</strong> - Stored procedure extensions, OpenTelemetry tracing via <code class="bg-white/[0.06] px-1 rounded text-sm">TuxedoActivitySource</code>, batch upsert in bulk operations, enhanced SQL identifier validation, and .NET 10 support</li>
+ <li><strong>Noundry.Tuxedo.Exceptions v0.8.0</strong> - Strongly-typed database exception translation with async operation support across all 4 providers</li>
+ <li><strong>Noundry.Tuxedo.Auditor v0.6.0</strong> - Automatic CRUD audit logging with database-specific JSON storage and soft delete detection</li>
+ <li><strong>Noundry.Tuxedo.Bowtie v0.6.0</strong> - Database schema synchronization with MySQL and SQLite introspector support, data loss analysis</li>
+ <li><strong>Noundry.Tuxedo.Bowtie.CLI v0.6.0</strong> - Command-line tool for schema sync operations</li>
+ <li><strong>Noundry.Tuxedo.Cufflink v0.2.0</strong> - Fake data generation with JSON/JSONB column support and FK/PK relationship honoring</li>
+ <li><strong>Noundry.Tuxedo.Cufflink.CLI v0.2.0</strong> - Command-line tool for fake data generation</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">🔄 Updated</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>All Tuxedo ecosystem packages now target <strong>net8.0, net9.0, and net10.0</strong></li>
+ <li>Expression-to-SQL converter with enhanced method call support (Contains, StartsWith, EndsWith, Trim)</li>
+ <li>Pagination system with automatic count queries, dialect detection, and 1,000-row safety limits</li>
+ <li>Repository pattern with LINQ-style <code class="bg-white/[0.06] px-1 rounded text-sm">Find()</code> expressions and Unit of Work transaction coordination</li>
+ <li>Query result caching with tag-based invalidation via <code class="bg-white/[0.06] px-1 rounded text-sm">MemoryQueryCache</code></li>
+ <li>Polly-based resiliency with retry policies, circuit breaker, and timeout handling</li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-green-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.6.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-10-15</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Master Documentation Repository</strong> - Comprehensive platform documentation with 10+ markdown files covering all Noundry components</li>
-                                <li><strong>Noundry.UI v1.0.2</strong> - Advanced Data Table component with API integration, server/client pagination, and multi-column sorting</li>
-                                <li><strong>Noundry.UI v1.0.1</strong> - Multi-Select component with tag display, API integration, and color themes</li>
-                                <li><strong>Noundry.TagHelpers v1.1.0</strong> - AutoHide TagHelper with automatic element hiding and animation effects</li>
-                                <li><strong>Noundry.Tuxedo.Bowtie</strong> - Production-ready database migration library with multi-RDBMS support (SQL Server, PostgreSQL, MySQL, SQLite)</li>
-                                <li><strong>Noundry Engine</strong> - Docker deployment platform with GitHub integration, zero-downtime deployments, and real-time logs</li>
-                                <li>Platform overview page with architecture diagrams and component relationships</li>
-                                <li>Multiple quick start guides for Web Dev, API Dev, Testing, and DevOps paths</li>
-                                <li>Complete web application integration guide with 7+ components working together</li>
-                                <li>Ecosystem dropdown menu on all pages with Engine, Logably, and Authnz services</li>
-                                <li>Status page monitoring for Engine UI/API, Logably UI/API, and Authnz UI/API</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">🔄 Changed</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Updated all engine.noundry.com links to point to engine.html (coming soon page)</li>
-                                <li>Enhanced engine.html with comprehensive feature descriptions and technology stack details</li>
-                                <li>Standardized navigation headers across all pages with consistent Ecosystem dropdown placement</li>
-                                <li>Updated documentation structure with component-specific guides and real-world examples</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-orange-600 dark:text-orange-400 mb-2">🔧 Improved</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Enhanced UI component library with 56 total components (was 54)</li>
-                                <li>Improved TagHelpers library with 25 passing tests across .NET 6, 8, and 9</li>
-                                <li>Bowtie migration tool with 16/18 unit tests passing (89% success rate)</li>
-                                <li>Complete documentation coverage with 15,000+ words and 50+ code examples</li>
-                                <li>Better developer experience with IntelliSense support and comprehensive API documentation</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-purple-600 dark:text-purple-400 mb-2">📚 Documentation</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Added Getting Started guide with multiple installation scenarios</li>
-                                <li>Added Web Application Guide with complete e-commerce example</li>
-                                <li>Added component-specific documentation for Assertive, Guardian, DotEnvX, TagHelpers, UI, Tuxedo, and Bowtie</li>
-                                <li>Added MSBuild integration guides and CI/CD examples</li>
-                                <li>Added contribution guidelines and repository structure documentation</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <!-- January 2026 - AIGW API Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-indigo-500/30">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.8.2</h2>
+ <span class="text-sm text-zinc-500">2026-01-08</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ New Features</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.AIGW Hosted API</strong> - AI Gateway now deployed at <code class="bg-white/[0.06] px-1 rounded text-sm">https://api.noundry.ai</code> as a BYOK (Bring Your Own Key) service</li>
+ <li><strong>BYOK Model</strong> - Users provide their own provider API keys via <code class="bg-white/[0.06] px-1 rounded text-sm">X-API-KEY</code> header; gateway relays to OpenAI/Anthropic/Google with no markup</li>
+ <li><strong>Unified Relay Interface</strong> - Single endpoint proxies requests to any supported provider based on model string (e.g., <code class="bg-white/[0.06] px-1 rounded text-sm">anthropic/claude-sonnet-4</code>)</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-orange-400 mb-2">🔧 Fixes</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Fixed ASP0019 warnings - changed <code class="bg-white/[0.06] px-1 rounded text-sm">Headers.Add()</code> to <code class="bg-white/[0.06] px-1 rounded text-sm">Headers.Append()</code> in streaming responses</li>
+ <li>Fixed CA2024 warnings - replaced <code class="bg-white/[0.06] px-1 rounded text-sm">EndOfStream</code> with proper async pattern in all providers</li>
+ <li>Fixed CS8604/CS8620 nullability warnings in Core extensions</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-purple-400 mb-2">📚 Documentation</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Added "Hosted API" section to all AIGW documentation</li>
+ <li>Updated AI Gateway page with BYOK explanation and usage examples</li>
+ <li>Updated all URLs from <code class="bg-white/[0.06] px-1 rounded text-sm">aigw.noundry.ai</code> to <code class="bg-white/[0.06] px-1 rounded text-sm">api.noundry.ai</code></li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-purple-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.5.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-10-04</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.Jobs</strong> - Job scheduling and automation library for .NET with database, file, HTTP/API, and email operations</li>
-                                <li><strong>Noundry.Jobs.Tool (njobs CLI)</strong> - Cross-platform command-line interface for creating, managing, and scheduling server/OS-level jobs</li>
-                                <li><strong>Noundry.Blazor</strong> - 60+ production-ready Blazor components built on Tailwind CSS for WebAssembly and Server applications</li>
-                                <li>Jobs documentation pages (jobs.html) with installation guides, features, and code examples</li>
-                                <li>Blazor UI documentation pages (blazor-ui.html) with component categories and usage examples</li>
-                                <li>Task Scheduler (Windows) and crontab (Linux/macOS) integration for Jobs CLI</li>
-                                <li>NuGet package icons linking to <strong>packages.noundry.com</strong> in navigation headers across all pages</li>
-                                <li>UI Components dropdown menu with Razor UI and Blazor UI options</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-blue-600 dark:text-blue-400 mb-2">🔄 Changed</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Unified all GitHub repository links to point to <strong>https://github.com/noundry</strong></li>
-                                <li>Standardized navigation across all pages (getting-started.html, docs.html, blazor-ui.html, jobs.html, libraries.html)</li>
-                                <li>Updated navigation menu order: Home, Libraries, UI Components (dropdown), Quick Start, AI, Docs, Pricing</li>
-                                <li>Updated libraries.html with Jobs automation section and Blazor UI in Web Development section</li>
-                                <li>Updated getting-started.html with Blazor UI Library and Jobs & Automation cards</li>
-                                <li>Updated docs.html with Blazor and Jobs documentation sections</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-orange-600 dark:text-orange-400 mb-2">🔧 Improved</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Enhanced user experience with consistent navigation patterns</li>
-                                <li>Better discoverability of package resources through dedicated NuGet icon</li>
-                                <li>Improved accessibility to both Razor UI and Blazor UI components through dropdown navigation</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <!-- January 2026 Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-teal-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.8.1</h2>
+ <span class="text-sm text-zinc-500">2026-01-07</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ New Features</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.AIGW - TOON Serialization</strong> - Token-Oriented Object Notation support for efficient LLM data transfer with ~40% token savings compared to JSON</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">🔄 Updated</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.AIG.Core</strong> - New <code class="bg-white/[0.06] px-1 rounded text-sm">ToonExtensions</code> class with <code class="bg-white/[0.06] px-1 rounded text-sm">ToToon()</code> extension methods for DataTable, DataSet, and IEnumerable&lt;T&gt;</li>
+ <li><strong>ToonOptions</strong> - Configuration for delimiter (Comma, Tab, Pipe), indent size, and root naming</li>
+ <li><strong>ToonSerializer</strong> - Full implementation of TOON spec including tabular arrays, proper quoting, escaping, and number normalization</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-purple-400 mb-2">📚 Documentation</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Added TOON tab to AI Gateway documentation page</li>
+ <li>Updated LLM.md with comprehensive TOON serialization section</li>
+ <li>TOON specification: <a href="https://github.com/toon-format/toon" class="text-indigo-400 hover:underline">github.com/toon-format/toon</a></li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 border-l-4 border-blue-600">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.4.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-09-30</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li><strong>Noundry.Tuxedo.Exceptions</strong> - Strongly-typed database exception translation</li>
-                                <li><strong>Noundry.Tuxedo.Auditor</strong> - Automatic CRUD audit logging</li>
-                                <li>Pipeline Pattern for composable connection wrappers</li>
-                                <li>5 exception types: UniqueConstraint, ReferenceConstraint, CannotInsertNull, MaxLengthExceeded, NumericOverflow</li>
-                                <li>3 user providers: Static, Delegate, HttpContext</li>
-                                <li>Soft delete detection (IsDeleted + DeletedAt)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <!-- December 2025 Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-emerald-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.8.0</h2>
+ <span class="text-sm text-zinc-500">2025-12-15</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ New Products</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>NoundryMCP v2.0.0</strong> - Model Context Protocol documentation server with 130+ indexed docs and full-text search</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">🔄 Updated</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.AIGW v1.1.0</strong> - AI Gateway with chain prompting, multi-provider fallback, and streaming support</li>
+ <li><strong>Noundry.Tuxedo v0.5.0</strong> - Enhanced ORM</li>
+ <li><strong>Noundry.Cli v1.3.0</strong> - Master CLI with 9 tool wrappers and auto-install</li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.3.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-08-28</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Query Caching with tag-based invalidation</li>
-                                <li>Advanced Query Builder with LINQ-style syntax</li>
-                                <li>Bulk Operations (Insert, Update, Delete, Merge)</li>
-                                <li>Resiliency & Circuit Breakers via Polly</li>
-                                <li>Repository Pattern with specifications</li>
-                                <li>Unit of Work Pattern</li>
-                                <li>300+ unit tests</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <!-- November 2025 Release -->
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-blue-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.7.0</h2>
+ <span class="text-sm text-zinc-500">2025-11-15</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Authnz v1.1.0</strong> - Production-ready OAuth 2.0 client library (10/10 score)</li>
+ <li><strong>AuthnzNet</strong> - OAuth 2.0 development server (9/10 score)</li>
+ <li><strong>Noundry.AIGW</strong> - Multi-provider AI gateway for OpenAI, Anthropic, and Google</li>
+ <li><strong>Noundry.Connector</strong> - Type-safe API client library with LINQ-style queries</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">🔄 Changed</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Platform score improved from 59% to 68% ready</li>
+ <li>Noundry.Tuxedo upgraded to 8.5/10 score with enhanced QueryBuilder</li>
+ <li>All libraries updated to support .NET 10.0 preview</li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.2.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-08-26</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>SQL-aligned Select method aliases</li>
-                                <li>Complete SQL verb alignment (Select, Insert, Update, Delete)</li>
-                                <li>Multi-mapping Select variants (2-7 type parameters)</li>
-                                <li>Async versions of all Select methods</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-green-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.6.0</h2>
+ <span class="text-sm text-zinc-500">2025-10-15</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Master Documentation Repository</strong> - Comprehensive platform documentation with 10+ markdown files covering all Noundry components</li>
+ <li><strong>Noundry.UI v1.0.2</strong> - Advanced Data Table component with API integration, server/client pagination, and multi-column sorting</li>
+ <li><strong>Noundry.UI v1.0.1</strong> - Multi-Select component with tag display, API integration, and color themes</li>
+ <li><strong>Noundry.TagHelpers v1.1.0</strong> - AutoHide TagHelper with automatic element hiding and animation effects</li>
+ <li><strong>Noundry.Tuxedo.Bowtie</strong> - Production-ready database migration library with multi-RDBMS support (SQL Server, PostgreSQL, MySQL, SQLite)</li>
+ <li><strong>Noundry Engine</strong> - Docker deployment platform with GitHub integration, zero-downtime deployments, and real-time logs</li>
+ <li>Platform overview page with architecture diagrams and component relationships</li>
+ <li>Multiple quick start guides for Web Dev, API Dev, Testing, and DevOps paths</li>
+ <li>Complete web application integration guide with 7+ components working together</li>
+ <li>Ecosystem dropdown menu on all pages with Engine and Authnz services</li>
+ <li>Status page monitoring for Engine UI/API and Authnz UI/API</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">🔄 Changed</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Updated all engine.noundry.com links to point to engine.html (coming soon page)</li>
+ <li>Enhanced engine.html with comprehensive feature descriptions and technology stack details</li>
+ <li>Standardized navigation headers across all pages with consistent Ecosystem dropdown placement</li>
+ <li>Updated documentation structure with component-specific guides and real-world examples</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-orange-400 mb-2">🔧 Improved</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Enhanced UI component library with 56 total components (was 54)</li>
+ <li>Improved TagHelpers library with 25 passing tests across .NET 6, 8, and 9</li>
+ <li>Bowtie migration tool with 16/18 unit tests passing (89% success rate)</li>
+ <li>Complete documentation coverage with 15,000+ words and 50+ code examples</li>
+ <li>Better developer experience with IntelliSense support and comprehensive API documentation</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-purple-400 mb-2">📚 Documentation</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Added Getting Started guide with multiple installation scenarios</li>
+ <li>Added Web Application Guide with complete e-commerce example</li>
+ <li>Added component-specific documentation for Assertive, Guardian, DotEnvX, TagHelpers, UI, Tuxedo, and Bowtie</li>
+ <li>Added MSBuild integration guides and CI/CD examples</li>
+ <li>Added contribution guidelines and repository structure documentation</li>
+ </ul>
+ </div>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">v0.1.0</h2>
-                        <span class="text-sm text-gray-600 dark:text-gray-400">2025-08-25</span>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <h3 class="font-semibold text-green-600 dark:text-green-400 mb-2">✨ Added</h3>
-                            <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-                                <li>Initial release of Noundry.Tuxedo</li>
-                                <li>Merged Dapper and Dapper.Contrib into unified package</li>
-                                <li>Multi-targeting for .NET 6.0, 8.0, and 9.0</li>
-                                <li>Built-in adapters for SQL Server, PostgreSQL, MySQL</li>
-                                <li>Nullable reference types support</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <%= footer %>
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-purple-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.5.0</h2>
+ <span class="text-sm text-zinc-500">2025-10-04</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Jobs</strong> - Job scheduling and automation library for .NET with database, file, HTTP/API, and email operations</li>
+ <li><strong>Noundry.Jobs.Tool (njobs CLI)</strong> - Cross-platform command-line interface for creating, managing, and scheduling server/OS-level jobs</li>
+ <li><strong>Noundry.Blazor</strong> - 60+ production-ready Blazor components built on Tailwind CSS for WebAssembly and Server applications</li>
+ <li>Jobs documentation pages (jobs.html) with installation guides, features, and code examples</li>
+ <li>Blazor UI documentation pages (blazor-ui.html) with component categories and usage examples</li>
+ <li>Task Scheduler (Windows) and crontab (Linux/macOS) integration for Jobs CLI</li>
+ <li>NuGet package icons linking to <strong>packages.noundry.com</strong> in navigation headers across all pages</li>
+ <li>UI Components dropdown menu with Razor UI and Blazor UI options</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-indigo-400 mb-2">🔄 Changed</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Unified all GitHub repository links to point to <strong>https://github.com/noundry</strong></li>
+ <li>Standardized navigation across all pages (getting-started.html, docs.html, blazor-ui.html, jobs.html, libraries.html)</li>
+ <li>Updated navigation menu order: Home, Libraries, UI Components (dropdown), Quick Start, AI, Docs, Pricing</li>
+ <li>Updated libraries.html with Jobs automation section and Blazor UI in Web Development section</li>
+ <li>Updated getting-started.html with Blazor UI Library and Jobs & Automation cards</li>
+ <li>Updated docs.html with Blazor and Jobs documentation sections</li>
+ </ul>
+ </div>
+ <div>
+ <h3 class="font-semibold text-orange-400 mb-2">🔧 Improved</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Enhanced user experience with consistent navigation patterns</li>
+ <li>Better discoverability of package resources through dedicated NuGet icon</li>
+ <li>Improved accessibility to both Razor UI and Blazor UI components through dropdown navigation</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white/[0.02] rounded-xl p-8 border-l-4 border-blue-600">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.4.0</h2>
+ <span class="text-sm text-zinc-500">2025-09-30</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li><strong>Noundry.Tuxedo.Exceptions</strong> - Strongly-typed database exception translation</li>
+ <li><strong>Noundry.Tuxedo.Auditor</strong> - Automatic CRUD audit logging</li>
+ <li>Pipeline Pattern for composable connection wrappers</li>
+ <li>5 exception types: UniqueConstraint, ReferenceConstraint, CannotInsertNull, MaxLengthExceeded, NumericOverflow</li>
+ <li>3 user providers: Static, Delegate, HttpContext</li>
+ <li>Soft delete detection (IsDeleted + DeletedAt)</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white/[0.02] rounded-xl p-8">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.3.0</h2>
+ <span class="text-sm text-zinc-500">2025-08-28</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Query Caching with tag-based invalidation</li>
+ <li>Advanced Query Builder with LINQ-style syntax</li>
+ <li>Bulk Operations (Insert, Update, Delete, Merge)</li>
+ <li>Resiliency & Circuit Breakers via Polly</li>
+ <li>Repository Pattern with specifications</li>
+ <li>Unit of Work Pattern</li>
+ <li>300+ unit tests</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white/[0.02] rounded-xl p-8">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.2.0</h2>
+ <span class="text-sm text-zinc-500">2025-08-26</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>SQL-aligned Select method aliases</li>
+ <li>Complete SQL verb alignment (Select, Insert, Update, Delete)</li>
+ <li>Multi-mapping Select variants (2-7 type parameters)</li>
+ <li>Async versions of all Select methods</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <div class="bg-white/[0.02] rounded-xl p-8">
+ <div class="flex items-center justify-between mb-4">
+ <h2 class="text-2xl font-bold text-white">v0.1.0</h2>
+ <span class="text-sm text-zinc-500">2025-08-25</span>
+ </div>
+ <div class="space-y-4">
+ <div>
+ <h3 class="font-semibold text-emerald-400 mb-2">✨ Added</h3>
+ <ul class="list-disc list-inside space-y-1 text-zinc-400">
+ <li>Initial release of Noundry.Tuxedo</li>
+ <li>Merged Dapper and Dapper.Contrib into unified package</li>
+ <li>Multi-targeting for .NET 6.0, 8.0, and 9.0</li>
+ <li>Built-in adapters for SQL Server, PostgreSQL, MySQL</li>
+ <li>Nullable reference types support</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <%= footer %>
 </body>
 </html>

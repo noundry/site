@@ -1,1290 +1,1276 @@
 <!DOCTYPE html>
-<html lang="en" x-data="blocksApp()" x-init="init()" :class="{ 'dark': darkMode }">
+<html lang="en" x-data="blocksApp()" x-init="init()" class="dark">
 <head>
-    <title>Noundry UI Blocks - Copy & Paste Ready Components</title>
-    <%= head %>
+ <title>Noundry UI Blocks - Copy & Paste Ready Components</title>
+ <%= head %>
 </head>
-<body class="bg-white dark:bg-gray-900">
-    <nav class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-50">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
-            <a href="index.html">
-                <img x-show="!darkMode" src="assets/nd-logo-sm.png" alt="Noundry" class="h-8">
-                <img x-show="darkMode" src="assets/wh-nd-logo-sm.png" alt="Noundry" class="h-8">
-            </a>
-            <button @click="darkMode = !darkMode" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
-                <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                </svg>
-                <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                </svg>
-            </button>
-        </div>
-    </nav>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
 
-    <section class="pt-32 pb-16 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-900 dark:to-gray-800">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <h1 class="text-5xl font-bold text-gray-900 dark:text-white mb-6">Noundry UI Blocks</h1>
-            <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-6">
-                Copy-paste ready UI components built with Noundry.UI TagHelpers. Complete sections for forms, heroes, pricing, and more.
-            </p>
+ <section class="pt-32 pb-16 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 text-center">
+ <h1 class="text-5xl font-bold text-white mb-6">Noundry UI Blocks</h1>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto mb-6">
+ Copy-paste ready UI components built with Noundry.UI TagHelpers. Complete sections for forms, heroes, pricing, and more.
+ </p>
 
-            <!-- Premium Notice -->
-            <div class="max-w-4xl mx-auto mt-8 p-6 bg-white/90 dark:bg-gray-800/90 rounded-xl border-2 border-purple-200 dark:border-purple-700 backdrop-blur">
-                <div class="flex items-start gap-4">
-                    <svg class="w-6 h-6 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-                    </svg>
-                    <div class="text-left">
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Free Community Blocks</h3>
-                        <p class="text-gray-700 dark:text-gray-300 mb-3">
-                            You're viewing <strong>28 free UI blocks</strong>. Paid subscribers get access to premium features:
-                        </p>
-                        <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 mb-4">
-                            <li>✨ <strong>200+ Premium Blocks</strong> - Advanced components, dashboards, admin panels</li>
-                            <li>🎨 <strong>Theme Variations</strong> - Light, dark, and custom color schemes</li>
-                            <li>📱 <strong>Mobile-First Responsive</strong> - Perfect on all screen sizes</li>
-                            <li>⚡ <strong>Interactive Examples</strong> - Live preview with customization</li>
-                            <li>📦 <strong>Figma Files</strong> - Design files for all components</li>
-                            <li>🚀 <strong>Early Access</strong> - New blocks before public release</li>
-                        </ul>
-                        <div class="flex gap-3">
-                            <a href="index.html#home" class="inline-block bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
-                                Join Waitlist
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Premium Notice -->
+ <div class="max-w-4xl mx-auto mt-8 p-6 bg-white/90 rounded-xl border-2 border-purple-200 backdrop-blur">
+ <div class="flex items-start gap-4">
+ <svg class="w-6 h-6 text-purple-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+ </svg>
+ <div class="text-left">
+ <h3 class="text-lg font-semibold text-white mb-2">Free Community Blocks</h3>
+ <p class="text-zinc-400 mb-3">
+ You're viewing <strong>28 free UI blocks</strong>. Paid subscribers get access to premium features:
+ </p>
+ <ul class="text-sm text-zinc-500 space-y-1 mb-4">
+ <li>✨ <strong>200+ Premium Blocks</strong> - Advanced components, dashboards, admin panels</li>
+ <li>🎨 <strong>Theme Variations</strong> - Light, dark, and custom color schemes</li>
+ <li>📱 <strong>Mobile-First Responsive</strong> - Perfect on all screen sizes</li>
+ <li>⚡ <strong>Interactive Examples</strong> - Live preview with customization</li>
+ <li>📦 <strong>Figma Files</strong> - Design files for all components</li>
+ <li>🚀 <strong>Early Access</strong> - New blocks before public release</li>
+ </ul>
+ <div class="flex gap-3">
+ <a href="index.html#home" class="inline-block bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+ Join Waitlist
+ </a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Search and Filters -->
-    <section class="py-8 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 sticky top-16 z-40">
-        <div class="max-w-7xl mx-auto px-4">
-            <!-- Search Bar -->
-            <div class="mb-6">
-                <div class="relative max-w-2xl mx-auto">
-                    <input
-                        type="text"
-                        x-model="searchQuery"
-                        placeholder="Search blocks by name or description..."
-                        class="w-full px-4 py-3 pl-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-purple-500 dark:focus:border-purple-400 focus:outline-none"
-                    >
-                    <svg class="absolute left-4 top-4 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                </div>
-            </div>
+ <!-- Search and Filters -->
+ <section class="py-8 bg-zinc-950 border-b border-white/10 sticky top-16 z-40">
+ <div class="max-w-7xl mx-auto px-4">
+ <!-- Search Bar -->
+ <div class="mb-6">
+ <div class="relative max-w-2xl mx-auto">
+ <input
+ type="text"
+ x-model="searchQuery"
+ placeholder="Search blocks by name or description..."
+ class="w-full px-4 py-3 pl-12 rounded-lg border-2 border-white/10 bg-white/[0.02] text-white focus:border-purple-500 focus:outline-none"
+ >
+ <svg class="absolute left-4 top-4 w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+ </svg>
+ </div>
+ </div>
 
-            <!-- Category Filter -->
-            <div class="flex justify-center gap-3 flex-wrap">
-                <button @click="category = 'all'" :class="category === 'all' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">All Blocks</button>
-                <button @click="category = 'forms'" :class="category === 'forms' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Forms</button>
-                <button @click="category = 'marketing'" :class="category === 'marketing' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Marketing</button>
-                <button @click="category = 'content'" :class="category === 'content' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Content</button>
-                <button @click="category = 'navigation'" :class="category === 'navigation' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Navigation</button>
-                <button @click="category = 'tables'" :class="category === 'tables' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Tables</button>
-                <button @click="category = 'overlays'" :class="category === 'overlays' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Overlays</button>
-                <button @click="category = 'cards'" :class="category === 'cards' ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Cards</button>
-            </div>
+ <!-- Category Filter -->
+ <div class="flex justify-center gap-3 flex-wrap">
+ <button @click="category = 'all'" :class="category === 'all' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">All Blocks</button>
+ <button @click="category = 'forms'" :class="category === 'forms' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Forms</button>
+ <button @click="category = 'marketing'" :class="category === 'marketing' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Marketing</button>
+ <button @click="category = 'content'" :class="category === 'content' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Content</button>
+ <button @click="category = 'navigation'" :class="category === 'navigation' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Navigation</button>
+ <button @click="category = 'tables'" :class="category === 'tables' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Tables</button>
+ <button @click="category = 'overlays'" :class="category === 'overlays' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Overlays</button>
+ <button @click="category = 'cards'" :class="category === 'cards' ? 'bg-purple-600 text-white' : 'bg-indigo-500/[0.05] text-zinc-400'" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors">Cards</button>
+ </div>
 
-            <!-- Results Count -->
-            <div class="text-center mt-4 text-sm text-gray-600 dark:text-gray-400">
-                Showing <span x-text="filteredBlocks.length"></span> block<span x-show="filteredBlocks.length !== 1">s</span>
-            </div>
-        </div>
-    </section>
+ <!-- Results Count -->
+ <div class="text-center mt-4 text-sm text-zinc-500">
+ Showing <span x-text="filteredBlocks.length"></span> block<span x-show="filteredBlocks.length !== 1">s</span>
+ </div>
+ </div>
+ </section>
 
-    <section class="py-16 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4">
+ <section class="py-16 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4">
 
-            <!-- Login Form Block -->
-            <div x-show="filteredBlocks.some(b => b.id === 'login-form')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Login Form</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Complete login form with validation and remember me checkbox</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-md mx-auto bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
-                            <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Sign In</h2>
-                            <form class="space-y-4">
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Email</label>
-                                    <input type="email" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600" placeholder="you@example.com">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Password</label>
-                                    <input type="password" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                </div>
-                                <div class="flex items-center">
-                                    <input type="checkbox" class="mr-2">
-                                    <label class="text-sm text-gray-900 dark:text-white">Remember me</label>
-                                </div>
-                                <button type="submit" class="w-full bg-primary-600 text-white py-2 rounded-lg hover:bg-primary-700">Sign In</button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Login.cshtml</span>
-                            <button onclick="copyCode('login-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="login-code" class="text-sm font-mono"><code>@page
+ <!-- Login Form Block -->
+ <div x-show="filteredBlocks.some(b => b.id === 'login-form')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Login Form</h2>
+ <p class="text-zinc-400">Complete login form with validation and remember me checkbox</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-md mx-auto bg-zinc-950 p-8 rounded-lg shadow-lg">
+ <h2 class="text-2xl font-bold mb-6 text-white">Sign In</h2>
+ <form class="space-y-4">
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Email</label>
+ <input type="email" class="w-full px-4 py-2 border rounded-lg" placeholder="you@example.com">
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Password</label>
+ <input type="password" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div class="flex items-center">
+ <input type="checkbox" class="mr-2">
+ <label class="text-sm text-white">Remember me</label>
+ </div>
+ <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600">Sign In</button>
+ </form>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Login.cshtml</span>
+ <button onclick="copyCode('login-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="login-code" class="text-sm font-mono"><code>@page
 @model LoginModel
 
 &lt;noundry-card title="Sign In" class="max-w-md mx-auto"&gt;
-    &lt;form method="post"&gt;
-        &lt;noundry-text-input
-            asp-for="Email"
-            label="Email"
-            type="email"
-            placeholder="you@example.com"
-            required="true" /&gt;
+ &lt;form method="post"&gt;
+ &lt;noundry-text-input
+ asp-for="Email"
+ label="Email"
+ type="email"
+ placeholder="you@example.com"
+ required="true" /&gt;
 
-        &lt;noundry-text-input
-            asp-for="Password"
-            label="Password"
-            type="password"
-            required="true" /&gt;
+ &lt;noundry-text-input
+ asp-for="Password"
+ label="Password"
+ type="password"
+ required="true" /&gt;
 
-        &lt;noundry-checkbox
-            asp-for="RememberMe"
-            label="Remember me" /&gt;
+ &lt;noundry-checkbox
+ asp-for="RememberMe"
+ label="Remember me" /&gt;
 
-        &lt;noundry-button
-            type="submit"
-            variant="primary"
-            size="lg"
-            class="w-full"&gt;
-            Sign In
-        &lt;/noundry-button&gt;
-    &lt;/form&gt;
+ &lt;noundry-button
+ type="submit"
+ variant="primary"
+ size="lg"
+ class="w-full"&gt;
+ Sign In
+ &lt;/noundry-button&gt;
+ &lt;/form&gt;
 &lt;/noundry-card&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Contact Form -->
-            <div x-show="filteredBlocks.some(b => b.id === 'contact-form')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Contact Form</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Full contact form with textarea and validation</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
-                            <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Get In Touch</h2>
-                            <form class="space-y-4">
-                                <div class="grid md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">First Name</label>
-                                        <input type="text" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Last Name</label>
-                                        <input type="text" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Email</label>
-                                    <input type="email" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Message</label>
-                                    <textarea class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600" rows="4"></textarea>
-                                </div>
-                                <button type="submit" class="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700">Send Message</button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Contact.cshtml</span>
-                            <button onclick="copyCode('contact-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="contact-code" class="text-sm font-mono"><code>@page
+ <!-- Contact Form -->
+ <div x-show="filteredBlocks.some(b => b.id === 'contact-form')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Contact Form</h2>
+ <p class="text-zinc-400">Full contact form with textarea and validation</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-xl mx-auto bg-zinc-950 p-8 rounded-lg shadow-lg">
+ <h2 class="text-2xl font-bold mb-6 text-white">Get In Touch</h2>
+ <form class="space-y-4">
+ <div class="grid md:grid-cols-2 gap-4">
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">First Name</label>
+ <input type="text" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Last Name</label>
+ <input type="text" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Email</label>
+ <input type="email" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Message</label>
+ <textarea class="w-full px-4 py-2 border rounded-lg" rows="4"></textarea>
+ </div>
+ <button type="submit" class="bg-indigo-500 text-white px-6 py-2 rounded-lg hover:bg-indigo-600">Send Message</button>
+ </form>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Contact.cshtml</span>
+ <button onclick="copyCode('contact-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="contact-code" class="text-sm font-mono"><code>@page
 @model ContactModel
 
 &lt;noundry-card title="Get In Touch" class="max-w-xl mx-auto"&gt;
-    &lt;form method="post"&gt;
-        &lt;div class="grid md:grid-cols-2 gap-4"&gt;
-            &lt;noundry-text-input
-                asp-for="FirstName"
-                label="First Name"
-                required="true" /&gt;
+ &lt;form method="post"&gt;
+ &lt;div class="grid md:grid-cols-2 gap-4"&gt;
+ &lt;noundry-text-input
+ asp-for="FirstName"
+ label="First Name"
+ required="true" /&gt;
 
-            &lt;noundry-text-input
-                asp-for="LastName"
-                label="Last Name"
-                required="true" /&gt;
-        &lt;/div&gt;
+ &lt;noundry-text-input
+ asp-for="LastName"
+ label="Last Name"
+ required="true" /&gt;
+ &lt;/div&gt;
 
-        &lt;noundry-text-input
-            asp-for="Email"
-            type="email"
-            label="Email"
-            required="true" /&gt;
+ &lt;noundry-text-input
+ asp-for="Email"
+ type="email"
+ label="Email"
+ required="true" /&gt;
 
-        &lt;noundry-textarea
-            asp-for="Message"
-            label="Message"
-            rows="4"
-            required="true" /&gt;
+ &lt;noundry-textarea
+ asp-for="Message"
+ label="Message"
+ rows="4"
+ required="true" /&gt;
 
-        &lt;noundry-button
-            type="submit"
-            variant="primary"&gt;
-            Send Message
-        &lt;/noundry-button&gt;
-    &lt;/form&gt;
+ &lt;noundry-button
+ type="submit"
+ variant="primary"&gt;
+ Send Message
+ &lt;/noundry-button&gt;
+ &lt;/form&gt;
 &lt;/noundry-card&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Registration Form -->
-            <div x-show="filteredBlocks.some(b => b.id === 'registration-form')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Registration Form</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Sign up form with password confirmation and terms acceptance</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-md mx-auto bg-white dark:bg-gray-900 p-8 rounded-lg shadow-lg">
-                            <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Create Account</h2>
-                            <form class="space-y-4">
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Full Name</label>
-                                    <input type="text" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Email</label>
-                                    <input type="email" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Password</label>
-                                    <input type="password" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium mb-2 text-gray-900 dark:text-white">Confirm Password</label>
-                                    <input type="password" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                </div>
-                                <div class="flex items-center">
-                                    <input type="checkbox" class="mr-2">
-                                    <label class="text-sm text-gray-900 dark:text-white">I agree to Terms & Conditions</label>
-                                </div>
-                                <button type="submit" class="w-full bg-primary-600 text-white py-2 rounded-lg hover:bg-primary-700">Create Account</button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Register.cshtml</span>
-                            <button onclick="copyCode('register-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="register-code" class="text-sm font-mono"><code>@page
+ <!-- Registration Form -->
+ <div x-show="filteredBlocks.some(b => b.id === 'registration-form')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Registration Form</h2>
+ <p class="text-zinc-400">Sign up form with password confirmation and terms acceptance</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-md mx-auto bg-zinc-950 p-8 rounded-lg shadow-lg">
+ <h2 class="text-2xl font-bold mb-6 text-white">Create Account</h2>
+ <form class="space-y-4">
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Full Name</label>
+ <input type="text" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Email</label>
+ <input type="email" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Password</label>
+ <input type="password" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div>
+ <label class="block text-sm font-medium mb-2 text-white">Confirm Password</label>
+ <input type="password" class="w-full px-4 py-2 border rounded-lg">
+ </div>
+ <div class="flex items-center">
+ <input type="checkbox" class="mr-2">
+ <label class="text-sm text-white">I agree to Terms & Conditions</label>
+ </div>
+ <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600">Create Account</button>
+ </form>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Register.cshtml</span>
+ <button onclick="copyCode('register-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="register-code" class="text-sm font-mono"><code>@page
 @model RegisterModel
 
 &lt;noundry-card title="Create Account" class="max-w-md mx-auto"&gt;
-    &lt;form method="post"&gt;
-        &lt;noundry-text-input
-            asp-for="Name"
-            label="Full Name"
-            required="true" /&gt;
+ &lt;form method="post"&gt;
+ &lt;noundry-text-input
+ asp-for="Name"
+ label="Full Name"
+ required="true" /&gt;
 
-        &lt;noundry-text-input
-            asp-for="Email"
-            type="email"
-            label="Email"
-            required="true" /&gt;
+ &lt;noundry-text-input
+ asp-for="Email"
+ type="email"
+ label="Email"
+ required="true" /&gt;
 
-        &lt;noundry-text-input
-            asp-for="Password"
-            type="password"
-            label="Password"
-            required="true" /&gt;
+ &lt;noundry-text-input
+ asp-for="Password"
+ type="password"
+ label="Password"
+ required="true" /&gt;
 
-        &lt;noundry-text-input
-            asp-for="ConfirmPassword"
-            type="password"
-            label="Confirm Password"
-            required="true" /&gt;
+ &lt;noundry-text-input
+ asp-for="ConfirmPassword"
+ type="password"
+ label="Confirm Password"
+ required="true" /&gt;
 
-        &lt;noundry-checkbox
-            asp-for="AcceptTerms"
-            label="I agree to Terms & Conditions"
-            required="true" /&gt;
+ &lt;noundry-checkbox
+ asp-for="AcceptTerms"
+ label="I agree to Terms & Conditions"
+ required="true" /&gt;
 
-        &lt;noundry-button
-            type="submit"
-            variant="primary"
-            class="w-full"&gt;
-            Create Account
-        &lt;/noundry-button&gt;
-    &lt;/form&gt;
+ &lt;noundry-button
+ type="submit"
+ variant="primary"
+ class="w-full"&gt;
+ Create Account
+ &lt;/noundry-button&gt;
+ &lt;/form&gt;
 &lt;/noundry-card&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Search Form -->
-            <div x-show="filteredBlocks.some(b => b.id === 'search-form')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Search Bar</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Search input with filters and dropdown</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-2xl mx-auto">
-                            <div class="flex gap-2">
-                                <div class="flex-1 relative">
-                                    <input type="text" placeholder="Search products..." class="w-full px-4 py-3 pl-10 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                    <svg class="w-5 h-5 absolute left-3 top-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                                    </svg>
-                                </div>
-                                <select class="px-4 py-3 border rounded-lg dark:bg-gray-800 dark:border-gray-600">
-                                    <option>All Categories</option>
-                                    <option>Electronics</option>
-                                    <option>Clothing</option>
-                                </select>
-                                <button class="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700">Search</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Search.cshtml</span>
-                            <button onclick="copyCode('search-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="search-code" class="text-sm font-mono"><code>&lt;form method="get" class="flex gap-2"&gt;
-    &lt;div class="flex-1"&gt;
-        &lt;noundry-text-input
-            asp-for="SearchTerm"
-            placeholder="Search products..."
-            icon="search" /&gt;
-    &lt;/div&gt;
+ <!-- Search Form -->
+ <div x-show="filteredBlocks.some(b => b.id === 'search-form')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Search Bar</h2>
+ <p class="text-zinc-400">Search input with filters and dropdown</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-2xl mx-auto">
+ <div class="flex gap-2">
+ <div class="flex-1 relative">
+ <input type="text" placeholder="Search products..." class="w-full px-4 py-3 pl-10 border rounded-lg">
+ <svg class="w-5 h-5 absolute left-3 top-3.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+ </svg>
+ </div>
+ <select class="px-4 py-3 border rounded-lg">
+ <option>All Categories</option>
+ <option>Electronics</option>
+ <option>Clothing</option>
+ </select>
+ <button class="px-6 py-3 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600">Search</button>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Search.cshtml</span>
+ <button onclick="copyCode('search-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="search-code" class="text-sm font-mono"><code>&lt;form method="get" class="flex gap-2"&gt;
+ &lt;div class="flex-1"&gt;
+ &lt;noundry-text-input
+ asp-for="SearchTerm"
+ placeholder="Search products..."
+ icon="search" /&gt;
+ &lt;/div&gt;
 
-    &lt;noundry-select
-        asp-for="Category"
-        options="@Model.Categories"
-        placeholder="All Categories" /&gt;
+ &lt;noundry-select
+ asp-for="Category"
+ options="@Model.Categories"
+ placeholder="All Categories" /&gt;
 
-    &lt;noundry-button
-        type="submit"
-        variant="primary"&gt;
-        Search
-    &lt;/noundry-button&gt;
+ &lt;noundry-button
+ type="submit"
+ variant="primary"&gt;
+ Search
+ &lt;/noundry-button&gt;
 &lt;/form&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Hero Section -->
-            <div x-show="filteredBlocks.some(b => b.id === 'hero-section')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Hero Section</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Landing page hero with CTA buttons</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gradient-to-br from-blue-500 to-purple-600 p-16 rounded-xl text-white text-center">
-                        <h1 class="text-5xl font-bold mb-6">Build Amazing Apps</h1>
-                        <p class="text-xl mb-8 opacity-90">Create production-ready .NET applications with Noundry's powerful libraries</p>
-                        <div class="flex gap-4 justify-center">
-                            <button class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold">Get Started</button>
-                            <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Index.cshtml</span>
-                            <button onclick="copyCode('hero-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="hero-code" class="text-sm font-mono"><code>&lt;section class="bg-gradient-to-br from-blue-500 to-purple-600 py-20"&gt;
-    &lt;div class="max-w-4xl mx-auto px-4 text-center text-white"&gt;
-        &lt;h1 class="text-5xl font-bold mb-6"&gt;
-            Build Amazing Apps
-        &lt;/h1&gt;
-        &lt;p class="text-xl mb-8 opacity-90"&gt;
-            Create production-ready .NET applications
-        &lt;/p&gt;
-        &lt;div class="flex gap-4 justify-center"&gt;
-            &lt;noundry-button
-                href="/start"
-                bg-color="white"
-                text-color="blue-600"
-                size="lg"&gt;
-                Get Started
-            &lt;/noundry-button&gt;
+ <!-- Hero Section -->
+ <div x-show="filteredBlocks.some(b => b.id === 'hero-section')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Hero Section</h2>
+ <p class="text-zinc-400">Landing page hero with CTA buttons</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-zinc-950 p-16 rounded-xl text-white text-center">
+ <h1 class="text-5xl font-bold mb-6">Build Amazing Apps</h1>
+ <p class="text-xl mb-8 opacity-90">Create production-ready .NET applications with Noundry's powerful libraries</p>
+ <div class="flex gap-4 justify-center">
+ <button class="bg-white/[0.02] text-indigo-400 px-8 py-3 rounded-lg font-semibold">Get Started</button>
+ <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold">Learn More</button>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Index.cshtml</span>
+ <button onclick="copyCode('hero-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="hero-code" class="text-sm font-mono"><code>&lt;section class="bg-zinc-950 py-20"&gt;
+ &lt;div class="max-w-4xl mx-auto px-4 text-center text-white"&gt;
+ &lt;h1 class="text-5xl font-bold mb-6"&gt;
+ Build Amazing Apps
+ &lt;/h1&gt;
+ &lt;p class="text-xl mb-8 opacity-90"&gt;
+ Create production-ready .NET applications
+ &lt;/p&gt;
+ &lt;div class="flex gap-4 justify-center"&gt;
+ &lt;noundry-button
+ href="/start"
+ bg-color="white"
+ text-color="blue-600"
+ size="lg"&gt;
+ Get Started
+ &lt;/noundry-button&gt;
 
-            &lt;noundry-button
-                href="/docs"
-                variant="outline"
-                size="lg"&gt;
-                Learn More
-            &lt;/noundry-button&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
+ &lt;noundry-button
+ href="/docs"
+ variant="outline"
+ size="lg"&gt;
+ Learn More
+ &lt;/noundry-button&gt;
+ &lt;/div&gt;
+ &lt;/div&gt;
 &lt;/section&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Data Table -->
-            <div x-show="filteredBlocks.some(b => b.id === 'data-table')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Data Table</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Sortable data table with actions</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="bg-white dark:bg-gray-900 rounded-lg shadow overflow-x-auto">
-                            <table class="w-full">
-                                <thead class="bg-gray-50 dark:bg-gray-800">
-                                    <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Name</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Email</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Role</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                    <tr>
-                                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-white">John Doe</td>
-                                        <td class="px-6 py-4 text-sm text-gray-900 dark:text-white">john@example.com</td>
-                                        <td class="px-6 py-4 text-sm"><span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Admin</span></td>
-                                        <td class="px-6 py-4 text-sm">
-                                            <button class="text-blue-600 hover:underline mr-2">Edit</button>
-                                            <button class="text-red-600 hover:underline">Delete</button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Users.cshtml</span>
-                            <button onclick="copyCode('table-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="table-code" class="text-sm font-mono"><code>&lt;noundry-data-table
-    items="@Model.Users"
-    sortable="true"
-    paginated="true"&gt;
+ <!-- Data Table -->
+ <div x-show="filteredBlocks.some(b => b.id === 'data-table')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Data Table</h2>
+ <p class="text-zinc-400">Sortable data table with actions</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="bg-zinc-950 rounded-lg shadow overflow-x-auto">
+ <table class="w-full">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase">Name</th>
+ <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase">Email</th>
+ <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase">Role</th>
+ <th class="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase">Actions</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr>
+ <td class="px-6 py-4 text-sm text-white">John Doe</td>
+ <td class="px-6 py-4 text-sm text-white">john@example.com</td>
+ <td class="px-6 py-4 text-sm"><span class="px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded text-xs">Admin</span></td>
+ <td class="px-6 py-4 text-sm">
+ <button class="text-indigo-400 hover:underline mr-2">Edit</button>
+ <button class="text-red-400 hover:underline">Delete</button>
+ </td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Users.cshtml</span>
+ <button onclick="copyCode('table-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="table-code" class="text-sm font-mono"><code>&lt;noundry-data-table
+ items="@Model.Users"
+ sortable="true"
+ paginated="true"&gt;
 
-    &lt;noundry-table-column
-        field="Name"
-        header="Name"
-        sortable="true" /&gt;
+ &lt;noundry-table-column
+ field="Name"
+ header="Name"
+ sortable="true" /&gt;
 
-    &lt;noundry-table-column
-        field="Email"
-        header="Email" /&gt;
+ &lt;noundry-table-column
+ field="Email"
+ header="Email" /&gt;
 
-    &lt;noundry-table-column
-        field="Role"
-        header="Role"&gt;
-        &lt;template&gt;
-            &lt;noundry-badge
-                text="@item.Role"
-                variant="@(item.IsAdmin ? "success" : "default")" /&gt;
-        &lt;/template&gt;
-    &lt;/noundry-table-column&gt;
+ &lt;noundry-table-column
+ field="Role"
+ header="Role"&gt;
+ &lt;template&gt;
+ &lt;noundry-badge
+ text="@item.Role"
+ variant="@(item.IsAdmin ? "success" : "default")" /&gt;
+ &lt;/template&gt;
+ &lt;/noundry-table-column&gt;
 
-    &lt;noundry-table-column header="Actions"&gt;
-        &lt;template&gt;
-            &lt;noundry-button
-                size="sm"
-                variant="link"
-                href="@Url.Action("Edit", new { id = item.Id })"&gt;
-                Edit
-            &lt;/noundry-button&gt;
-            &lt;noundry-button
-                size="sm"
-                variant="link"
-                color="danger"
-                confirm="Delete user?"
-                asp-action="Delete"
-                asp-route-id="@item.Id"&gt;
-                Delete
-            &lt;/noundry-button&gt;
-        &lt;/template&gt;
-    &lt;/noundry-table-column&gt;
+ &lt;noundry-table-column header="Actions"&gt;
+ &lt;template&gt;
+ &lt;noundry-button
+ size="sm"
+ variant="link"
+ href="@Url.Action("Edit", new { id = item.Id })"&gt;
+ Edit
+ &lt;/noundry-button&gt;
+ &lt;noundry-button
+ size="sm"
+ variant="link"
+ color="danger"
+ confirm="Delete user?"
+ asp-action="Delete"
+ asp-route-id="@item.Id"&gt;
+ Delete
+ &lt;/noundry-button&gt;
+ &lt;/template&gt;
+ &lt;/noundry-table-column&gt;
 &lt;/noundry-data-table&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Pricing Cards -->
-            <div x-show="filteredBlocks.some(b => b.id === 'pricing-cards')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Pricing Cards</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Pricing tier cards with feature lists</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="grid md:grid-cols-3 gap-6">
-                            <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow text-center">
-                                <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Starter</h3>
-                                <div class="text-4xl font-bold mb-4 text-gray-900 dark:text-white">$29<span class="text-lg">/mo</span></div>
-                                <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-400">
-                                    <li>5 Projects</li>
-                                    <li>Basic Support</li>
-                                </ul>
-                                <button class="w-full bg-gray-600 text-white py-2 rounded">Choose</button>
-                            </div>
-                            <div class="bg-blue-600 text-white p-6 rounded-lg shadow-lg text-center transform scale-105">
-                                <h3 class="text-xl font-bold mb-2">Pro</h3>
-                                <div class="text-4xl font-bold mb-4">$99<span class="text-lg">/mo</span></div>
-                                <ul class="space-y-2 mb-6 text-sm">
-                                    <li>Unlimited Projects</li>
-                                    <li>Priority Support</li>
-                                </ul>
-                                <button class="w-full bg-white text-blue-600 py-2 rounded font-semibold">Choose</button>
-                            </div>
-                            <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow text-center">
-                                <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Enterprise</h3>
-                                <div class="text-4xl font-bold mb-4 text-gray-900 dark:text-white">$299<span class="text-lg">/mo</span></div>
-                                <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-400">
-                                    <li>Everything</li>
-                                    <li>24/7 Support</li>
-                                </ul>
-                                <button class="w-full bg-gray-600 text-white py-2 rounded">Choose</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Pricing.cshtml</span>
-                            <button onclick="copyCode('pricing-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="pricing-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-3 gap-6"&gt;
-    @foreach(var plan in Model.Plans)
-    {
-        &lt;noundry-card
-            class="text-center @(plan.Featured ? "featured" : "")"&gt;
-            &lt;h3 class="text-xl font-bold mb-2"&gt;@plan.Name&lt;/h3&gt;
-            &lt;div class="text-4xl font-bold mb-4"&gt;
-                $@plan.Price&lt;span class="text-lg"&gt;/mo&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;ul class="space-y-2 mb-6 text-sm"&gt;
-                @foreach(var feature in plan.Features)
-                {
-                    &lt;li&gt;@feature&lt;/li&gt;
-                }
-            &lt;/ul&gt;
-            &lt;noundry-button
-                class="w-full"
-                variant="@(plan.Featured ? "primary" : "secondary")"
-                href="@Url.Action("Subscribe", new { id = plan.Id })"&gt;
-                Choose Plan
-            &lt;/noundry-button&gt;
-        &lt;/noundry-card&gt;
-    }
+ <!-- Pricing Cards -->
+ <div x-show="filteredBlocks.some(b => b.id === 'pricing-cards')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Pricing Cards</h2>
+ <p class="text-zinc-400">Pricing tier cards with feature lists</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="grid md:grid-cols-3 gap-6">
+ <div class="bg-zinc-950 p-6 rounded-lg shadow text-center">
+ <h3 class="text-xl font-bold mb-2 text-white">Starter</h3>
+ <div class="text-4xl font-bold mb-4 text-white">$29<span class="text-lg">/mo</span></div>
+ <ul class="space-y-2 mb-6 text-sm text-zinc-500">
+ <li>5 Projects</li>
+ <li>Basic Support</li>
+ </ul>
+ <button class="w-full bg-zinc-700 text-white py-2 rounded">Choose</button>
+ </div>
+ <div class="bg-blue-600 text-white p-6 rounded-lg shadow-lg text-center transform scale-105">
+ <h3 class="text-xl font-bold mb-2">Pro</h3>
+ <div class="text-4xl font-bold mb-4">$99<span class="text-lg">/mo</span></div>
+ <ul class="space-y-2 mb-6 text-sm">
+ <li>Unlimited Projects</li>
+ <li>Priority Support</li>
+ </ul>
+ <button class="w-full bg-white/[0.02] text-indigo-400 py-2 rounded font-semibold">Choose</button>
+ </div>
+ <div class="bg-zinc-950 p-6 rounded-lg shadow text-center">
+ <h3 class="text-xl font-bold mb-2 text-white">Enterprise</h3>
+ <div class="text-4xl font-bold mb-4 text-white">$299<span class="text-lg">/mo</span></div>
+ <ul class="space-y-2 mb-6 text-sm text-zinc-500">
+ <li>Everything</li>
+ <li>24/7 Support</li>
+ </ul>
+ <button class="w-full bg-zinc-700 text-white py-2 rounded">Choose</button>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Pricing.cshtml</span>
+ <button onclick="copyCode('pricing-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="pricing-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-3 gap-6"&gt;
+ @foreach(var plan in Model.Plans)
+ {
+ &lt;noundry-card
+ class="text-center @(plan.Featured ? "featured" : "")"&gt;
+ &lt;h3 class="text-xl font-bold mb-2"&gt;@plan.Name&lt;/h3&gt;
+ &lt;div class="text-4xl font-bold mb-4"&gt;
+ $@plan.Price&lt;span class="text-lg"&gt;/mo&lt;/span&gt;
+ &lt;/div&gt;
+ &lt;ul class="space-y-2 mb-6 text-sm"&gt;
+ @foreach(var feature in plan.Features)
+ {
+ &lt;li&gt;@feature&lt;/li&gt;
+ }
+ &lt;/ul&gt;
+ &lt;noundry-button
+ class="w-full"
+ variant="@(plan.Featured ? "primary" : "secondary")"
+ href="@Url.Action("Subscribe", new { id = plan.Id })"&gt;
+ Choose Plan
+ &lt;/noundry-button&gt;
+ &lt;/noundry-card&gt;
+ }
 &lt;/div&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Modal Dialog -->
-            <div x-show="filteredBlocks.some(b => b.id === 'modal')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Modal Dialog</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Popup modal window with overlay</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="relative">
-                            <div class="bg-black/50 p-16 rounded-xl flex items-center justify-center">
-                                <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-xl max-w-md w-full">
-                                    <div class="flex justify-between items-center mb-4">
-                                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Confirm Action</h3>
-                                        <button class="text-gray-500 hover:text-gray-700">✕</button>
-                                    </div>
-                                    <p class="text-gray-600 dark:text-gray-400 mb-6">Are you sure you want to delete this item?</p>
-                                    <div class="flex gap-3 justify-end">
-                                        <button class="px-4 py-2 border rounded-lg text-gray-700 dark:text-gray-300">Cancel</button>
-                                        <button class="px-4 py-2 bg-red-600 text-white rounded-lg">Delete</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Modal.cshtml</span>
-                            <button onclick="copyCode('modal-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="modal-code" class="text-sm font-mono"><code>&lt;noundry-modal
-    id="confirmModal"
-    title="Confirm Action"
-    size="md"&gt;
+ <!-- Modal Dialog -->
+ <div x-show="filteredBlocks.some(b => b.id === 'modal')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Modal Dialog</h2>
+ <p class="text-zinc-400">Popup modal window with overlay</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="relative">
+ <div class="bg-black/50 p-16 rounded-xl flex items-center justify-center">
+ <div class="bg-zinc-950 p-6 rounded-lg shadow-xl max-w-md w-full">
+ <div class="flex justify-between items-center mb-4">
+ <h3 class="text-xl font-bold text-white">Confirm Action</h3>
+ <button class="text-zinc-500 hover:text-zinc-400">✕</button>
+ </div>
+ <p class="text-zinc-500 mb-6">Are you sure you want to delete this item?</p>
+ <div class="flex gap-3 justify-end">
+ <button class="px-4 py-2 border rounded-lg text-zinc-400">Cancel</button>
+ <button class="px-4 py-2 bg-red-600 text-white rounded-lg">Delete</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Modal.cshtml</span>
+ <button onclick="copyCode('modal-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="modal-code" class="text-sm font-mono"><code>&lt;noundry-modal
+ id="confirmModal"
+ title="Confirm Action"
+ size="md"&gt;
 
-    &lt;p&gt;Are you sure you want to delete this item?&lt;/p&gt;
+ &lt;p&gt;Are you sure you want to delete this item?&lt;/p&gt;
 
-    &lt;noundry-modal-footer&gt;
-        &lt;noundry-button
-            variant="secondary"
-            data-modal-close&gt;
-            Cancel
-        &lt;/noundry-button&gt;
+ &lt;noundry-modal-footer&gt;
+ &lt;noundry-button
+ variant="secondary"
+ data-modal-close&gt;
+ Cancel
+ &lt;/noundry-button&gt;
 
-        &lt;noundry-button
-            variant="danger"
-            asp-action="Delete"
-            asp-route-id="@Model.Id"&gt;
-            Delete
-        &lt;/noundry-button&gt;
-    &lt;/noundry-modal-footer&gt;
+ &lt;noundry-button
+ variant="danger"
+ asp-action="Delete"
+ asp-route-id="@Model.Id"&gt;
+ Delete
+ &lt;/noundry-button&gt;
+ &lt;/noundry-modal-footer&gt;
 &lt;/noundry-modal&gt;
 
 &lt;!-- Trigger Button --&gt;
 &lt;noundry-button data-modal-target="confirmModal"&gt;
-    Open Modal
+ Open Modal
 &lt;/noundry-button&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Alert Notification -->
-            <div x-show="filteredBlocks.some(b => b.id === 'alert-notification')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Alert Notification</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Success, error, warning, and info alerts</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl space-y-4">
-                        <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg flex items-center gap-3">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                            <span>Success! Your changes have been saved.</span>
-                        </div>
-                        <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg flex items-center gap-3">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
-                            <span>Error! Something went wrong.</span>
-                        </div>
-                        <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded-lg flex items-center gap-3">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                            <span>Warning! Please review your input.</span>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Alerts.cshtml</span>
-                            <button onclick="copyCode('alert-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="alert-code" class="text-sm font-mono"><code>&lt;!-- Success Alert --&gt;
+ <!-- Alert Notification -->
+ <div x-show="filteredBlocks.some(b => b.id === 'alert-notification')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Alert Notification</h2>
+ <p class="text-zinc-400">Success, error, warning, and info alerts</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl space-y-4">
+ <div class="bg-emerald-500/10 border border-green-200 text-emerald-400 px-4 py-3 rounded-lg flex items-center gap-3">
+ <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+ <span>Success! Your changes have been saved.</span>
+ </div>
+ <div class="bg-red-500/10 border border-red-200 text-red-800 px-4 py-3 rounded-lg flex items-center gap-3">
+ <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+ <span>Error! Something went wrong.</span>
+ </div>
+ <div class="bg-amber-500/10 border border-yellow-200 text-yellow-800 px-4 py-3 rounded-lg flex items-center gap-3">
+ <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+ <span>Warning! Please review your input.</span>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Alerts.cshtml</span>
+ <button onclick="copyCode('alert-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="alert-code" class="text-sm font-mono"><code>&lt;!-- Success Alert --&gt;
 &lt;noundry-alert
-    variant="success"
-    icon="check-circle"
-    dismissible="true"&gt;
-    Success! Your changes have been saved.
+ variant="success"
+ icon="check-circle"
+ dismissible="true"&gt;
+ Success! Your changes have been saved.
 &lt;/noundry-alert&gt;
 
 &lt;!-- Error Alert --&gt;
 &lt;noundry-alert
-    variant="danger"
-    icon="x-circle"
-    dismissible="true"&gt;
-    Error! Something went wrong.
+ variant="danger"
+ icon="x-circle"
+ dismissible="true"&gt;
+ Error! Something went wrong.
 &lt;/noundry-alert&gt;
 
 &lt;!-- Warning Alert --&gt;
 &lt;noundry-alert
-    variant="warning"
-    icon="exclamation"
-    dismissible="true"&gt;
-    Warning! Please review your input.
+ variant="warning"
+ icon="exclamation"
+ dismissible="true"&gt;
+ Warning! Please review your input.
 &lt;/noundry-alert&gt;
 
 &lt;!-- Info Alert --&gt;
 &lt;noundry-alert
-    variant="info"
-    icon="information-circle"
-    dismissible="true"&gt;
-    Info: New features are available.
+ variant="info"
+ icon="information-circle"
+ dismissible="true"&gt;
+ Info: New features are available.
 &lt;/noundry-alert&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Navigation Bar -->
-            <div x-show="filteredBlocks.some(b => b.id === 'navbar')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Navigation Bar</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Responsive navigation with dropdown menus</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <nav class="bg-white dark:bg-gray-900 border rounded-lg px-4 py-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xl font-bold text-gray-900 dark:text-white">Logo</span>
-                                <div class="hidden md:flex gap-6">
-                                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
-                                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
-                                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                                    <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
-                                </div>
-                                <button class="md:hidden text-gray-700 dark:text-gray-300">☰</button>
-                            </div>
-                        </nav>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">_Layout.cshtml</span>
-                            <button onclick="copyCode('navbar-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="navbar-code" class="text-sm font-mono"><code>&lt;noundry-navbar brand="My App" sticky="true"&gt;
-    &lt;noundry-nav-items&gt;
-        &lt;noundry-nav-link
-            asp-page="/Index"
-            active-class="active"&gt;
-            Home
-        &lt;/noundry-nav-link&gt;
+ <!-- Navigation Bar -->
+ <div x-show="filteredBlocks.some(b => b.id === 'navbar')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Navigation Bar</h2>
+ <p class="text-zinc-400">Responsive navigation with dropdown menus</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <nav class="bg-zinc-950 border rounded-lg px-4 py-3">
+ <div class="flex items-center justify-between">
+ <span class="text-xl font-bold text-white">Logo</span>
+ <div class="hidden md:flex gap-6">
+ <a href="#" class="text-zinc-400 hover:text-indigo-400">Home</a>
+ <a href="#" class="text-zinc-400 hover:text-indigo-400">Products</a>
+ <a href="#" class="text-zinc-400 hover:text-indigo-400">About</a>
+ <a href="#" class="text-zinc-400 hover:text-indigo-400">Contact</a>
+ </div>
+ <button class="md:hidden text-zinc-400">☰</button>
+ </div>
+ </nav>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">_Layout.cshtml</span>
+ <button onclick="copyCode('navbar-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="navbar-code" class="text-sm font-mono"><code>&lt;noundry-navbar brand="My App" sticky="true"&gt;
+ &lt;noundry-nav-items&gt;
+ &lt;noundry-nav-link
+ asp-page="/Index"
+ active-class="active"&gt;
+ Home
+ &lt;/noundry-nav-link&gt;
 
-        &lt;noundry-nav-dropdown title="Products"&gt;
-            &lt;noundry-dropdown-item asp-page="/Products/All"&gt;
-                All Products
-            &lt;/noundry-dropdown-item&gt;
-            &lt;noundry-dropdown-item asp-page="/Products/New"&gt;
-                New Arrivals
-            &lt;/noundry-dropdown-item&gt;
-            &lt;noundry-dropdown-divider /&gt;
-            &lt;noundry-dropdown-item asp-page="/Products/Sale"&gt;
-                Sale
-            &lt;/noundry-dropdown-item&gt;
-        &lt;/noundry-nav-dropdown&gt;
+ &lt;noundry-nav-dropdown title="Products"&gt;
+ &lt;noundry-dropdown-item asp-page="/Products/All"&gt;
+ All Products
+ &lt;/noundry-dropdown-item&gt;
+ &lt;noundry-dropdown-item asp-page="/Products/New"&gt;
+ New Arrivals
+ &lt;/noundry-dropdown-item&gt;
+ &lt;noundry-dropdown-divider /&gt;
+ &lt;noundry-dropdown-item asp-page="/Products/Sale"&gt;
+ Sale
+ &lt;/noundry-dropdown-item&gt;
+ &lt;/noundry-nav-dropdown&gt;
 
-        &lt;noundry-nav-link asp-page="/About"&gt;
-            About
-        &lt;/noundry-nav-link&gt;
+ &lt;noundry-nav-link asp-page="/About"&gt;
+ About
+ &lt;/noundry-nav-link&gt;
 
-        &lt;noundry-nav-link asp-page="/Contact"&gt;
-            Contact
-        &lt;/noundry-nav-link&gt;
-    &lt;/noundry-nav-items&gt;
+ &lt;noundry-nav-link asp-page="/Contact"&gt;
+ Contact
+ &lt;/noundry-nav-link&gt;
+ &lt;/noundry-nav-items&gt;
 
-    &lt;noundry-nav-actions&gt;
-        @if (User.Identity.IsAuthenticated)
-        {
-            &lt;noundry-button
-                asp-page="/Account/Logout"
-                variant="outline"
-                size="sm"&gt;
-                Logout
-            &lt;/noundry-button&gt;
-        }
-        else
-        {
-            &lt;noundry-button
-                asp-page="/Account/Login"
-                variant="primary"
-                size="sm"&gt;
-                Login
-            &lt;/noundry-button&gt;
-        }
-    &lt;/noundry-nav-actions&gt;
+ &lt;noundry-nav-actions&gt;
+ @if (User.Identity.IsAuthenticated)
+ {
+ &lt;noundry-button
+ asp-page="/Account/Logout"
+ variant="outline"
+ size="sm"&gt;
+ Logout
+ &lt;/noundry-button&gt;
+ }
+ else
+ {
+ &lt;noundry-button
+ asp-page="/Account/Login"
+ variant="primary"
+ size="sm"&gt;
+ Login
+ &lt;/noundry-button&gt;
+ }
+ &lt;/noundry-nav-actions&gt;
 &lt;/noundry-navbar&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Feature Grid -->
-            <div x-show="filteredBlocks.some(b => b.id === 'feature-grid')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Feature Grid</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Product features showcase with icons</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow">
-                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                                    <span class="text-2xl">⚡</span>
-                                </div>
-                                <h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Fast Performance</h3>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Lightning-fast load times</p>
-                            </div>
-                            <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow">
-                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                                    <span class="text-2xl">🔒</span>
-                                </div>
-                                <h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Secure</h3>
-                                <p class="text-sm text-gray-600 dark:text-gray-400">Enterprise-grade security</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Features.cshtml</span>
-                            <button onclick="copyCode('features-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="features-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-2 gap-6"&gt;
-    @foreach(var feature in Model.Features)
-    {
-        &lt;noundry-card&gt;
-            &lt;div class="w-12 h-12 bg-@feature.Color-100 rounded-lg flex items-center justify-center mb-4"&gt;
-                &lt;span class="text-2xl"&gt;@feature.Icon&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;h3 class="text-lg font-bold mb-2"&gt;@feature.Title&lt;/h3&gt;
-            &lt;p class="text-sm text-gray-600"&gt;@feature.Description&lt;/p&gt;
-        &lt;/noundry-card&gt;
-    }
+ <!-- Feature Grid -->
+ <div x-show="filteredBlocks.some(b => b.id === 'feature-grid')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Feature Grid</h2>
+ <p class="text-zinc-400">Product features showcase with icons</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="grid md:grid-cols-2 gap-6">
+ <div class="bg-zinc-950 p-6 rounded-lg shadow">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-4">
+ <span class="text-2xl">⚡</span>
+ </div>
+ <h3 class="text-lg font-bold mb-2 text-white">Fast Performance</h3>
+ <p class="text-sm text-zinc-500">Lightning-fast load times</p>
+ </div>
+ <div class="bg-zinc-950 p-6 rounded-lg shadow">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-4">
+ <span class="text-2xl">🔒</span>
+ </div>
+ <h3 class="text-lg font-bold mb-2 text-white">Secure</h3>
+ <p class="text-sm text-zinc-500">Enterprise-grade security</p>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Features.cshtml</span>
+ <button onclick="copyCode('features-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="features-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-2 gap-6"&gt;
+ @foreach(var feature in Model.Features)
+ {
+ &lt;noundry-card&gt;
+ &lt;div class="w-12 h-12 bg-@feature.Color-100 rounded-lg flex items-center justify-center mb-4"&gt;
+ &lt;span class="text-2xl"&gt;@feature.Icon&lt;/span&gt;
+ &lt;/div&gt;
+ &lt;h3 class="text-lg font-bold mb-2"&gt;@feature.Title&lt;/h3&gt;
+ &lt;p class="text-sm text-zinc-500"&gt;@feature.Description&lt;/p&gt;
+ &lt;/noundry-card&gt;
+ }
 &lt;/div&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Blog Grid -->
-            <div x-show="filteredBlocks.some(b => b.id === 'blog-grid')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Blog Grid</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Blog post cards with images and excerpts</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div class="bg-white dark:bg-gray-900 rounded-lg shadow overflow-hidden">
-                                <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-500"></div>
-                                <div class="p-6">
-                                    <div class="text-xs text-blue-600 font-semibold mb-2">Technology</div>
-                                    <h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Getting Started with Noundry</h3>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Learn how to build modern .NET applications...</p>
-                                    <a href="#" class="text-blue-600 text-sm font-semibold hover:underline">Read More →</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Blog.cshtml</span>
-                            <button onclick="copyCode('blog-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="blog-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-3 gap-6"&gt;
-    @foreach(var post in Model.Posts)
-    {
-        &lt;noundry-card class="overflow-hidden"&gt;
-            &lt;img src="@post.ImageUrl" alt="@post.Title" class="w-full h-48 object-cover" /&gt;
+ <!-- Blog Grid -->
+ <div x-show="filteredBlocks.some(b => b.id === 'blog-grid')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Blog Grid</h2>
+ <p class="text-zinc-400">Blog post cards with images and excerpts</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="grid md:grid-cols-2 gap-6">
+ <div class="bg-zinc-950 rounded-lg shadow overflow-hidden">
+ <div class="h-48 bg-zinc-950"></div>
+ <div class="p-6">
+ <div class="text-xs text-indigo-400 font-semibold mb-2">Technology</div>
+ <h3 class="text-lg font-bold mb-2 text-white">Getting Started with Noundry</h3>
+ <p class="text-sm text-zinc-500 mb-4">Learn how to build modern .NET applications...</p>
+ <a href="#" class="text-indigo-400 text-sm font-semibold hover:underline">Read More →</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Blog.cshtml</span>
+ <button onclick="copyCode('blog-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="blog-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-3 gap-6"&gt;
+ @foreach(var post in Model.Posts)
+ {
+ &lt;noundry-card class="overflow-hidden"&gt;
+ &lt;img src="@post.ImageUrl" alt="@post.Title" class="w-full h-48 object-cover" /&gt;
 
-            &lt;div class="p-6"&gt;
-                &lt;noundry-badge text="@post.Category" variant="primary" /&gt;
+ &lt;div class="p-6"&gt;
+ &lt;noundry-badge text="@post.Category" variant="primary" /&gt;
 
-                &lt;h3 class="text-lg font-bold mt-2 mb-2"&gt;
-                    @post.Title
-                &lt;/h3&gt;
+ &lt;h3 class="text-lg font-bold mt-2 mb-2"&gt;
+ @post.Title
+ &lt;/h3&gt;
 
-                &lt;p class="text-sm text-gray-600 mb-4"&gt;
-                    @post.Excerpt
-                &lt;/p&gt;
+ &lt;p class="text-sm text-zinc-500 mb-4"&gt;
+ @post.Excerpt
+ &lt;/p&gt;
 
-                &lt;noundry-button
-                    href="@Url.Action("Details", new { id = post.Id })"
-                    variant="link"
-                    size="sm"&gt;
-                    Read More →
-                &lt;/noundry-button&gt;
-            &lt;/div&gt;
-        &lt;/noundry-card&gt;
-    }
+ &lt;noundry-button
+ href="@Url.Action("Details", new { id = post.Id })"
+ variant="link"
+ size="sm"&gt;
+ Read More →
+ &lt;/noundry-button&gt;
+ &lt;/div&gt;
+ &lt;/noundry-card&gt;
+ }
 &lt;/div&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Team Section -->
-            <div x-show="filteredBlocks.some(b => b.id === 'team-section')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Team Section</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Team member cards with photos and social links</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow text-center">
-                                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 mx-auto mb-4"></div>
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-white">John Doe</h3>
-                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">CEO & Founder</p>
-                                <div class="flex justify-center gap-3">
-                                    <a href="#" class="text-gray-600 hover:text-blue-600">𝕏</a>
-                                    <a href="#" class="text-gray-600 hover:text-blue-600">in</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Team.cshtml</span>
-                            <button onclick="copyCode('team-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="team-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-4 gap-6"&gt;
-    @foreach(var member in Model.TeamMembers)
-    {
-        &lt;noundry-card class="text-center"&gt;
-            &lt;img
-                src="@member.PhotoUrl"
-                alt="@member.Name"
-                class="w-24 h-24 rounded-full mx-auto mb-4 object-cover" /&gt;
+ <!-- Team Section -->
+ <div x-show="filteredBlocks.some(b => b.id === 'team-section')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Team Section</h2>
+ <p class="text-zinc-400">Team member cards with photos and social links</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="grid md:grid-cols-2 gap-6">
+ <div class="bg-zinc-950 p-6 rounded-lg shadow text-center">
+ <div class="w-24 h-24 rounded-full bg-zinc-950 mx-auto mb-4"></div>
+ <h3 class="text-lg font-bold text-white">John Doe</h3>
+ <p class="text-sm text-zinc-500 mb-4">CEO & Founder</p>
+ <div class="flex justify-center gap-3">
+ <a href="#" class="text-zinc-500 hover:text-indigo-400">𝕏</a>
+ <a href="#" class="text-zinc-500 hover:text-indigo-400">in</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Team.cshtml</span>
+ <button onclick="copyCode('team-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="team-code" class="text-sm font-mono"><code>&lt;div class="grid md:grid-cols-4 gap-6"&gt;
+ @foreach(var member in Model.TeamMembers)
+ {
+ &lt;noundry-card class="text-center"&gt;
+ &lt;img
+ src="@member.PhotoUrl"
+ alt="@member.Name"
+ class="w-24 h-24 rounded-full mx-auto mb-4 object-cover" /&gt;
 
-            &lt;h3 class="text-lg font-bold"&gt;@member.Name&lt;/h3&gt;
-            &lt;p class="text-sm text-gray-600 mb-4"&gt;@member.Title&lt;/p&gt;
+ &lt;h3 class="text-lg font-bold"&gt;@member.Name&lt;/h3&gt;
+ &lt;p class="text-sm text-zinc-500 mb-4"&gt;@member.Title&lt;/p&gt;
 
-            &lt;div class="flex justify-center gap-3"&gt;
-                @if (!string.IsNullOrEmpty(member.TwitterUrl))
-                {
-                    &lt;a href="@member.TwitterUrl" class="text-gray-600 hover:text-blue-600"&gt;
-                        &lt;i class="fab fa-twitter"&gt;&lt;/i&gt;
-                    &lt;/a&gt;
-                }
-                @if (!string.IsNullOrEmpty(member.LinkedInUrl))
-                {
-                    &lt;a href="@member.LinkedInUrl" class="text-gray-600 hover:text-blue-600"&gt;
-                        &lt;i class="fab fa-linkedin"&gt;&lt;/i&gt;
-                    &lt;/a&gt;
-                }
-            &lt;/div&gt;
-        &lt;/noundry-card&gt;
-    }
+ &lt;div class="flex justify-center gap-3"&gt;
+ @if (!string.IsNullOrEmpty(member.TwitterUrl))
+ {
+ &lt;a href="@member.TwitterUrl" class="text-zinc-500 hover:text-indigo-400"&gt;
+ &lt;i class="fab fa-twitter"&gt;&lt;/i&gt;
+ &lt;/a&gt;
+ }
+ @if (!string.IsNullOrEmpty(member.LinkedInUrl))
+ {
+ &lt;a href="@member.LinkedInUrl" class="text-zinc-500 hover:text-indigo-400"&gt;
+ &lt;i class="fab fa-linkedin"&gt;&lt;/i&gt;
+ &lt;/a&gt;
+ }
+ &lt;/div&gt;
+ &lt;/noundry-card&gt;
+ }
 &lt;/div&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Timeline -->
-            <div x-show="filteredBlocks.some(b => b.id === 'timeline')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Timeline</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Vertical timeline for milestones and history</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-md mx-auto space-y-6">
-                            <div class="flex gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">1</div>
-                                <div class="flex-1">
-                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Project Started</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">January 2024</p>
-                                    <p class="text-sm text-gray-700 dark:text-gray-300">Initial development phase began</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-600 text-white flex items-center justify-center font-bold">2</div>
-                                <div class="flex-1">
-                                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Beta Launch</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">March 2024</p>
-                                    <p class="text-sm text-gray-700 dark:text-gray-300">Released to beta testers</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Timeline.cshtml</span>
-                            <button onclick="copyCode('timeline-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="timeline-code" class="text-sm font-mono"><code>&lt;noundry-timeline&gt;
-    @foreach(var milestone in Model.Milestones)
-    {
-        &lt;noundry-timeline-item
-            number="@milestone.Order"
-            title="@milestone.Title"
-            date="@milestone.Date.ToString("MMMM yyyy")"
-            variant="@(milestone.IsCompleted ? "success" : "primary")"&gt;
-            @milestone.Description
-        &lt;/noundry-timeline-item&gt;
-    }
+ <!-- Timeline -->
+ <div x-show="filteredBlocks.some(b => b.id === 'timeline')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Timeline</h2>
+ <p class="text-zinc-400">Vertical timeline for milestones and history</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-md mx-auto space-y-6">
+ <div class="flex gap-4">
+ <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">1</div>
+ <div class="flex-1">
+ <h4 class="font-bold text-white mb-1">Project Started</h4>
+ <p class="text-sm text-zinc-500 mb-2">January 2024</p>
+ <p class="text-sm text-zinc-400">Initial development phase began</p>
+ </div>
+ </div>
+ <div class="flex gap-4">
+ <div class="flex-shrink-0 w-12 h-12 rounded-full bg-green-600 text-white flex items-center justify-center font-bold">2</div>
+ <div class="flex-1">
+ <h4 class="font-bold text-white mb-1">Beta Launch</h4>
+ <p class="text-sm text-zinc-500 mb-2">March 2024</p>
+ <p class="text-sm text-zinc-400">Released to beta testers</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Timeline.cshtml</span>
+ <button onclick="copyCode('timeline-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="timeline-code" class="text-sm font-mono"><code>&lt;noundry-timeline&gt;
+ @foreach(var milestone in Model.Milestones)
+ {
+ &lt;noundry-timeline-item
+ number="@milestone.Order"
+ title="@milestone.Title"
+ date="@milestone.Date.ToString("MMMM yyyy")"
+ variant="@(milestone.IsCompleted ? "success" : "primary")"&gt;
+ @milestone.Description
+ &lt;/noundry-timeline-item&gt;
+ }
 &lt;/noundry-timeline&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- FAQ Accordion -->
-            <div x-show="filteredBlocks.some(b => b.id === 'faq-accordion')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">FAQ Accordion</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Collapsible FAQ list with expand/collapse</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-2xl mx-auto space-y-4">
-                            <div class="bg-white dark:bg-gray-900 border rounded-lg">
-                                <button class="w-full px-6 py-4 text-left font-semibold flex justify-between items-center text-gray-900 dark:text-white">
-                                    What is Noundry?
-                                    <span>▼</span>
-                                </button>
-                                <div class="px-6 pb-4 text-sm text-gray-600 dark:text-gray-400">
-                                    Noundry is a modern development platform for building .NET applications faster.
-                                </div>
-                            </div>
-                            <div class="bg-white dark:bg-gray-900 border rounded-lg">
-                                <button class="w-full px-6 py-4 text-left font-semibold flex justify-between items-center text-gray-900 dark:text-white">
-                                    How much does it cost?
-                                    <span>▶</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">FAQ.cshtml</span>
-                            <button onclick="copyCode('faq-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="faq-code" class="text-sm font-mono"><code>&lt;noundry-accordion&gt;
-    @foreach(var faq in Model.FAQs)
-    {
-        &lt;noundry-accordion-item
-            title="@faq.Question"
-            id="faq-@faq.Id"
-            expanded="@(faq.Id == 1)"&gt;
-            @faq.Answer
-        &lt;/noundry-accordion-item&gt;
-    }
+ <!-- FAQ Accordion -->
+ <div x-show="filteredBlocks.some(b => b.id === 'faq-accordion')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">FAQ Accordion</h2>
+ <p class="text-zinc-400">Collapsible FAQ list with expand/collapse</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-2xl mx-auto space-y-4">
+ <div class="bg-zinc-950 border rounded-lg">
+ <button class="w-full px-6 py-4 text-left font-semibold flex justify-between items-center text-white">
+ What is Noundry?
+ <span>▼</span>
+ </button>
+ <div class="px-6 pb-4 text-sm text-zinc-500">
+ Noundry is a modern development platform for building .NET applications faster.
+ </div>
+ </div>
+ <div class="bg-zinc-950 border rounded-lg">
+ <button class="w-full px-6 py-4 text-left font-semibold flex justify-between items-center text-white">
+ How much does it cost?
+ <span>▶</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">FAQ.cshtml</span>
+ <button onclick="copyCode('faq-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="faq-code" class="text-sm font-mono"><code>&lt;noundry-accordion&gt;
+ @foreach(var faq in Model.FAQs)
+ {
+ &lt;noundry-accordion-item
+ title="@faq.Question"
+ id="faq-@faq.Id"
+ expanded="@(faq.Id == 1)"&gt;
+ @faq.Answer
+ &lt;/noundry-accordion-item&gt;
+ }
 &lt;/noundry-accordion&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Basic Card -->
-            <div x-show="filteredBlocks.some(b => b.id === 'card-basic')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Basic Card</h2>
-                    <p class="text-gray-600 dark:text-gray-300">Simple content card with header and footer</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-md mx-auto bg-white dark:bg-gray-900 rounded-lg shadow">
-                            <div class="px-6 py-4 border-b">
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Card Title</h3>
-                            </div>
-                            <div class="px-6 py-4">
-                                <p class="text-gray-600 dark:text-gray-400">This is the card content. You can add any elements here like text, images, or buttons.</p>
-                            </div>
-                            <div class="px-6 py-4 border-t bg-gray-50 dark:bg-gray-800">
-                                <button class="text-blue-600 text-sm font-semibold">Learn More</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Card.cshtml</span>
-                            <button onclick="copyCode('card-basic-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="card-basic-code" class="text-sm font-mono"><code>&lt;noundry-card&gt;
-    &lt;noundry-card-header&gt;
-        &lt;h3 class="text-xl font-bold"&gt;Card Title&lt;/h3&gt;
-    &lt;/noundry-card-header&gt;
+ <!-- Basic Card -->
+ <div x-show="filteredBlocks.some(b => b.id === 'card-basic')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Basic Card</h2>
+ <p class="text-zinc-400">Simple content card with header and footer</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-md mx-auto bg-zinc-950 rounded-lg shadow">
+ <div class="px-6 py-4 border-b">
+ <h3 class="text-xl font-bold text-white">Card Title</h3>
+ </div>
+ <div class="px-6 py-4">
+ <p class="text-zinc-500">This is the card content. You can add any elements here like text, images, or buttons.</p>
+ </div>
+ <div class="px-6 py-4 border-t bg-white/[0.03]">
+ <button class="text-indigo-400 text-sm font-semibold">Learn More</button>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Card.cshtml</span>
+ <button onclick="copyCode('card-basic-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="card-basic-code" class="text-sm font-mono"><code>&lt;noundry-card&gt;
+ &lt;noundry-card-header&gt;
+ &lt;h3 class="text-xl font-bold"&gt;Card Title&lt;/h3&gt;
+ &lt;/noundry-card-header&gt;
 
-    &lt;noundry-card-body&gt;
-        &lt;p&gt;This is the card content.&lt;/p&gt;
-    &lt;/noundry-card-body&gt;
+ &lt;noundry-card-body&gt;
+ &lt;p&gt;This is the card content.&lt;/p&gt;
+ &lt;/noundry-card-body&gt;
 
-    &lt;noundry-card-footer&gt;
-        &lt;noundry-button variant="link"&gt;
-            Learn More
-        &lt;/noundry-button&gt;
-    &lt;/noundry-card-footer&gt;
+ &lt;noundry-card-footer&gt;
+ &lt;noundry-button variant="link"&gt;
+ Learn More
+ &lt;/noundry-button&gt;
+ &lt;/noundry-card-footer&gt;
 &lt;/noundry-card&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Profile Card -->
-            <div x-show="filteredBlocks.some(b => b.id === 'card-profile')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Profile Card</h2>
-                    <p class="text-gray-600 dark:text-gray-300">User profile card with avatar and stats</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-sm mx-auto bg-white dark:bg-gray-900 rounded-lg shadow overflow-hidden">
-                            <div class="h-32 bg-gradient-to-r from-blue-500 to-purple-600"></div>
-                            <div class="px-6 pb-6 text-center">
-                                <div class="w-24 h-24 rounded-full bg-white dark:bg-gray-800 mx-auto -mt-12 mb-4 border-4 border-white dark:border-gray-900 flex items-center justify-center">
-                                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-purple-500"></div>
-                                </div>
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">John Doe</h3>
-                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Software Engineer</p>
-                                <div class="grid grid-cols-3 gap-4 mb-4">
-                                    <div>
-                                        <div class="text-xl font-bold text-gray-900 dark:text-white">127</div>
-                                        <div class="text-xs text-gray-600 dark:text-gray-400">Posts</div>
-                                    </div>
-                                    <div>
-                                        <div class="text-xl font-bold text-gray-900 dark:text-white">2.5K</div>
-                                        <div class="text-xs text-gray-600 dark:text-gray-400">Followers</div>
-                                    </div>
-                                    <div>
-                                        <div class="text-xl font-bold text-gray-900 dark:text-white">512</div>
-                                        <div class="text-xs text-gray-600 dark:text-gray-400">Following</div>
-                                    </div>
-                                </div>
-                                <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold">Follow</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Profile.cshtml</span>
-                            <button onclick="copyCode('card-profile-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="card-profile-code" class="text-sm font-mono"><code>&lt;noundry-profile-card
-    user="@Model.User"
-    show-stats="true"
-    cover-image="@Model.User.CoverImageUrl"&gt;
+ <!-- Profile Card -->
+ <div x-show="filteredBlocks.some(b => b.id === 'card-profile')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Profile Card</h2>
+ <p class="text-zinc-400">User profile card with avatar and stats</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-sm mx-auto bg-zinc-950 rounded-lg shadow overflow-hidden">
+ <div class="h-32 bg-zinc-950"></div>
+ <div class="px-6 pb-6 text-center">
+ <div class="w-24 h-24 rounded-full bg-white/[0.02] mx-auto -mt-12 mb-4 border-4 border-white flex items-center justify-center">
+ <div class="w-20 h-20 rounded-full bg-zinc-950"></div>
+ </div>
+ <h3 class="text-xl font-bold text-white mb-1">John Doe</h3>
+ <p class="text-sm text-zinc-500 mb-4">Software Engineer</p>
+ <div class="grid grid-cols-3 gap-4 mb-4">
+ <div>
+ <div class="text-xl font-bold text-white">127</div>
+ <div class="text-xs text-zinc-500">Posts</div>
+ </div>
+ <div>
+ <div class="text-xl font-bold text-white">2.5K</div>
+ <div class="text-xs text-zinc-500">Followers</div>
+ </div>
+ <div>
+ <div class="text-xl font-bold text-white">512</div>
+ <div class="text-xs text-zinc-500">Following</div>
+ </div>
+ </div>
+ <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold">Follow</button>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Profile.cshtml</span>
+ <button onclick="copyCode('card-profile-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="card-profile-code" class="text-sm font-mono"><code>&lt;noundry-profile-card
+ user="@Model.User"
+ show-stats="true"
+ cover-image="@Model.User.CoverImageUrl"&gt;
 
-    &lt;noundry-profile-stats&gt;
-        &lt;noundry-stat label="Posts" value="@Model.User.PostCount" /&gt;
-        &lt;noundry-stat label="Followers" value="@Model.User.FollowerCount" /&gt;
-        &lt;noundry-stat label="Following" value="@Model.User.FollowingCount" /&gt;
-    &lt;/noundry-profile-stats&gt;
+ &lt;noundry-profile-stats&gt;
+ &lt;noundry-stat label="Posts" value="@Model.User.PostCount" /&gt;
+ &lt;noundry-stat label="Followers" value="@Model.User.FollowerCount" /&gt;
+ &lt;noundry-stat label="Following" value="@Model.User.FollowingCount" /&gt;
+ &lt;/noundry-profile-stats&gt;
 
-    &lt;noundry-profile-actions&gt;
-        &lt;noundry-button
-            asp-action="Follow"
-            asp-route-id="@Model.User.Id"
-            variant="primary"
-            class="w-full"&gt;
-            Follow
-        &lt;/noundry-button&gt;
-    &lt;/noundry-profile-actions&gt;
+ &lt;noundry-profile-actions&gt;
+ &lt;noundry-button
+ asp-action="Follow"
+ asp-route-id="@Model.User.Id"
+ variant="primary"
+ class="w-full"&gt;
+ Follow
+ &lt;/noundry-button&gt;
+ &lt;/noundry-profile-actions&gt;
 &lt;/noundry-profile-card&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Product Card -->
-            <div x-show="filteredBlocks.some(b => b.id === 'card-product')" class="mb-20">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Product Card</h2>
-                    <p class="text-gray-600 dark:text-gray-300">E-commerce product card with price and add to cart</p>
-                </div>
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                        <div class="max-w-sm mx-auto bg-white dark:bg-gray-900 rounded-lg shadow overflow-hidden">
-                            <div class="h-64 bg-gradient-to-br from-orange-300 to-pink-400"></div>
-                            <div class="p-6">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">Premium Headphones</h3>
-                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">In Stock</span>
-                                </div>
-                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">High-quality wireless headphones with noise cancellation</p>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="text-2xl font-bold text-gray-900 dark:text-white">$299.99</div>
-                                    <div class="flex gap-1">
-                                        <span class="text-yellow-400">★★★★★</span>
-                                        <span class="text-sm text-gray-600 dark:text-gray-400">(128)</span>
-                                    </div>
-                                </div>
-                                <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700">Add to Cart</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-black rounded-xl overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-3 bg-gray-800 border-b border-gray-700">
-                            <span class="text-gray-400 text-sm font-mono">Product.cshtml</span>
-                            <button onclick="copyCode('card-product-code')" class="px-3 py-1 bg-primary-600 text-white text-xs rounded hover:bg-primary-700">Copy</button>
-                        </div>
-                        <div class="p-6 overflow-x-auto">
-                            <pre id="card-product-code" class="text-sm font-mono"><code>&lt;noundry-product-card product="@Model.Product"&gt;
-    &lt;noundry-product-image src="@Model.Product.ImageUrl" alt="@Model.Product.Name" /&gt;
+ <!-- Product Card -->
+ <div x-show="filteredBlocks.some(b => b.id === 'card-product')" class="mb-20">
+ <div class="mb-6">
+ <h2 class="text-3xl font-bold text-white mb-2">Product Card</h2>
+ <p class="text-zinc-400">E-commerce product card with price and add to cart</p>
+ </div>
+ <div class="grid lg:grid-cols-2 gap-8 items-start">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="max-w-sm mx-auto bg-zinc-950 rounded-lg shadow overflow-hidden">
+ <div class="h-64 bg-zinc-950"></div>
+ <div class="p-6">
+ <div class="flex justify-between items-start mb-2">
+ <h3 class="text-lg font-bold text-white">Premium Headphones</h3>
+ <span class="px-2 py-1 bg-emerald-500/10 text-emerald-400 text-xs rounded">In Stock</span>
+ </div>
+ <p class="text-sm text-zinc-500 mb-4">High-quality wireless headphones with noise cancellation</p>
+ <div class="flex items-center justify-between mb-4">
+ <div class="text-2xl font-bold text-white">$299.99</div>
+ <div class="flex gap-1">
+ <span class="text-yellow-400">★★★★★</span>
+ <span class="text-sm text-zinc-500">(128)</span>
+ </div>
+ </div>
+ <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700">Add to Cart</button>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-xl overflow-hidden">
+ <div class="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+ <span class="text-zinc-500 text-sm font-mono">Product.cshtml</span>
+ <button onclick="copyCode('card-product-code')" class="px-3 py-1 bg-indigo-500 text-white text-xs rounded hover:bg-indigo-600">Copy</button>
+ </div>
+ <div class="p-6 overflow-x-auto">
+ <pre id="card-product-code" class="text-sm font-mono"><code>&lt;noundry-product-card product="@Model.Product"&gt;
+ &lt;noundry-product-image src="@Model.Product.ImageUrl" alt="@Model.Product.Name" /&gt;
 
-    &lt;noundry-product-header&gt;
-        &lt;h3 class="text-lg font-bold"&gt;@Model.Product.Name&lt;/h3&gt;
-        &lt;noundry-badge
-            text="@(Model.Product.InStock ? "In Stock" : "Out of Stock")"
-            variant="@(Model.Product.InStock ? "success" : "danger")" /&gt;
-    &lt;/noundry-product-header&gt;
+ &lt;noundry-product-header&gt;
+ &lt;h3 class="text-lg font-bold"&gt;@Model.Product.Name&lt;/h3&gt;
+ &lt;noundry-badge
+ text="@(Model.Product.InStock ? "In Stock" : "Out of Stock")"
+ variant="@(Model.Product.InStock ? "success" : "danger")" /&gt;
+ &lt;/noundry-product-header&gt;
 
-    &lt;noundry-product-description&gt;
-        @Model.Product.Description
-    &lt;/noundry-product-description&gt;
+ &lt;noundry-product-description&gt;
+ @Model.Product.Description
+ &lt;/noundry-product-description&gt;
 
-    &lt;noundry-product-footer&gt;
-        &lt;div class="flex justify-between items-center mb-4"&gt;
-            &lt;div class="text-2xl font-bold"&gt;
-                $@Model.Product.Price.ToString("F2")
-            &lt;/div&gt;
-            &lt;noundry-rating
-                value="@Model.Product.AverageRating"
-                count="@Model.Product.ReviewCount" /&gt;
-        &lt;/div&gt;
+ &lt;noundry-product-footer&gt;
+ &lt;div class="flex justify-between items-center mb-4"&gt;
+ &lt;div class="text-2xl font-bold"&gt;
+ $@Model.Product.Price.ToString("F2")
+ &lt;/div&gt;
+ &lt;noundry-rating
+ value="@Model.Product.AverageRating"
+ count="@Model.Product.ReviewCount" /&gt;
+ &lt;/div&gt;
 
-        &lt;noundry-button
-            asp-action="AddToCart"
-            asp-route-id="@Model.Product.Id"
-            variant="primary"
-            class="w-full"&gt;
-            Add to Cart
-        &lt;/noundry-button&gt;
-    &lt;/noundry-product-footer&gt;
+ &lt;noundry-button
+ asp-action="AddToCart"
+ asp-route-id="@Model.Product.Id"
+ variant="primary"
+ class="w-full"&gt;
+ Add to Cart
+ &lt;/noundry-button&gt;
+ &lt;/noundry-product-footer&gt;
 &lt;/noundry-product-card&gt;</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- No Results Message -->
-            <div x-show="filteredBlocks.length === 0" class="text-center py-16">
-                <svg class="w-16 h-16 mx-auto text-gray-400 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No blocks found</h3>
-                <p class="text-gray-600 dark:text-gray-400">Try adjusting your search or filters</p>
-            </div>
+ <!-- No Results Message -->
+ <div x-show="filteredBlocks.length === 0" class="text-center py-16">
+ <svg class="w-16 h-16 mx-auto text-zinc-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ <h3 class="text-xl font-semibold text-zinc-400 mb-2">No blocks found</h3>
+ <p class="text-zinc-500">Try adjusting your search or filters</p>
+ </div>
 
-        </div>
-    </section>
+ </div>
+ </section>
 
-    <section class="py-20 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-900">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Ready to Build with Noundry UI?</h2>
-            <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
-                Install Noundry.UI and start building beautiful interfaces with these ready-to-use blocks
-            </p>
-            <div class="flex gap-4 justify-center">
-                <a href="getting-started.html" class="inline-block bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
-                    Get Started Free
-                </a>
-                <a href="index.html#home" class="inline-block border-2 border-purple-600 text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 px-8 py-4 rounded-lg font-semibold transition-colors">
-                    Join Waitlist
-                </a>
-            </div>
-        </div>
-    </section>
-    <%= footer %>
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 text-center">
+ <h2 class="text-3xl font-bold text-white mb-6">Ready to Build with Noundry UI?</h2>
+ <p class="text-xl text-zinc-400 mb-8">
+ Install Noundry.UI and start building beautiful interfaces with these ready-to-use blocks
+ </p>
+ <div class="flex gap-4 justify-center">
+ <a href="getting-started.html" class="inline-block bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+ Get Started Free
+ </a>
+ <a href="index.html#home" class="inline-block border border-purple-500/30 text-purple-400 hover:bg-purple-500/10 px-8 py-4 rounded-lg font-semibold transition-colors">
+ Join Waitlist
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
 </body>
 </html>

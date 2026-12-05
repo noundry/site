@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Tailbreeze Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Tailbreeze</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Tailbreeze</h1>
+ <p class="text-xl text-zinc-400 mb-6">Tailwind CSS integration for ASP.NET Core without Node.js. Automatic CLI management, hot reload in development, optimized builds for production, and seamless Noundry.UI integration.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full text-sm font-medium">v1.3.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">.NET 8.0 / 9.0 / 10.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">Tailwind v3.x & v4.x</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">No Node.js Required</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Runtime package (server-side apps)</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Tailbreeze</span><br>
+ <span class="text-zinc-500"># Build-time package (optional, recommended)</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Tailbreeze.Build</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- How It Works -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">How It Works</h2>
+ <p class="text-zinc-400 mb-4">Tailbreeze downloads the official Tailwind CSS standalone CLI, caches it locally, and manages compilation automatically. No Node.js, npm, or manual CLI setup required.</p>
+ <div class="bg-white/[0.03] rounded-lg p-6 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre>Your Razor/Blazor Files --> Tailwind CLI (auto-downloaded) --> Compiled CSS
+(.cshtml, .razor) (cached at %LOCALAPPDATA%) (app.css)</pre>
+ </div>
+ </div>
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Configure Program.cs</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Tailbreeze.Extensions</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = <span class="text-yellow-400">WebApplication</span>.<span class="text-green-400">CreateBuilder</span>(args);
+builder.Services.<span class="text-green-400">AddRazorPages</span>();
+builder.Services.<span class="text-green-400">AddTailbreeze</span>(); <span class="text-zinc-500">// One line</span>
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">app</span> = builder.<span class="text-green-400">Build</span>();
+app.<span class="text-green-400">UseStaticFiles</span>();
+app.<span class="text-green-400">UseTailbreeze</span>(); <span class="text-zinc-500">// Serves compiled CSS</span>
+app.<span class="text-green-400">MapRazorPages</span>();
+app.<span class="text-green-400">Run</span>();</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Add CSS to Layout</h3>
+ <p class="text-zinc-400 mb-2">Register the tag helper in <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">_ViewImports.cshtml</code>:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+<pre><code><span class="text-purple-400">@addTagHelper</span> *, Tailbreeze</code></pre>
+ </div>
+ <p class="text-zinc-400 mb-2">Then add to your layout:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;head&gt;
+ &lt;<span class="text-purple-400">tailwind-link</span> <span class="text-blue-400">cdn-fallback</span>=<span class="text-orange-400">"true"</span> /&gt;
+&lt;/head&gt;
+
+<span class="text-zinc-500">&lt;!-- Or use a direct link --&gt;</span>
+&lt;link rel=<span class="text-orange-400">"stylesheet"</span> href=<span class="text-orange-400">"/tailbreeze/app.css"</span> /&gt;
+
+<span class="text-zinc-500">&lt;!-- Or Blazor component --&gt;</span>
+&lt;<span class="text-purple-400">TailwindLink</span> <span class="text-blue-400">CdnFallback</span>=<span class="text-orange-400">"true"</span> /&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Compilation Modes -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Compilation Modes</h2>
+ <p class="text-zinc-400 mb-4">Three modes to balance developer experience and output size.</p>
+ <div class="grid md:grid-cols-3 gap-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Cdn (Default)</h3>
+ <p class="text-sm text-zinc-400">CDN in dev for instant access to all classes. CLI compiles optimized CSS in production. Best DX.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Full</h3>
+ <p class="text-sm text-zinc-400">Full Tailwind CSS without tree-shaking. No CLI needed. Larger output (~300KB) but zero configuration.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Optimized</h3>
+ <p class="text-sm text-zinc-400">Traditional CLI watch mode in dev, tree-shaken output in prod. Smallest CSS (~10-50KB).</p>
+ </div>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>builder.Services.<span class="text-green-400">AddTailbreeze</span>(); <span class="text-zinc-500">// Default: Cdn mode</span>
+builder.Services.<span class="text-green-400">AddTailbreeze</span>(opts =&gt; opts.Mode = <span class="text-yellow-400">TailbreezeMode</span>.Full);
+builder.Services.<span class="text-green-400">AddTailbreeze</span>(opts =&gt; opts.Mode = <span class="text-yellow-400">TailbreezeMode</span>.Optimized);</code></pre>
+ </div>
+ </div>
+
+ <!-- Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Configuration</h2>
+ <div class="overflow-x-auto mb-6">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">Property</th><th class="text-left py-2 pr-4 text-white">Default</th><th class="text-left py-2 text-white">Description</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">TailwindVersion</td><td class="py-2 pr-4">"latest"</td><td class="py-2">Version: "latest", "3", "4", "3.4.17", "4.0.0"</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">Mode</td><td class="py-2 pr-4">Cdn</td><td class="py-2">Cdn, Full, or Optimized</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">InputCssPath</td><td class="py-2 pr-4">Styles/app.css</td><td class="py-2">Input CSS file path</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">OutputCssPath</td><td class="py-2 pr-4">css/app.css</td><td class="py-2">Output path relative to wwwroot</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">EnableHotReload</td><td class="py-2 pr-4">true</td><td class="py-2">Watch mode in development</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">MinifyCss</td><td class="py-2 pr-4">null</td><td class="py-2">null = false in dev, true in prod</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">AutoInstallCli</td><td class="py-2 pr-4">true</td><td class="py-2">Auto-download CLI if missing</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">ServePath</td><td class="py-2 pr-4">/tailbreeze/app.css</td><td class="py-2">URL for middleware to serve CSS</td></tr>
+ <tr><td class="py-2 pr-4 font-mono text-xs">CliStartupTimeoutSeconds</td><td class="py-2 pr-4">60</td><td class="py-2">Timeout for CLI to produce output</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Full Configuration Example</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>builder.Services.<span class="text-green-400">AddTailbreeze</span>(options =&gt;
+{
+ options.TailwindVersion = <span class="text-orange-400">"4"</span>;
+ options.Mode = <span class="text-yellow-400">TailbreezeMode</span>.Cdn;
+ options.InputCssPath = <span class="text-orange-400">"Styles/app.css"</span>;
+ options.OutputCssPath = <span class="text-orange-400">"css/app.css"</span>;
+ options.EnableHotReload = <span class="text-purple-400">true</span>;
+ options.MinifyCss = <span class="text-purple-400">null</span>; <span class="text-zinc-500">// Auto: false in dev, true in prod</span>
+ options.AutoInstallCli = <span class="text-purple-400">true</span>;
+ options.ContentPaths = <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt;
+ {
+ <span class="text-orange-400">"./Pages/**/*.{cshtml,razor}"</span>,
+ <span class="text-orange-400">"./Components/**/*.razor"</span>
+ };
+});</code></pre>
+ </div>
+ </div>
+
+ <!-- Project Types -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Project Type Support</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Razor Pages / MVC</h3>
+ <p class="text-sm text-zinc-400">Use runtime package with tag helper <code class="bg-white/[0.06] px-1 rounded text-xs">&lt;tailwind-link /&gt;</code>. Full hot reload support.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Blazor Server / Web App</h3>
+ <p class="text-sm text-zinc-400">Use runtime package with <code class="bg-white/[0.06] px-1 rounded text-xs">&lt;TailwindLink /&gt;</code> component or direct link.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Blazor WebAssembly</h3>
+ <p class="text-sm text-zinc-400">Build package only (<code class="bg-white/[0.06] px-1 rounded text-xs">Noundry.Tailbreeze.Build</code>). Use <code class="bg-white/[0.06] px-1 rounded text-xs">css/app.css</code> directly.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Via appsettings.json</h3>
+ <p class="text-sm text-zinc-400">Bind configuration from JSON with <code class="bg-white/[0.06] px-1 rounded text-xs">AddTailbreeze(builder.Configuration)</code>.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- MSBuild Integration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">MSBuild Integration</h2>
+ <p class="text-zinc-400 mb-4">The build package adds compile-time CSS generation via MSBuild targets.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">PropertyGroup</span>&gt;
+ &lt;<span class="text-blue-400">TailbreezeTailwindVersion</span>&gt;4&lt;/<span class="text-blue-400">TailbreezeTailwindVersion</span>&gt;
+ &lt;<span class="text-blue-400">TailbreezeInputCss</span>&gt;Styles/app.css&lt;/<span class="text-blue-400">TailbreezeInputCss</span>&gt;
+ &lt;<span class="text-blue-400">TailbreezeOutputCss</span>&gt;css/app.css&lt;/<span class="text-blue-400">TailbreezeOutputCss</span>&gt;
+ &lt;<span class="text-blue-400">TailbreezeMinify</span>&gt;false&lt;/<span class="text-blue-400">TailbreezeMinify</span>&gt;
+ &lt;<span class="text-blue-400">TailbreezeMinifyOnPublish</span>&gt;true&lt;/<span class="text-blue-400">TailbreezeMinifyOnPublish</span>&gt;
+ &lt;<span class="text-blue-400">TailbreezeCompileOnBuild</span>&gt;true&lt;/<span class="text-blue-400">TailbreezeCompileOnBuild</span>&gt;
+&lt;/<span class="text-purple-400">PropertyGroup</span>&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Component Library Integration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Component Library Integration</h2>
+ <p class="text-zinc-400 mb-4">Tailbreeze automatically detects component libraries (like Noundry.UI) that ship class list files, ensuring all component styles are included in the compiled CSS.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-zinc-500">// Automatic - no configuration needed!</span>
+builder.Services.<span class="text-green-400">AddNoundryUI</span>();
+builder.Services.<span class="text-green-400">AddTailbreeze</span>(); <span class="text-zinc-500">// Detects noundry-ui-classes.json</span>
+
+<span class="text-zinc-500">// Or with explicit paths for custom libraries</span>
+builder.Services.<span class="text-green-400">AddTailbreeze</span>(opts =&gt;
+{
+ opts.AutoDetectComponentLibraries = <span class="text-purple-400">true</span>;
+ opts.ComponentLibraryClassFiles = <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt;
+ {
+ <span class="text-orange-400">"./my-component-classes.json"</span>
+ };
+});</code></pre>
+ </div>
+ </div>
+
+ <!-- Tailwind Version Differences -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Tailwind Version Differences</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">Aspect</th><th class="text-left py-2 pr-4 text-white">Tailwind v4 (default)</th><th class="text-left py-2 text-white">Tailwind v3</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">CSS Directive</td><td class="py-2 pr-4 font-mono text-xs">@import "tailwindcss";</td><td class="py-2 font-mono text-xs">@tailwind base/components/utilities;</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Config Syntax</td><td class="py-2 pr-4 font-mono text-xs">export default { }</td><td class="py-2 font-mono text-xs">module.exports = { }</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Custom Classes</td><td class="py-2 pr-4">Direct in CSS</td><td class="py-2">Inside @layer components { }</td></tr>
+ <tr><td class="py-2 pr-4">Download</td><td class="py-2 pr-4">Latest from GitHub</td><td class="py-2">Fixed at v3.4.17 (LTS)</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Dev vs Prod -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Development vs Production</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Development</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li>CLI downloaded on first run (cached)</li>
+ <li>Watch mode auto-recompiles on file changes</li>
+ <li>CSS served with no-cache headers</li>
+ <li>CDN fallback available</li>
+ </ul>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Production</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li>CSS compiled and minified at publish time</li>
+ <li>Tree-shaken output (only used classes)</li>
+ <li>Served with immutable cache headers (1 year)</li>
+ <li>Included in publish folder</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="ui.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.UI</h3>
+ <p class="text-sm text-zinc-400">73 UI components that integrate with Tailbreeze.</p>
+ </a>
+ <a href="taghelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">TagHelpers</h3>
+ <p class="text-sm text-zinc-400">Tailwind-styled form groups and alert components.</p>
+ </a>
+ <a href="razorhelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">RazorHelpers</h3>
+ <p class="text-sm text-zinc-400">Fluent HTML builder for programmatic Razor output.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

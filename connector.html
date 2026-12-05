@@ -1,434 +1,440 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: false }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" :class="{ 'dark': darkMode }">
+<html lang="en" class="dark">
 <head>
-    <title>Noundry.Connector - API Client Generator</title>
-    <%= head %>
+ <title>Noundry.Connector - API Client Generator</title>
+ <%= head %>
 </head>
-<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
-    <%= header %>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
 
-    <!-- Hero Section -->
-    <section class="pt-20 pb-16 bg-gradient-to-br from-primary-50 to-white dark:from-gray-900 dark:to-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-                    Noundry.<span class="text-primary-600 dark:text-primary-400">Connector</span>
-                </h1>
-                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed max-w-3xl mx-auto">
-                    A powerful API connector library for .NET that provides strongly-typed HTTP clients with automatic authentication and comprehensive features.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#installation" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
-                        Get Started
-                    </a>
-                    <a href="https://github.com/noundry" class="hidden border-2 border-primary-600 text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
-                        View on GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Hero Section -->
+ <section class="pt-20 pb-16 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+ Noundry.<span class="text-indigo-400">Connector</span>
+ </h1>
+ <p class="text-xl text-zinc-400 mb-8 leading-relaxed max-w-3xl mx-auto">
+ A powerful API connector library for .NET that provides strongly-typed HTTP clients with automatic authentication and comprehensive features.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="#installation" class="bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+ Get Started
+ </a>
+ <a href="https://github.com/noundry" class="hidden border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+ View on GitHub
+ </a>
+ </div>
 
-    <!-- Features Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Key Features</h2>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">🚀 CLI Code Generator</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Interactive wizard to generate strongly-typed C# models and Refit interfaces from REST APIs.</p>
-                </div>
+ <div class="mt-8 flex flex-wrap justify-center gap-3">
+ <span class="bg-indigo-500/10 text-indigo-500 text-sm font-medium px-3 py-1 rounded-full">.NET 8</span>
+ <span class="bg-indigo-500/10 text-indigo-500 text-sm font-medium px-3 py-1 rounded-full">.NET 9</span>
+ <span class="bg-indigo-500/10 text-indigo-500 text-sm font-medium px-3 py-1 rounded-full">.NET 10</span>
+ </div>
+ </div>
+ </div>
+ </section>
 
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">🔐 Automatic Authentication</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Built-in authentication handling with support for various auth schemes and token management.</p>
-                </div>
+ <!-- Features Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Key Features</h2>
+ </div>
+ 
+ <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">🚀 CLI Code Generator</h3>
+ <p class="text-zinc-400">Interactive wizard to generate strongly-typed C# models and Refit interfaces from REST APIs.</p>
+ </div>
 
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">🎯 Type-Safe API Clients</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Compile-time safety with strongly-typed models and enhanced IntelliSense support.</p>
-                </div>
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">🔐 Automatic Authentication</h3>
+ <p class="text-zinc-400">Built-in authentication handling with support for various auth schemes and token management.</p>
+ </div>
 
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">🔄 Full CRUD Operations</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Complete support for Create, Read, Update, and Delete operations with intuitive APIs.</p>
-                </div>
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">🎯 Type-Safe API Clients</h3>
+ <p class="text-zinc-400">Compile-time safety with strongly-typed models and enhanced IntelliSense support.</p>
+ </div>
 
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">🔍 Advanced LINQ Support</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Powerful querying capabilities with full LINQ integration for complex data operations.</p>
-                </div>
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">🔄 Full CRUD Operations</h3>
+ <p class="text-zinc-400">Complete support for Create, Read, Update, and Delete operations with intuitive APIs.</p>
+ </div>
 
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">⚙️ Dependency Injection Support</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Seamless integration with ASP.NET Core DI container and modern .NET patterns.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">🔍 Rate Limiting & Caching</h3>
+ <p class="text-zinc-400">Built-in rate limiting, response caching, and request deduplication to optimize API consumption.</p>
+ </div>
 
-    <!-- Installation Section -->
-    <section id="installation" class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Installation</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Get started with Noundry.Connector in minutes</p>
-            </div>
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-6">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">⚙️ Dependency Injection Support</h3>
+ <p class="text-zinc-400">Seamless integration with ASP.NET Core DI container and modern .NET patterns.</p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-            <div class="grid lg:grid-cols-2 gap-8">
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">CLI Tool</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Install the CLI generator tool globally or locally in your project.</p>
-                    
-                    <div class="space-y-4">
-                        <div>
-                            <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Global Installation:</p>
-                            <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">dotnet tool install --global Noundry.Connector.Generator</code>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Local Installation:</p>
-                            <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">dotnet new tool-manifest<br>dotnet tool install Noundry.Connector.Generator</code>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+ <!-- Installation Section -->
+ <section id="installation" class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Installation</h2>
+ <p class="text-xl text-zinc-400">Get started with Noundry.Connector in minutes</p>
+ </div>
 
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Core Library</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Add the Noundry.Connector library to your .NET project.</p>
-                    
-                    <div>
-                        <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Package Installation:</p>
-                        <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                            <code class="text-green-400 font-mono text-sm">dotnet add package Noundry.Connector</code>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <div class="grid lg:grid-cols-2 gap-8">
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">CLI Tool</h3>
+ <p class="text-zinc-400 mb-6">Install the CLI generator tool globally or locally in your project.</p>
+ 
+ <div class="space-y-4">
+ <div>
+ <p class="text-sm font-medium text-zinc-400 mb-2">Global Installation:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">dotnet tool install --global Noundry.Connector.Cli</code>
+ </div>
+ </div>
+ 
+ <div>
+ <p class="text-sm font-medium text-zinc-400 mb-2">Local Installation:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">dotnet new tool-manifest<br>dotnet tool install Noundry.Connector.Cli</code>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <!-- CLI Workflow Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">CLI Generator Workflow</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">The CLI tool provides an interactive wizard to generate your API clients</p>
-            </div>
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Core Library</h3>
+ <p class="text-zinc-400 mb-6">Add the Noundry.Connector library to your .NET project.</p>
+ 
+ <div>
+ <p class="text-sm font-medium text-zinc-400 mb-2">Package Installation:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">dotnet add package Noundry.Connector</code>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-            <div class="grid lg:grid-cols-5 gap-4 mb-12">
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <span class="text-white font-bold text-xl">1</span>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Enter API URL</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Provide your REST API base URL</p>
-                </div>
+ <!-- CLI Workflow Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">CLI Generator Workflow</h2>
+ <p class="text-xl text-zinc-400">The CLI tool provides an interactive wizard to generate your API clients</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <span class="text-white font-bold text-xl">2</span>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Configure Auth</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Set up authentication requirements</p>
-                </div>
+ <div class="grid lg:grid-cols-5 gap-4 mb-12">
+ <div class="text-center">
+ <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+ <span class="text-white font-bold text-xl">1</span>
+ </div>
+ <h3 class="font-semibold text-white mb-2">Enter API URL</h3>
+ <p class="text-sm text-zinc-400">Provide your REST API base URL</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <span class="text-white font-bold text-xl">3</span>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Discover Endpoints</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Automatically find API endpoints</p>
-                </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+ <span class="text-white font-bold text-xl">2</span>
+ </div>
+ <h3 class="font-semibold text-white mb-2">Configure Auth</h3>
+ <p class="text-sm text-zinc-400">Set up authentication requirements</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <span class="text-white font-bold text-xl">4</span>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Analyze Schemas</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Parse response schemas and types</p>
-                </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+ <span class="text-white font-bold text-xl">3</span>
+ </div>
+ <h3 class="font-semibold text-white mb-2">Discover Endpoints</h3>
+ <p class="text-sm text-zinc-400">Automatically find API endpoints</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <span class="text-white font-bold text-xl">5</span>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Generate Code</h3>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Create ready-to-use client files</p>
-                </div>
-            </div>
-        </div>
-    </section>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+ <span class="text-white font-bold text-xl">4</span>
+ </div>
+ <h3 class="font-semibold text-white mb-2">Analyze Schemas</h3>
+ <p class="text-sm text-zinc-400">Parse response schemas and types</p>
+ </div>
 
-    <!-- CLI Commands and Options Section -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">CLI Commands & Options</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Comprehensive guide to all CLI commands and configuration options</p>
-            </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+ <span class="text-white font-bold text-xl">5</span>
+ </div>
+ <h3 class="font-semibold text-white mb-2">Generate Code</h3>
+ <p class="text-sm text-zinc-400">Create ready-to-use client files</p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-            <div class="space-y-8">
-                <!-- Basic Usage -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Basic Usage</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Start the interactive wizard to generate your API client:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Start the interactive generator
+ <!-- CLI Commands and Options Section -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">CLI Commands & Options</h2>
+ <p class="text-xl text-zinc-400">Comprehensive guide to all CLI commands and configuration options</p>
+ </div>
+
+ <div class="space-y-8">
+ <!-- Basic Usage -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Basic Usage</h3>
+ <p class="text-zinc-400 mb-6">Start the interactive wizard to generate your API client:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Start the interactive generator
 connector-gen generate
 
 # Or use the short form
 noundry-connector gen</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Command Line Options -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Command Line Options</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Skip the interactive wizard by providing parameters directly:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Generate with specific options
+ <!-- Command Line Options -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Command Line Options</h3>
+ <p class="text-zinc-400 mb-6">Skip the interactive wizard by providing parameters directly:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Generate with specific options
 connector-gen generate \
-  --url "https://api.example.com" \
-  --namespace "MyApp.ApiClients" \
-  --output "./Generated" \
-  --auth-type "Bearer" \
-  --client-name "ExampleApiClient"
+ --url "https://api.example.com" \
+ --namespace "MyApp.ApiClients" \
+ --output "./Generated" \
+ --auth-type "Bearer" \
+ --client-name "ExampleApiClient"
 
 # Available options:
---url, -u           API base URL
---namespace, -n     Generated code namespace
---output, -o        Output directory (default: ./Generated)
---auth-type, -a     Authentication type (None, ApiKey, Bearer, OAuth2)
---client-name, -c   Generated client class name
---config-file, -f   Use configuration file
---verbose, -v       Enable verbose logging
---dry-run, -d       Preview without generating files
---force             Overwrite existing files</code></pre>
-                    </div>
-                </div>
+--url, -u API base URL
+--namespace, -n Generated code namespace
+--output, -o Output directory (default: ./Generated)
+--auth-type, -a Authentication type (None, ApiKey, Bearer, OAuth2)
+--client-name, -c Generated client class name
+--config-file, -f Use configuration file
+--verbose, -v Enable verbose logging
+--dry-run, -d Preview without generating files
+--force Overwrite existing files</code></pre>
+ </div>
+ </div>
 
-                <!-- Configuration File -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Configuration File</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Create a <code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">noundry-connector.json</code> file for reusable configurations:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code>{
-  "apiUrl": "https://api.example.com",
-  "namespace": "MyApp.ApiClients",
-  "outputPath": "./Generated",
-  "clientName": "ExampleApiClient",
-  "authentication": {
-    "type": "Bearer",
-    "tokenEndpoint": "https://api.example.com/auth/token",
-    "clientId": "your-client-id",
-    "scopes": ["api.read", "api.write"]
-  },
-  "generation": {
-    "includeDocumentation": true,
-    "generateInterfaces": true,
-    "useNullableTypes": true,
-    "dateTimeFormat": "ISO8601"
-  },
-  "endpoints": {
-    "include": ["users", "posts", "comments"],
-    "exclude": ["internal", "debug"]
-  }
+ <!-- Configuration File -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Configuration File</h3>
+ <p class="text-zinc-400 mb-6">Create a <code class="bg-white/[0.06] px-2 py-1 rounded">noundry-connector.json</code> file for reusable configurations:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code>{
+ "apiUrl": "https://api.example.com",
+ "namespace": "MyApp.ApiClients",
+ "outputPath": "./Generated",
+ "clientName": "ExampleApiClient",
+ "authentication": {
+ "type": "Bearer",
+ "tokenEndpoint": "https://api.example.com/auth/token",
+ "clientId": "your-client-id",
+ "scopes": ["api.read", "api.write"]
+ },
+ "generation": {
+ "includeDocumentation": true,
+ "generateInterfaces": true,
+ "useNullableTypes": true,
+ "dateTimeFormat": "ISO8601"
+ },
+ "endpoints": {
+ "include": ["users", "posts", "comments"],
+ "exclude": ["internal", "debug"]
+ }
 }</code></pre>
-                    </div>
-                    <div class="mt-4">
-                        <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                            <code class="text-green-400 font-mono text-sm">connector-gen generate --config-file noundry-connector.json</code>
-                        </div>
-                    </div>
-                </div>
+ </div>
+ <div class="mt-4">
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">connector-gen generate --config-file noundry-connector.json</code>
+ </div>
+ </div>
+ </div>
 
-                <!-- Authentication Types -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Supported Authentication Types</h3>
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">API Key Authentication</h4>
-                            <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">--auth-type ApiKey</code>
-                            </div>
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Supports header and query parameter API keys</p>
-                        </div>
-                        
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Bearer Token</h4>
-                            <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">--auth-type Bearer</code>
-                            </div>
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">JWT and other bearer token schemes</p>
-                        </div>
-                        
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">OAuth 2.0</h4>
-                            <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">--auth-type OAuth2</code>
-                            </div>
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Full OAuth 2.0 flow with token refresh</p>
-                        </div>
-                        
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">No Authentication</h4>
-                            <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">--auth-type None</code>
-                            </div>
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">For public APIs without authentication</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Authentication Types -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Supported Authentication Types</h3>
+ <div class="grid md:grid-cols-2 gap-6">
+ <div>
+ <h4 class="font-semibold text-white mb-2">API Key Authentication</h4>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">--auth-type ApiKey</code>
+ </div>
+ <p class="text-sm text-zinc-400 mt-2">Supports header and query parameter API keys</p>
+ </div>
+ 
+ <div>
+ <h4 class="font-semibold text-white mb-2">Bearer Token</h4>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">--auth-type Bearer</code>
+ </div>
+ <p class="text-sm text-zinc-400 mt-2">JWT and other bearer token schemes</p>
+ </div>
+ 
+ <div>
+ <h4 class="font-semibold text-white mb-2">OAuth 2.0</h4>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">--auth-type OAuth2</code>
+ </div>
+ <p class="text-sm text-zinc-400 mt-2">Full OAuth 2.0 flow with token refresh</p>
+ </div>
+ 
+ <div>
+ <h4 class="font-semibold text-white mb-2">No Authentication</h4>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">--auth-type None</code>
+ </div>
+ <p class="text-sm text-zinc-400 mt-2">For public APIs without authentication</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Step-by-Step Demo Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Complete Demo Walkthrough</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Follow along with this complete example using JSONPlaceholder API</p>
-            </div>
+ <!-- Step-by-Step Demo Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Complete Demo Walkthrough</h2>
+ <p class="text-xl text-zinc-400">Follow along with this complete example using JSONPlaceholder API</p>
+ </div>
 
-            <div class="space-y-8">
-                <!-- Step 1: Installation -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-white font-bold">1</span>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Install the CLI Tool</h3>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Install globally
-dotnet tool install --global Noundry.Connector.Generator
+ <div class="space-y-8">
+ <!-- Step 1: Installation -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="flex items-center mb-6">
+ <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+ <span class="text-white font-bold">1</span>
+ </div>
+ <h3 class="text-2xl font-semibold text-white">Install the CLI Tool</h3>
+ </div>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Install globally
+dotnet tool install --global Noundry.Connector.Cli
 
 # Verify installation
 connector-gen --version</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Step 2: Run Generator -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-white font-bold">2</span>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Generate Client for JSONPlaceholder</h3>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Start the generator
+ <!-- Step 2: Run Generator -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="flex items-center mb-6">
+ <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+ <span class="text-white font-bold">2</span>
+ </div>
+ <h3 class="text-2xl font-semibold text-white">Generate Client for JSONPlaceholder</h3>
+ </div>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Start the generator
 connector-gen generate
 
 # Follow the interactive prompts:
 # > API URL: https://jsonplaceholder.typicode.com
-# > Client Name: JsonPlaceholderClient  
+# > Client Name: JsonPlaceholderClient 
 # > Namespace: MyApp.ApiClients
 # > Output Directory: ./Generated
 # > Authentication: None (public API)
 
 # Or use command line options:
 connector-gen generate \
-  --url "https://jsonplaceholder.typicode.com" \
-  --client-name "JsonPlaceholderClient" \
-  --namespace "MyApp.ApiClients" \
-  --output "./Generated" \
-  --auth-type "None"</code></pre>
-                    </div>
-                </div>
+ --url "https://jsonplaceholder.typicode.com" \
+ --client-name "JsonPlaceholderClient" \
+ --namespace "MyApp.ApiClients" \
+ --output "./Generated" \
+ --auth-type "None"</code></pre>
+ </div>
+ </div>
 
-                <!-- Step 3: Generated Files -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-white font-bold">3</span>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Review Generated Files</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">The generator creates several files:</p>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code>Generated/
+ <!-- Step 3: Generated Files -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="flex items-center mb-6">
+ <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+ <span class="text-white font-bold">3</span>
+ </div>
+ <h3 class="text-2xl font-semibold text-white">Review Generated Files</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">The generator creates several files:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code>Generated/
 ├── Models/
-│   ├── Post.cs
-│   ├── User.cs
-│   ├── Comment.cs
-│   └── Album.cs
+│ ├── Post.cs
+│ ├── User.cs
+│ ├── Comment.cs
+│ └── Album.cs
 ├── Interfaces/
-│   └── IJsonPlaceholderClient.cs
+│ └── IJsonPlaceholderClient.cs
 ├── JsonPlaceholderClient.cs
 └── ServiceCollectionExtensions.cs</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Step 4: Add to Project -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-white font-bold">4</span>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Add Generated Files to Your Project</h3>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Add the core library
+ <!-- Step 4: Add to Project -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="flex items-center mb-6">
+ <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+ <span class="text-white font-bold">4</span>
+ </div>
+ <h3 class="text-2xl font-semibold text-white">Add Generated Files to Your Project</h3>
+ </div>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Add the core library
 dotnet add package Noundry.Connector
 
 # Copy generated files to your project
 cp -r Generated/* src/MyApp/
 
 # Or include them directly from the Generated folder</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Step 5: Register Services -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-white font-bold">5</span>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Register in Dependency Injection</h3>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code>// In Program.cs or Startup.cs
+ <!-- Step 5: Register Services -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="flex items-center mb-6">
+ <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+ <span class="text-white font-bold">5</span>
+ </div>
+ <h3 class="text-2xl font-semibold text-white">Register in Dependency Injection</h3>
+ </div>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code>// In Program.cs or Startup.cs
 using MyApp.ApiClients;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -437,582 +443,583 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddJsonPlaceholderClient("https://jsonplaceholder.typicode.com");
 
 var app = builder.Build();</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Step 6: Use in Service -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <div class="flex items-center mb-6">
-                        <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-white font-bold">6</span>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">Use in Your Services</h3>
-                    </div>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code>using MyApp.ApiClients;
+ <!-- Step 6: Use in Service -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <div class="flex items-center mb-6">
+ <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+ <span class="text-white font-bold">6</span>
+ </div>
+ <h3 class="text-2xl font-semibold text-white">Use in Your Services</h3>
+ </div>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code>using MyApp.ApiClients;
 using MyApp.ApiClients.Models;
 
 public class BlogService
 {
-    private readonly IJsonPlaceholderClient _apiClient;
+ private readonly IJsonPlaceholderClient _apiClient;
 
-    public BlogService(IJsonPlaceholderClient apiClient)
-    {
-        _apiClient = apiClient;
-    }
+ public BlogService(IJsonPlaceholderClient apiClient)
+ {
+ _apiClient = apiClient;
+ }
 
-    public async Task&lt;IEnumerable&lt;Post&gt;&gt; GetUserPostsAsync(int userId)
-    {
-        var posts = await _apiClient.GetPostsAsync();
-        return posts.Where(p =&gt; p.UserId == userId);
-    }
+ public async Task&lt;IEnumerable&lt;Post&gt;&gt; GetUserPostsAsync(int userId)
+ {
+ var posts = await _apiClient.GetPostsAsync();
+ return posts.Where(p =&gt; p.UserId == userId);
+ }
 
-    public async Task&lt;Post&gt; CreatePostAsync(Post post)
-    {
-        return await _apiClient.CreatePostAsync(post);
-    }
+ public async Task&lt;Post&gt; CreatePostAsync(Post post)
+ {
+ return await _apiClient.CreatePostAsync(post);
+ }
 
-    public async Task UpdatePostAsync(int id, Post post)
-    {
-        await _apiClient.UpdatePostAsync(id, post);
-    }
+ public async Task UpdatePostAsync(int id, Post post)
+ {
+ await _apiClient.UpdatePostAsync(id, post);
+ }
 
-    public async Task DeletePostAsync(int id)
-    {
-        await _apiClient.DeletePostAsync(id);
-    }
+ public async Task DeletePostAsync(int id)
+ {
+ await _apiClient.DeletePostAsync(id);
+ }
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Advanced CLI Features Section -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Advanced CLI Features</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Powerful features for complex API scenarios</p>
-            </div>
+ <!-- Advanced CLI Features Section -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Advanced CLI Features</h2>
+ <p class="text-xl text-zinc-400">Powerful features for complex API scenarios</p>
+ </div>
 
-            <div class="grid lg:grid-cols-2 gap-8">
-                <!-- OpenAPI/Swagger Support -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">OpenAPI/Swagger Support</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Generate from OpenAPI specifications:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># From Swagger URL
+ <div class="grid lg:grid-cols-2 gap-8">
+ <!-- OpenAPI Support -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-xl font-semibold text-white mb-4">OpenAPI Support</h3>
+ <p class="text-zinc-400 mb-4">Generate from OpenAPI specifications:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># From OpenAPI URL
 connector-gen generate \
-  --swagger-url "https://api.example.com/swagger.json"
+ --openapi-url "https://api.example.com/openapi.json"
 
 # From local file
 connector-gen generate \
-  --swagger-file "./openapi.yaml"</code></pre>
-                    </div>
-                </div>
+ --openapi-file "./openapi.yaml"</code></pre>
+ </div>
+ </div>
 
-                <!-- Custom Templates -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Custom Templates</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Use custom code generation templates:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Use custom template directory
+ <!-- Custom Templates -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-xl font-semibold text-white mb-4">Custom Templates</h3>
+ <p class="text-zinc-400 mb-4">Use custom code generation templates:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Use custom template directory
 connector-gen generate \
-  --templates "./CustomTemplates"
+ --templates "./CustomTemplates"
 
 # List available templates
 connector-gen templates list</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Batch Processing -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Batch Processing</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Generate multiple clients at once:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Use batch configuration
+ <!-- Batch Processing -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-xl font-semibold text-white mb-4">Batch Processing</h3>
+ <p class="text-zinc-400 mb-4">Generate multiple clients at once:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Use batch configuration
 connector-gen batch \
-  --config "./batch-config.json"
+ --config "./batch-config.json"
 
 # Generate from multiple URLs
 connector-gen batch \
-  --urls "api1.com,api2.com,api3.com"</code></pre>
-                    </div>
-                </div>
+ --urls "api1.com,api2.com,api3.com"</code></pre>
+ </div>
+ </div>
 
-                <!-- Update Existing -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Update Existing Clients</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Regenerate when APIs change:</p>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code># Update existing client
+ <!-- Update Existing -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-xl font-semibold text-white mb-4">Update Existing Clients</h3>
+ <p class="text-zinc-400 mb-4">Regenerate when APIs change:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code># Update existing client
 connector-gen update \
-  --config "./noundry-connector.json"
+ --config "./noundry-connector.json"
 
 # Compare with existing
 connector-gen diff \
-  --config "./noundry-connector.json"</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ --config "./noundry-connector.json"</code></pre>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Troubleshooting Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Troubleshooting & FAQ</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Common issues and their solutions</p>
-            </div>
+ <!-- Troubleshooting Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Troubleshooting & FAQ</h2>
+ <p class="text-xl text-zinc-400">Common issues and their solutions</p>
+ </div>
 
-            <div class="space-y-6">
-                <!-- Common Issues -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">Common Issues</h3>
-                    <div class="space-y-6">
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">SSL Certificate Issues</h4>
-                            <p class="text-gray-600 dark:text-gray-300 mb-2">If you encounter SSL certificate errors:</p>
-                            <div class="bg-gray-900 dark:bg-gray-700 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">connector-gen generate --ignore-ssl-errors</code>
-                            </div>
-                        </div>
+ <div class="space-y-6">
+ <!-- Common Issues -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-xl font-semibold text-white mb-6">Common Issues</h3>
+ <div class="space-y-6">
+ <div>
+ <h4 class="font-semibold text-white mb-2">SSL Certificate Issues</h4>
+ <p class="text-zinc-400 mb-2">If you encounter SSL certificate errors:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">connector-gen generate --ignore-ssl-errors</code>
+ </div>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Authentication Failures</h4>
-                            <p class="text-gray-600 dark:text-gray-300 mb-2">For APIs requiring authentication during discovery:</p>
-                            <div class="bg-gray-900 dark:bg-gray-700 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">connector-gen generate --auth-header "Authorization: Bearer YOUR_TOKEN"</code>
-                            </div>
-                        </div>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Authentication Failures</h4>
+ <p class="text-zinc-400 mb-2">For APIs requiring authentication during discovery:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">connector-gen generate --auth-header "Authorization: Bearer YOUR_TOKEN"</code>
+ </div>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Large API Responses</h4>
-                            <p class="text-gray-600 dark:text-gray-300 mb-2">For APIs with large response payloads:</p>
-                            <div class="bg-gray-900 dark:bg-gray-700 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">connector-gen generate --sample-size 10 --timeout 60</code>
-                            </div>
-                        </div>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Large API Responses</h4>
+ <p class="text-zinc-400 mb-2">For APIs with large response payloads:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">connector-gen generate --sample-size 10 --timeout 60</code>
+ </div>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Proxy Configuration</h4>
-                            <p class="text-gray-600 dark:text-gray-300 mb-2">Working behind a corporate proxy:</p>
-                            <div class="bg-gray-900 dark:bg-gray-700 p-4 rounded-lg">
-                                <code class="text-green-400 font-mono text-sm">connector-gen generate --proxy "http://proxy.company.com:8080"</code>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Proxy Configuration</h4>
+ <p class="text-zinc-400 mb-2">Working behind a corporate proxy:</p>
+ <div class="bg-zinc-900 p-4 rounded-lg">
+ <code class="text-green-400 font-mono text-sm">connector-gen generate --proxy "http://proxy.company.com:8080"</code>
+ </div>
+ </div>
+ </div>
+ </div>
 
-                <!-- FAQ -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h3>
-                    <div class="space-y-6">
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Q: Can I customize the generated code?</h4>
-                            <p class="text-gray-600 dark:text-gray-300">A: Yes! You can provide custom templates or use partial classes to extend the generated code without modifying the generated files directly.</p>
-                        </div>
+ <!-- FAQ -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-xl font-semibold text-white mb-6">Frequently Asked Questions</h3>
+ <div class="space-y-6">
+ <div>
+ <h4 class="font-semibold text-white mb-2">Q: Can I customize the generated code?</h4>
+ <p class="text-zinc-400">A: Yes! You can provide custom templates or use partial classes to extend the generated code without modifying the generated files directly.</p>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Q: How do I handle API versioning?</h4>
-                            <p class="text-gray-600 dark:text-gray-300">A: Use different namespaces and client names for different versions, or configure version headers in your authentication settings.</p>
-                        </div>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Q: How do I handle API versioning?</h4>
+ <p class="text-zinc-400">A: Use different namespaces and client names for different versions, or configure version headers in your authentication settings.</p>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Q: What if my API doesn't have OpenAPI documentation?</h4>
-                            <p class="text-gray-600 dark:text-gray-300">A: The CLI can discover endpoints by making sample requests and analyzing responses. It works with any REST API that returns JSON.</p>
-                        </div>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Q: What if my API doesn't have OpenAPI documentation?</h4>
+ <p class="text-zinc-400">A: The CLI can discover endpoints by making sample requests and analyzing responses. It works with any REST API that returns JSON.</p>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Q: Can I use this with existing HttpClient code?</h4>
-                            <p class="text-gray-600 dark:text-gray-300">A: Absolutely! The generated clients work alongside existing HttpClient code and can be gradually adopted.</p>
-                        </div>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Q: Can I use this with existing HttpClient code?</h4>
+ <p class="text-zinc-400">A: Absolutely! The generated clients work alongside existing HttpClient code and can be gradually adopted.</p>
+ </div>
 
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Q: How do I contribute or report issues?</h4>
-                            <p class="text-gray-600 dark:text-gray-300">A: Visit our <a href="https://github.com/noundry" class="hidden text-primary-600 dark:text-primary-400 hover:underline">GitHub repository</a> to report issues, request features, or contribute to the project.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <div>
+ <h4 class="font-semibold text-white mb-2">Q: How do I contribute or report issues?</h4>
+ <p class="text-zinc-400">A: Visit our <a href="https://github.com/noundry" class="hidden text-indigo-400 hover:underline">GitHub repository</a> to report issues, request features, or contribute to the project.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Manual Library Usage Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Programmatic Library Usage</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Use Noundry.Connector directly without the CLI generator</p>
-            </div>
+ <!-- Manual Library Usage Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Programmatic Library Usage</h2>
+ <p class="text-xl text-zinc-400">Use Noundry.Connector directly without the CLI generator</p>
+ </div>
 
-            <div class="space-y-8">
-                <!-- Manual Setup -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Manual Setup</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Define your models and Refit interface manually for full control:</p>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-gray-500">// 1. Define your model</span>
+ <div class="space-y-8">
+ <!-- Manual Setup -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-2xl font-semibold text-white mb-4">Manual Setup</h3>
+ <p class="text-zinc-400 mb-6">Define your models and Refit interface manually for full control:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-zinc-500">// 1. Define your model</span>
 <span class="text-purple-400">public class</span> <span class="text-yellow-400">User</span>
 {
-    [<span class="text-yellow-400">JsonPropertyName</span>(<span class="text-orange-400">"id"</span>)]
-    <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ [<span class="text-yellow-400">JsonPropertyName</span>(<span class="text-orange-400">"id"</span>)]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
 
-    [<span class="text-yellow-400">JsonPropertyName</span>(<span class="text-orange-400">"email"</span>)]
-    <span class="text-purple-400">public string</span> <span class="text-blue-400">Email</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ [<span class="text-yellow-400">JsonPropertyName</span>(<span class="text-orange-400">"email"</span>)]
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Email</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
 
-    [<span class="text-yellow-400">JsonPropertyName</span>(<span class="text-orange-400">"name"</span>)]
-    <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ [<span class="text-yellow-400">JsonPropertyName</span>(<span class="text-orange-400">"name"</span>)]
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
 }
 
-<span class="text-gray-500">// 2. Define Refit interface</span>
+<span class="text-zinc-500">// 2. Define Refit interface</span>
 <span class="text-purple-400">public interface</span> <span class="text-yellow-400">IUserApi</span>
 {
-    [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users"</span>)]
-    <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">IEnumerable</span>&lt;<span class="text-yellow-400">User</span>&gt;&gt; <span class="text-green-400">GetUsersAsync</span>(<span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">cancellationToken</span> = <span class="text-purple-400">default</span>);
+ [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users"</span>)]
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">IEnumerable</span>&lt;<span class="text-yellow-400">User</span>&gt;&gt; <span class="text-green-400">GetUsersAsync</span>(<span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">cancellationToken</span> = <span class="text-purple-400">default</span>);
 
-    [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users/{id}"</span>)]
-    <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-green-400">GetUserAsync</span>(<span class="text-purple-400">int</span> <span class="text-blue-400">id</span>, <span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">cancellationToken</span> = <span class="text-purple-400">default</span>);
+ [<span class="text-yellow-400">Get</span>(<span class="text-orange-400">"/users/{id}"</span>)]
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-green-400">GetUserAsync</span>(<span class="text-purple-400">int</span> <span class="text-blue-400">id</span>, <span class="text-yellow-400">CancellationToken</span> <span class="text-blue-400">cancellationToken</span> = <span class="text-purple-400">default</span>);
 
-    [<span class="text-yellow-400">Post</span>(<span class="text-orange-400">"/users"</span>)]
-    <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-green-400">CreateUserAsync</span>([<span class="text-yellow-400">Body</span>] <span class="text-yellow-400">User</span> <span class="text-blue-400">user</span>);
+ [<span class="text-yellow-400">Post</span>(<span class="text-orange-400">"/users"</span>)]
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">User</span>&gt; <span class="text-green-400">CreateUserAsync</span>([<span class="text-yellow-400">Body</span>] <span class="text-yellow-400">User</span> <span class="text-blue-400">user</span>);
 }
 
-<span class="text-gray-500">// 3. Register in DI</span>
+<span class="text-zinc-500">// 3. Register in DI</span>
 <span class="text-purple-400">services</span>.<span class="text-green-400">AddConnector</span>&lt;<span class="text-yellow-400">IUserApi</span>&gt;(<span class="text-blue-400">options</span> =>
 {
-    <span class="text-blue-400">options</span>.<span class="text-green-400">BaseUrl</span> = <span class="text-orange-400">"https://api.example.com"</span>;
-    <span class="text-blue-400">options</span>.<span class="text-green-400">Timeout</span> = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">30</span>);
+ <span class="text-blue-400">options</span>.<span class="text-green-400">BaseUrl</span> = <span class="text-orange-400">"https://api.example.com"</span>;
+ <span class="text-blue-400">options</span>.<span class="text-green-400">Timeout</span> = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">30</span>);
 });</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Token Authentication -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Token Authentication</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Add bearer token or API key authentication:</p>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-gray-500">// Bearer Token Authentication</span>
+ <!-- Token Authentication -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-2xl font-semibold text-white mb-4">Token Authentication</h3>
+ <p class="text-zinc-400 mb-6">Add bearer token or API key authentication:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-zinc-500">// Bearer Token Authentication</span>
 <span class="text-purple-400">services</span>.<span class="text-green-400">AddTokenAuthentication</span>(<span class="text-orange-400">"your-api-token"</span>);
 
 <span class="text-purple-400">services</span>.<span class="text-green-400">AddConnector</span>&lt;<span class="text-yellow-400">IYourApi</span>&gt;(<span class="text-blue-400">options</span> =>
 {
-    <span class="text-blue-400">options</span>.<span class="text-green-400">BaseUrl</span> = <span class="text-orange-400">"https://api.example.com"</span>;
-    <span class="text-blue-400">options</span>.<span class="text-green-400">DefaultHeaders</span>[<span class="text-orange-400">"User-Agent"</span>] = <span class="text-orange-400">"MyApp/1.0.0"</span>;
+ <span class="text-blue-400">options</span>.<span class="text-green-400">BaseUrl</span> = <span class="text-orange-400">"https://api.example.com"</span>;
+ <span class="text-blue-400">options</span>.<span class="text-green-400">DefaultHeaders</span>[<span class="text-orange-400">"User-Agent"</span>] = <span class="text-orange-400">"MyApp/1.0.0"</span>;
 });
 
-<span class="text-gray-500">// Inject and use</span>
+<span class="text-zinc-500">// Inject and use</span>
 <span class="text-purple-400">var</span> <span class="text-blue-400">api</span> = <span class="text-purple-400">serviceProvider</span>.<span class="text-green-400">GetRequiredService</span>&lt;<span class="text-yellow-400">IYourApi</span>&gt;();
 <span class="text-purple-400">var</span> <span class="text-blue-400">data</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">api</span>.<span class="text-green-400">GetDataAsync</span>();</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- OAuth 2.0 Authentication -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">OAuth 2.0 Authentication</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Configure OAuth 2.0 with automatic token refresh:</p>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-gray-500">// Configure OAuth 2.0 for GitHub API</span>
+ <!-- OAuth 2.0 Authentication -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-2xl font-semibold text-white mb-4">OAuth 2.0 Authentication</h3>
+ <p class="text-zinc-400 mb-6">Configure OAuth 2.0 with automatic token refresh:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-zinc-500">// Configure OAuth 2.0 for GitHub API</span>
 <span class="text-purple-400">services</span>.<span class="text-green-400">AddOAuthAuthentication</span>(<span class="text-blue-400">config</span> =>
 {
-    <span class="text-blue-400">config</span>.<span class="text-green-400">ClientId</span> = <span class="text-purple-400">configuration</span>[<span class="text-orange-400">"GitHub:ClientId"</span>];
-    <span class="text-blue-400">config</span>.<span class="text-green-400">ClientSecret</span> = <span class="text-purple-400">configuration</span>[<span class="text-orange-400">"GitHub:ClientSecret"</span>];
-    <span class="text-blue-400">config</span>.<span class="text-green-400">TokenEndpoint</span> = <span class="text-orange-400">"https://github.com/login/oauth/access_token"</span>;
-    <span class="text-blue-400">config</span>.<span class="text-green-400">Scope</span> = <span class="text-orange-400">"repo user:email"</span>;
+ <span class="text-blue-400">config</span>.<span class="text-green-400">ClientId</span> = <span class="text-purple-400">configuration</span>[<span class="text-orange-400">"GitHub:ClientId"</span>];
+ <span class="text-blue-400">config</span>.<span class="text-green-400">ClientSecret</span> = <span class="text-purple-400">configuration</span>[<span class="text-orange-400">"GitHub:ClientSecret"</span>];
+ <span class="text-blue-400">config</span>.<span class="text-green-400">TokenEndpoint</span> = <span class="text-orange-400">"https://github.com/login/oauth/access_token"</span>;
+ <span class="text-blue-400">config</span>.<span class="text-green-400">Scope</span> = <span class="text-orange-400">"repo user:email"</span>;
 });
 
-<span class="text-gray-500">// Configure GitHub API client</span>
+<span class="text-zinc-500">// Configure GitHub API client</span>
 <span class="text-purple-400">services</span>.<span class="text-green-400">AddConnector</span>&lt;<span class="text-yellow-400">IGitHubApi</span>&gt;(<span class="text-blue-400">options</span> =>
 {
-    <span class="text-blue-400">options</span>.<span class="text-green-400">BaseUrl</span> = <span class="text-orange-400">"https://api.github.com"</span>;
-    <span class="text-blue-400">options</span>.<span class="text-green-400">DefaultHeaders</span>[<span class="text-orange-400">"Accept"</span>] = <span class="text-orange-400">"application/vnd.github.v3+json"</span>;
+ <span class="text-blue-400">options</span>.<span class="text-green-400">BaseUrl</span> = <span class="text-orange-400">"https://api.github.com"</span>;
+ <span class="text-blue-400">options</span>.<span class="text-green-400">DefaultHeaders</span>[<span class="text-orange-400">"Accept"</span>] = <span class="text-orange-400">"application/vnd.github.v3+json"</span>;
 });</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Advanced LINQ Queries Section -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Advanced LINQ Querying</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Query API responses like in-memory collections with full LINQ support</p>
-            </div>
+ <!-- Advanced LINQ Queries Section -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Advanced LINQ Querying</h2>
+ <p class="text-xl text-zinc-400">Query API responses like in-memory collections with full LINQ support</p>
+ </div>
 
-            <div class="space-y-8">
-                <!-- Complex Filtering -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Complex Filtering & Aggregation</h3>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-gray-500">// Get all orders and perform complex analysis</span>
+ <div class="space-y-8">
+ <!-- Complex Filtering -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Complex Filtering & Aggregation</h3>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-zinc-500">// Get all orders and perform complex analysis</span>
 <span class="text-purple-400">var</span> <span class="text-blue-400">orders</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">orderClient</span>.<span class="text-green-400">GetOrdersAsync</span>();
 
-<span class="text-gray-500">// Find high-value customers</span>
+<span class="text-zinc-500">// Find high-value customers</span>
 <span class="text-purple-400">var</span> <span class="text-blue-400">vipCustomers</span> = <span class="text-blue-400">orders</span>
-    .<span class="text-green-400">GroupBy</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">CustomerId</span>)
-    .<span class="text-green-400">Select</span>(<span class="text-blue-400">g</span> => <span class="text-purple-400">new</span> {
-        <span class="text-blue-400">CustomerId</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Key</span>,
-        <span class="text-blue-400">TotalSpent</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">TotalAmount</span>),
-        <span class="text-blue-400">OrderCount</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Count</span>(),
-        <span class="text-blue-400">AverageOrderValue</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Average</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">TotalAmount</span>),
-        <span class="text-blue-400">LastOrderDate</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Max</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">CreatedAt</span>)
-    })
-    .<span class="text-green-400">Where</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">TotalSpent</span> > <span class="text-orange-400">10000</span> || <span class="text-blue-400">c</span>.<span class="text-green-400">OrderCount</span> > <span class="text-orange-400">50</span>)
-    .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">TotalSpent</span>)
-    .<span class="text-green-400">ToList</span>();
+ .<span class="text-green-400">GroupBy</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">CustomerId</span>)
+ .<span class="text-green-400">Select</span>(<span class="text-blue-400">g</span> => <span class="text-purple-400">new</span> {
+ <span class="text-blue-400">CustomerId</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Key</span>,
+ <span class="text-blue-400">TotalSpent</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">TotalAmount</span>),
+ <span class="text-blue-400">OrderCount</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Count</span>(),
+ <span class="text-blue-400">AverageOrderValue</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Average</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">TotalAmount</span>),
+ <span class="text-blue-400">LastOrderDate</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Max</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">CreatedAt</span>)
+ })
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">TotalSpent</span> > <span class="text-orange-400">10000</span> || <span class="text-blue-400">c</span>.<span class="text-green-400">OrderCount</span> > <span class="text-orange-400">50</span>)
+ .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">TotalSpent</span>)
+ .<span class="text-green-400">ToList</span>();
 
-<span class="text-gray-500">// Analyze product performance</span>
+<span class="text-zinc-500">// Analyze product performance</span>
 <span class="text-purple-400">var</span> <span class="text-blue-400">productStats</span> = <span class="text-blue-400">orders</span>
-    .<span class="text-green-400">SelectMany</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">Items</span>)
-    .<span class="text-green-400">GroupBy</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">ProductId</span>)
-    .<span class="text-green-400">Select</span>(<span class="text-blue-400">g</span> => <span class="text-purple-400">new</span> {
-        <span class="text-blue-400">ProductId</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Key</span>,
-        <span class="text-blue-400">TotalQuantitySold</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">Quantity</span>),
-        <span class="text-blue-400">TotalRevenue</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">Price</span> * <span class="text-blue-400">item</span>.<span class="text-green-400">Quantity</span>),
-        <span class="text-blue-400">AveragePrice</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Average</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">Price</span>)
-    })
-    .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">ps</span> => <span class="text-blue-400">ps</span>.<span class="text-green-400">TotalRevenue</span>)
-    .<span class="text-green-400">ToList</span>();</code></pre>
-                    </div>
-                </div>
+ .<span class="text-green-400">SelectMany</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">Items</span>)
+ .<span class="text-green-400">GroupBy</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">ProductId</span>)
+ .<span class="text-green-400">Select</span>(<span class="text-blue-400">g</span> => <span class="text-purple-400">new</span> {
+ <span class="text-blue-400">ProductId</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Key</span>,
+ <span class="text-blue-400">TotalQuantitySold</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">Quantity</span>),
+ <span class="text-blue-400">TotalRevenue</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">Price</span> * <span class="text-blue-400">item</span>.<span class="text-green-400">Quantity</span>),
+ <span class="text-blue-400">AveragePrice</span> = <span class="text-blue-400">g</span>.<span class="text-green-400">Average</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">Price</span>)
+ })
+ .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">ps</span> => <span class="text-blue-400">ps</span>.<span class="text-green-400">TotalRevenue</span>)
+ .<span class="text-green-400">ToList</span>();</code></pre>
+ </div>
+ </div>
 
-                <!-- Cross-Entity Relationships -->
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Cross-Entity Relationships</h3>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-gray-500">// Get data from multiple endpoints</span>
+ <!-- Cross-Entity Relationships -->
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Cross-Entity Relationships</h3>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-zinc-500">// Get data from multiple endpoints</span>
 <span class="text-purple-400">var</span> <span class="text-blue-400">users</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">userClient</span>.<span class="text-green-400">GetUsersAsync</span>();
 <span class="text-purple-400">var</span> <span class="text-blue-400">posts</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">postClient</span>.<span class="text-green-400">GetPostsAsync</span>();
 <span class="text-purple-400">var</span> <span class="text-blue-400">comments</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">commentClient</span>.<span class="text-green-400">GetCommentsAsync</span>();
 
-<span class="text-gray-500">// Analyze user engagement across entities</span>
+<span class="text-zinc-500">// Analyze user engagement across entities</span>
 <span class="text-purple-400">var</span> <span class="text-blue-400">userEngagement</span> = <span class="text-blue-400">users</span>
-    .<span class="text-green-400">Select</span>(<span class="text-blue-400">u</span> => <span class="text-purple-400">new</span> {
-        <span class="text-blue-400">User</span> = <span class="text-blue-400">u</span>,
-        <span class="text-blue-400">PostCount</span> = <span class="text-blue-400">posts</span>.<span class="text-green-400">Count</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">AuthorId</span> == <span class="text-blue-400">u</span>.<span class="text-green-400">Id</span>),
-        <span class="text-blue-400">CommentCount</span> = <span class="text-blue-400">comments</span>.<span class="text-green-400">Count</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">AuthorId</span> == <span class="text-blue-400">u</span>.<span class="text-green-400">Id</span>),
-        <span class="text-blue-400">PostsWithComments</span> = <span class="text-blue-400">posts</span>
-            .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">AuthorId</span> == <span class="text-blue-400">u</span>.<span class="text-green-400">Id</span>)
-            .<span class="text-green-400">Count</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">comments</span>.<span class="text-green-400">Any</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">PostId</span> == <span class="text-blue-400">p</span>.<span class="text-green-400">Id</span>))
-    })
-    .<span class="text-green-400">Where</span>(<span class="text-blue-400">ue</span> => <span class="text-blue-400">ue</span>.<span class="text-green-400">PostCount</span> > <span class="text-orange-400">0</span>) <span class="text-gray-500">// Only active users</span>
-    .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">ue</span> => <span class="text-blue-400">ue</span>.<span class="text-green-400">PostCount</span> + <span class="text-blue-400">ue</span>.<span class="text-green-400">CommentCount</span>)
-    .<span class="text-green-400">ToList</span>();</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ .<span class="text-green-400">Select</span>(<span class="text-blue-400">u</span> => <span class="text-purple-400">new</span> {
+ <span class="text-blue-400">User</span> = <span class="text-blue-400">u</span>,
+ <span class="text-blue-400">PostCount</span> = <span class="text-blue-400">posts</span>.<span class="text-green-400">Count</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">AuthorId</span> == <span class="text-blue-400">u</span>.<span class="text-green-400">Id</span>),
+ <span class="text-blue-400">CommentCount</span> = <span class="text-blue-400">comments</span>.<span class="text-green-400">Count</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">AuthorId</span> == <span class="text-blue-400">u</span>.<span class="text-green-400">Id</span>),
+ <span class="text-blue-400">PostsWithComments</span> = <span class="text-blue-400">posts</span>
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">AuthorId</span> == <span class="text-blue-400">u</span>.<span class="text-green-400">Id</span>)
+ .<span class="text-green-400">Count</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">comments</span>.<span class="text-green-400">Any</span>(<span class="text-blue-400">c</span> => <span class="text-blue-400">c</span>.<span class="text-green-400">PostId</span> == <span class="text-blue-400">p</span>.<span class="text-green-400">Id</span>))
+ })
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">ue</span> => <span class="text-blue-400">ue</span>.<span class="text-green-400">PostCount</span> > <span class="text-orange-400">0</span>) <span class="text-zinc-500">// Only active users</span>
+ .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">ue</span> => <span class="text-blue-400">ue</span>.<span class="text-green-400">PostCount</span> + <span class="text-blue-400">ue</span>.<span class="text-green-400">CommentCount</span>)
+ .<span class="text-green-400">ToList</span>();</code></pre>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Real-World Examples Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Real-World Use Cases</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">Production-ready examples for common scenarios</p>
-            </div>
+ <!-- Real-World Examples Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Real-World Use Cases</h2>
+ <p class="text-xl text-zinc-400">Production-ready examples for common scenarios</p>
+ </div>
 
-            <div class="space-y-8">
-                <!-- E-Commerce Platform -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">E-Commerce Platform Integration</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Personalized recommendations and inventory management:</p>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">ECommerceService</span>
+ <div class="space-y-8">
+ <!-- E-Commerce Platform -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-2xl font-semibold text-white mb-4">E-Commerce Platform Integration</h3>
+ <p class="text-zinc-400 mb-6">Personalized recommendations and inventory management:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">ECommerceService</span>
 {
-    <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IProductApi</span> <span class="text-blue-400">_productApi</span>;
-    <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IOrderApi</span> <span class="text-blue-400">_orderApi</span>;
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IProductApi</span> <span class="text-blue-400">_productApi</span>;
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IOrderApi</span> <span class="text-blue-400">_orderApi</span>;
 
-    <span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Product</span>&gt;&gt; <span class="text-green-400">GetPersonalizedRecommendationsAsync</span>(<span class="text-purple-400">int</span> <span class="text-blue-400">customerId</span>)
-    {
-        <span class="text-gray-500">// Get customer order history</span>
-        <span class="text-purple-400">var</span> <span class="text-blue-400">orders</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_orderApi</span>.<span class="text-green-400">GetCustomerOrdersAsync</span>(<span class="text-blue-400">customerId</span>);
-        <span class="text-purple-400">var</span> <span class="text-blue-400">allProducts</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_productApi</span>.<span class="text-green-400">GetProductsAsync</span>();
+ <span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Product</span>&gt;&gt; <span class="text-green-400">GetPersonalizedRecommendationsAsync</span>(<span class="text-purple-400">int</span> <span class="text-blue-400">customerId</span>)
+ {
+ <span class="text-zinc-500">// Get customer order history</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">orders</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_orderApi</span>.<span class="text-green-400">GetCustomerOrdersAsync</span>(<span class="text-blue-400">customerId</span>);
+ <span class="text-purple-400">var</span> <span class="text-blue-400">allProducts</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_productApi</span>.<span class="text-green-400">GetProductsAsync</span>();
 
-        <span class="text-gray-500">// Analyze purchase patterns</span>
-        <span class="text-purple-400">var</span> <span class="text-blue-400">purchasedProductIds</span> = <span class="text-blue-400">orders</span>
-            .<span class="text-green-400">SelectMany</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">Items</span>)
-            .<span class="text-green-400">Select</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">ProductId</span>)
-            .<span class="text-green-400">Distinct</span>()
-            .<span class="text-green-400">ToHashSet</span>();
+ <span class="text-zinc-500">// Analyze purchase patterns</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">purchasedProductIds</span> = <span class="text-blue-400">orders</span>
+ .<span class="text-green-400">SelectMany</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">Items</span>)
+ .<span class="text-green-400">Select</span>(<span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">ProductId</span>)
+ .<span class="text-green-400">Distinct</span>()
+ .<span class="text-green-400">ToHashSet</span>();
 
-        <span class="text-purple-400">var</span> <span class="text-blue-400">preferredCategories</span> = <span class="text-blue-400">orders</span>
-            .<span class="text-green-400">SelectMany</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">Items</span>)
-            .<span class="text-green-400">Join</span>(<span class="text-blue-400">allProducts</span>, <span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">ProductId</span>, <span class="text-blue-400">product</span> => <span class="text-blue-400">product</span>.<span class="text-green-400">Id</span>,
-                  (<span class="text-blue-400">item</span>, <span class="text-blue-400">product</span>) => <span class="text-blue-400">product</span>.<span class="text-green-400">CategoryId</span>)
-            .<span class="text-green-400">GroupBy</span>(<span class="text-blue-400">categoryId</span> => <span class="text-blue-400">categoryId</span>)
-            .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">g</span> => <span class="text-blue-400">g</span>.<span class="text-green-400">Count</span>())
-            .<span class="text-green-400">Take</span>(<span class="text-orange-400">3</span>)
-            .<span class="text-green-400">Select</span>(<span class="text-blue-400">g</span> => <span class="text-blue-400">g</span>.<span class="text-green-400">Key</span>)
-            .<span class="text-green-400">ToList</span>();
+ <span class="text-purple-400">var</span> <span class="text-blue-400">preferredCategories</span> = <span class="text-blue-400">orders</span>
+ .<span class="text-green-400">SelectMany</span>(<span class="text-blue-400">o</span> => <span class="text-blue-400">o</span>.<span class="text-green-400">Items</span>)
+ .<span class="text-green-400">Join</span>(<span class="text-blue-400">allProducts</span>, <span class="text-blue-400">item</span> => <span class="text-blue-400">item</span>.<span class="text-green-400">ProductId</span>, <span class="text-blue-400">product</span> => <span class="text-blue-400">product</span>.<span class="text-green-400">Id</span>,
+ (<span class="text-blue-400">item</span>, <span class="text-blue-400">product</span>) => <span class="text-blue-400">product</span>.<span class="text-green-400">CategoryId</span>)
+ .<span class="text-green-400">GroupBy</span>(<span class="text-blue-400">categoryId</span> => <span class="text-blue-400">categoryId</span>)
+ .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">g</span> => <span class="text-blue-400">g</span>.<span class="text-green-400">Count</span>())
+ .<span class="text-green-400">Take</span>(<span class="text-orange-400">3</span>)
+ .<span class="text-green-400">Select</span>(<span class="text-blue-400">g</span> => <span class="text-blue-400">g</span>.<span class="text-green-400">Key</span>)
+ .<span class="text-green-400">ToList</span>();
 
-        <span class="text-gray-500">// Generate recommendations</span>
-        <span class="text-purple-400">return</span> <span class="text-blue-400">allProducts</span>
-            .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => !<span class="text-blue-400">purchasedProductIds</span>.<span class="text-green-400">Contains</span>(<span class="text-blue-400">p</span>.<span class="text-green-400">Id</span>))
-            .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">preferredCategories</span>.<span class="text-green-400">Contains</span>(<span class="text-blue-400">p</span>.<span class="text-green-400">CategoryId</span>))
-            .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">Rating</span>)
-            .<span class="text-green-400">Take</span>(<span class="text-orange-400">10</span>)
-            .<span class="text-green-400">ToList</span>();
-    }
+ <span class="text-zinc-500">// Generate recommendations</span>
+ <span class="text-purple-400">return</span> <span class="text-blue-400">allProducts</span>
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => !<span class="text-blue-400">purchasedProductIds</span>.<span class="text-green-400">Contains</span>(<span class="text-blue-400">p</span>.<span class="text-green-400">Id</span>))
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">preferredCategories</span>.<span class="text-green-400">Contains</span>(<span class="text-blue-400">p</span>.<span class="text-green-400">CategoryId</span>))
+ .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">Rating</span>)
+ .<span class="text-green-400">Take</span>(<span class="text-orange-400">10</span>)
+ .<span class="text-green-400">ToList</span>();
+ }
 }</code></pre>
-                    </div>
-                </div>
+ </div>
+ </div>
 
-                <!-- Social Media Analytics -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Social Media Analytics</h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Analyze viral content and engagement patterns:</p>
-                    <div class="bg-gray-900 dark:bg-gray-700 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code><span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">ViralContentReport</span>&gt; <span class="text-green-400">AnalyzeViralContentAsync</span>(<span class="text-yellow-400">DateTime</span> <span class="text-blue-400">startDate</span>, <span class="text-yellow-400">DateTime</span> <span class="text-blue-400">endDate</span>)
+ <!-- Social Media Analytics -->
+ <div class="bg-white/[0.03] p-8 rounded-xl">
+ <h3 class="text-2xl font-semibold text-white mb-4">Social Media Analytics</h3>
+ <p class="text-zinc-400 mb-6">Analyze viral content and engagement patterns:</p>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code><span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">ViralContentReport</span>&gt; <span class="text-green-400">AnalyzeViralContentAsync</span>(<span class="text-yellow-400">DateTime</span> <span class="text-blue-400">startDate</span>, <span class="text-yellow-400">DateTime</span> <span class="text-blue-400">endDate</span>)
 {
-    <span class="text-purple-400">var</span> <span class="text-blue-400">posts</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_postApi</span>.<span class="text-green-400">GetPostsByDateRangeAsync</span>(<span class="text-blue-400">startDate</span>, <span class="text-blue-400">endDate</span>);
-    <span class="text-purple-400">var</span> <span class="text-blue-400">engagements</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_engagementApi</span>.<span class="text-green-400">GetEngagementsByDateRangeAsync</span>(<span class="text-blue-400">startDate</span>, <span class="text-blue-400">endDate</span>);
+ <span class="text-purple-400">var</span> <span class="text-blue-400">posts</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_postApi</span>.<span class="text-green-400">GetPostsByDateRangeAsync</span>(<span class="text-blue-400">startDate</span>, <span class="text-blue-400">endDate</span>);
+ <span class="text-purple-400">var</span> <span class="text-blue-400">engagements</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_engagementApi</span>.<span class="text-green-400">GetEngagementsByDateRangeAsync</span>(<span class="text-blue-400">startDate</span>, <span class="text-blue-400">endDate</span>);
 
-    <span class="text-gray-500">// Identify viral content</span>
-    <span class="text-purple-400">var</span> <span class="text-blue-400">viralPosts</span> = <span class="text-blue-400">posts</span>
-        .<span class="text-green-400">Select</span>(<span class="text-blue-400">post</span> => <span class="text-purple-400">new</span> {
-            <span class="text-blue-400">Post</span> = <span class="text-blue-400">post</span>,
-            <span class="text-blue-400">TotalEngagements</span> = <span class="text-blue-400">engagements</span>
-                .<span class="text-green-400">Where</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">PostId</span> == <span class="text-blue-400">post</span>.<span class="text-green-400">Id</span>)
-                .<span class="text-green-400">Sum</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">Count</span>),
-            <span class="text-blue-400">EngagementRate</span> = <span class="text-blue-400">engagements</span>
-                .<span class="text-green-400">Where</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">PostId</span> == <span class="text-blue-400">post</span>.<span class="text-green-400">Id</span>)
-                .<span class="text-green-400">Sum</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">Count</span>) / (<span class="text-purple-400">double</span>)<span class="text-blue-400">post</span>.<span class="text-green-400">ViewCount</span>
-        })
-        .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">TotalEngagements</span> > <span class="text-orange-400">1000</span> && <span class="text-blue-400">p</span>.<span class="text-green-400">EngagementRate</span> > <span class="text-orange-400">0.05</span>)
-        .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">TotalEngagements</span>)
-        .<span class="text-green-400">Take</span>(<span class="text-orange-400">50</span>)
-        .<span class="text-green-400">ToList</span>();
+ <span class="text-zinc-500">// Identify viral content</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">viralPosts</span> = <span class="text-blue-400">posts</span>
+ .<span class="text-green-400">Select</span>(<span class="text-blue-400">post</span> => <span class="text-purple-400">new</span> {
+ <span class="text-blue-400">Post</span> = <span class="text-blue-400">post</span>,
+ <span class="text-blue-400">TotalEngagements</span> = <span class="text-blue-400">engagements</span>
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">PostId</span> == <span class="text-blue-400">post</span>.<span class="text-green-400">Id</span>)
+ .<span class="text-green-400">Sum</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">Count</span>),
+ <span class="text-blue-400">EngagementRate</span> = <span class="text-blue-400">engagements</span>
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">PostId</span> == <span class="text-blue-400">post</span>.<span class="text-green-400">Id</span>)
+ .<span class="text-green-400">Sum</span>(<span class="text-blue-400">e</span> => <span class="text-blue-400">e</span>.<span class="text-green-400">Count</span>) / (<span class="text-purple-400">double</span>)<span class="text-blue-400">post</span>.<span class="text-green-400">ViewCount</span>
+ })
+ .<span class="text-green-400">Where</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">TotalEngagements</span> > <span class="text-orange-400">1000</span> && <span class="text-blue-400">p</span>.<span class="text-green-400">EngagementRate</span> > <span class="text-orange-400">0.05</span>)
+ .<span class="text-green-400">OrderByDescending</span>(<span class="text-blue-400">p</span> => <span class="text-blue-400">p</span>.<span class="text-green-400">TotalEngagements</span>)
+ .<span class="text-green-400">Take</span>(<span class="text-orange-400">50</span>)
+ .<span class="text-green-400">ToList</span>();
 
-    <span class="text-purple-400">return new</span> <span class="text-yellow-400">ViralContentReport</span>
-    {
-        <span class="text-blue-400">ViralPosts</span> = <span class="text-blue-400">viralPosts</span>.<span class="text-green-400">Select</span>(<span class="text-blue-400">vp</span> => <span class="text-blue-400">vp</span>.<span class="text-green-400">Post</span>).<span class="text-green-400">ToList</span>(),
-        <span class="text-blue-400">AverageEngagementRate</span> = <span class="text-blue-400">viralPosts</span>.<span class="text-green-400">Average</span>(<span class="text-blue-400">vp</span> => <span class="text-blue-400">vp</span>.<span class="text-green-400">EngagementRate</span>)
-    };
+ <span class="text-purple-400">return new</span> <span class="text-yellow-400">ViralContentReport</span>
+ {
+ <span class="text-blue-400">ViralPosts</span> = <span class="text-blue-400">viralPosts</span>.<span class="text-green-400">Select</span>(<span class="text-blue-400">vp</span> => <span class="text-blue-400">vp</span>.<span class="text-green-400">Post</span>).<span class="text-green-400">ToList</span>(),
+ <span class="text-blue-400">AverageEngagementRate</span> = <span class="text-blue-400">viralPosts</span>.<span class="text-green-400">Average</span>(<span class="text-blue-400">vp</span> => <span class="text-blue-400">vp</span>.<span class="text-green-400">EngagementRate</span>)
+ };
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Usage Examples Section -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Quick Usage Examples</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300">See how easy it is to work with generated API clients</p>
-            </div>
+ <!-- Usage Examples Section -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Quick Usage Examples</h2>
+ <p class="text-xl text-zinc-400">See how easy it is to work with generated API clients</p>
+ </div>
 
-            <div class="space-y-8">
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Dependency Injection Setup</h3>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code>builder.Services.AddJsonPlaceholderClient("https://jsonplaceholder.typicode.com");</code></pre>
-                    </div>
-                </div>
+ <div class="space-y-8">
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Dependency Injection Setup</h3>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code>builder.Services.AddJsonPlaceholderClient("https://jsonplaceholder.typicode.com");</code></pre>
+ </div>
+ </div>
 
-                <div class="bg-white dark:bg-gray-900 p-8 rounded-xl border border-gray-200 dark:border-gray-700">
-                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Service Implementation</h3>
-                    <div class="bg-gray-900 dark:bg-gray-800 p-6 rounded-lg overflow-x-auto">
-                        <pre class="text-green-400 font-mono text-sm"><code>public class PostService
+ <div class="bg-zinc-950 p-8 rounded-xl border border-white/10">
+ <h3 class="text-2xl font-semibold text-white mb-4">Service Implementation</h3>
+ <div class="bg-zinc-900 p-6 rounded-lg overflow-x-auto">
+ <pre class="text-green-400 font-mono text-sm"><code>public class PostService
 {
-    private readonly JsonPlaceholderClient _client;
+ private readonly JsonPlaceholderClient _client;
 
-    public PostService(JsonPlaceholderClient client)
-    {
-        _client = client;
-    }
+ public PostService(JsonPlaceholderClient client)
+ {
+ _client = client;
+ }
 
-    public async Task&lt;IEnumerable&lt;Post&gt;&gt; GetRecentPostsAsync()
-    {
-        var posts = await _client.GetAllPostsAsync();
-        return posts
-            .Where(p =&gt; p.UserId &lt;= 5)
-            .OrderByDescending(p =&gt; p.Id)
-            .Take(10);
-    }
+ public async Task&lt;IEnumerable&lt;Post&gt;&gt; GetRecentPostsAsync()
+ {
+ var posts = await _client.GetAllPostsAsync();
+ return posts
+ .Where(p =&gt; p.UserId &lt;= 5)
+ .OrderByDescending(p =&gt; p.Id)
+ .Take(10);
+ }
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Benefits Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">Benefits of Strongly-Typed Models</h2>
-            </div>
+ <!-- Benefits Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">Benefits of Strongly-Typed Models</h2>
+ </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Compile-time Safety</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Catch errors at compile time instead of runtime</p>
-                </div>
+ <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+ <div class="text-center">
+ <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Compile-time Safety</h3>
+ <p class="text-zinc-400">Catch errors at compile time instead of runtime</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Enhanced IntelliSense</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Better code completion and documentation</p>
-                </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Enhanced IntelliSense</h3>
+ <p class="text-zinc-400">Better code completion and documentation</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Improved Refactoring</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Safe code changes across your entire project</p>
-                </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Improved Refactoring</h3>
+ <p class="text-zinc-400">Safe code changes across your entire project</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Better Performance</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Optimized serialization and reduced allocations</p>
-                </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Better Performance</h3>
+ <p class="text-zinc-400">Optimized serialization and reduced allocations</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Type Documentation</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Self-documenting code with clear type definitions</p>
-                </div>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Type Documentation</h3>
+ <p class="text-zinc-400">Self-documenting code with clear type definitions</p>
+ </div>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Team Collaboration</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Consistent APIs across development teams</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <%= footer %>
+ <div class="text-center">
+ <div class="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Team Collaboration</h3>
+ <p class="text-zinc-400">Consistent APIs across development teams</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
 </body>
 </html>

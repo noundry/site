@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Authnz Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Noundry.Authnz</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Authnz</h1>
+ <p class="text-xl text-zinc-400 mb-6">Complete OAuth 2.0 authentication and authorization for ASP.NET Core with multi-provider support, PKCE security, and built-in tag helpers.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="bg-red-500/10 text-red-700 px-3 py-1 rounded-full text-sm font-medium">v1.3.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">.NET 8.0 / 9.0 / 10.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">MIT License</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">Stateless Architecture</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Authnz</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <p class="text-zinc-400 mb-4">Get OAuth authentication running in your ASP.NET Core app in three steps.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Configure Program.cs</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Authnz.Extensions</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = <span class="text-yellow-400">WebApplication</span>.<span class="text-green-400">CreateBuilder</span>(args);
+
+builder.Services.<span class="text-green-400">AddRazorPages</span>();
+builder.Services.<span class="text-green-400">AddControllers</span>();
+builder.Services.<span class="text-green-400">AddNoundryOAuth</span>(builder.Configuration);
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">app</span> = builder.<span class="text-green-400">Build</span>();
+
+app.<span class="text-green-400">UseHttpsRedirection</span>();
+app.<span class="text-green-400">UseStaticFiles</span>();
+app.<span class="text-green-400">UseRouting</span>();
+app.<span class="text-green-400">UseNoundryOAuth</span>(); <span class="text-zinc-500">// Must be after UseRouting</span>
+app.<span class="text-green-400">MapRazorPages</span>();
+app.<span class="text-green-400">MapControllers</span>();
+app.<span class="text-green-400">Run</span>();</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Configure Providers in appsettings.json</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>{
+ <span class="text-orange-400">"OAuth"</span>: {
+ <span class="text-orange-400">"DefaultRedirectUri"</span>: <span class="text-orange-400">"/"</span>,
+ <span class="text-orange-400">"LoginPath"</span>: <span class="text-orange-400">"/Login"</span>,
+ <span class="text-orange-400">"Providers"</span>: {
+ <span class="text-orange-400">"google"</span>: {
+ <span class="text-orange-400">"ClientId"</span>: <span class="text-orange-400">"YOUR_CLIENT_ID.apps.googleusercontent.com"</span>,
+ <span class="text-orange-400">"ClientSecret"</span>: <span class="text-orange-400">"YOUR_CLIENT_SECRET"</span>
+ },
+ <span class="text-orange-400">"github"</span>: {
+ <span class="text-orange-400">"ClientId"</span>: <span class="text-orange-400">"YOUR_CLIENT_ID"</span>,
+ <span class="text-orange-400">"ClientSecret"</span>: <span class="text-orange-400">"YOUR_CLIENT_SECRET"</span>
+ }
+ }
+ }
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">3. Add Login Buttons</h3>
+ <p class="text-zinc-400 mb-2">Register the tag helper in <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">_ViewImports.cshtml</code>:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+<pre><code><span class="text-purple-400">@addTagHelper</span> *, Noundry.Authnz</code></pre>
+ </div>
+ <p class="text-zinc-400 mb-2">Then use the tag helper in your views:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-zinc-500">&lt;!-- Show all configured providers --&gt;</span>
+&lt;<span class="text-purple-400">noundry-oauth-login</span> <span class="text-blue-400">show-all</span>=<span class="text-orange-400">"true"</span>&gt;&lt;/<span class="text-purple-400">noundry-oauth-login</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- Single provider --&gt;</span>
+&lt;<span class="text-purple-400">noundry-oauth-login</span> <span class="text-blue-400">provider</span>=<span class="text-orange-400">"google"</span>&gt;&lt;/<span class="text-purple-400">noundry-oauth-login</span>&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Authentication Flow -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Authentication Flow</h2>
+ <p class="text-zinc-400 mb-4">Authnz uses a stateless, cookie-based authentication flow with PKCE for enhanced security.</p>
+ <div class="bg-white/[0.03] rounded-lg p-6 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre>User Click --&gt; /oauth/login/{provider} --&gt; Generate State --&gt; Redirect to OAuth Provider
+ |
+User Authorizes &lt;-- OAuth Provider Authorization Page &lt;-------------+
+ |
+/oauth/callback/{provider} &lt;-- OAuth Provider Redirect
+ |
+Validate State --&gt; Exchange Code for Token --&gt; Fetch User Info --&gt; Create Claims --&gt; Set Cookie --&gt; Redirect</pre>
+ </div>
+ </div>
+
+ <!-- Core API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core API</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">IOAuthService</h3>
+ <p class="text-zinc-400 mb-4">The primary service for OAuth flow orchestration. Inject via dependency injection.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">public interface</span> <span class="text-yellow-400">IOAuthService</span>
+{
+ <span class="text-zinc-500">// Generate OAuth authorization URL for a provider</span>
+ <span class="text-yellow-400">string</span> <span class="text-green-400">GenerateAuthorizationUrl</span>(<span class="text-yellow-400">string</span> provider, <span class="text-yellow-400">string</span>? state, <span class="text-yellow-400">string</span>? redirectUri, <span class="text-yellow-400">string</span>? codeVerifier);
+
+ <span class="text-zinc-500">// Handle the OAuth callback - exchanges code for token and fetches user info</span>
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">OAuthUserInfo</span>?&gt; <span class="text-green-400">HandleCallbackAsync</span>(<span class="text-yellow-400">string</span> provider, <span class="text-yellow-400">string</span> code, <span class="text-yellow-400">string</span>? codeVerifier);
+
+ <span class="text-zinc-500">// Exchange authorization code for access token</span>
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">string</span>?&gt; <span class="text-green-400">ExchangeCodeForTokenAsync</span>(<span class="text-yellow-400">string</span> provider, <span class="text-yellow-400">string</span> code, <span class="text-yellow-400">string</span>? codeVerifier);
+
+ <span class="text-zinc-500">// Fetch user information using access token</span>
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">OAuthUserInfo</span>?&gt; <span class="text-green-400">GetUserInfoAsync</span>(<span class="text-yellow-400">string</span> provider, <span class="text-yellow-400">string</span> accessToken);
+
+ <span class="text-zinc-500">// Check if a provider is configured</span>
+ <span class="text-yellow-400">bool</span> <span class="text-green-400">IsProviderConfigured</span>(<span class="text-yellow-400">string</span> provider);
+
+ <span class="text-zinc-500">// Get all configured provider names</span>
+ <span class="text-yellow-400">IEnumerable</span>&lt;<span class="text-yellow-400">string</span>&gt; <span class="text-green-400">GetConfiguredProviders</span>();
+
+ <span class="text-zinc-500">// Generate PKCE code verifier</span>
+ <span class="text-yellow-400">string</span>? <span class="text-green-400">GenerateCodeVerifier</span>(<span class="text-yellow-400">string</span> provider);
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">OAuthUserInfo</h3>
+ <p class="text-zinc-400 mb-4">Normalized user data returned after successful authentication.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">OAuthUserInfo</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Id { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Provider-specific user ID</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Email { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// User email</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Name { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Display name</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> FirstName { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Given name</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> LastName { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Family name</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> AvatarUrl { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Profile picture URL</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Provider { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Provider name (e.g., "google")</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-yellow-400">string</span>, <span class="text-yellow-400">object</span>&gt; AdditionalClaims { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Built-in Endpoints -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Built-in Endpoints</h2>
+ <p class="text-zinc-400 mb-4">The library automatically registers these HTTP endpoints via OAuthController.</p>
+ <div class="grid gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <div class="flex items-center gap-2 mb-2">
+ <span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs font-mono font-bold">GET</span>
+ <code class="text-sm font-semibold text-white">/oauth/login/{provider}</code>
+ </div>
+ <p class="text-sm text-zinc-400">Initiates the OAuth flow. Generates encrypted state, builds the authorization URL, and redirects the user to the OAuth provider. Accepts an optional <code class="text-xs bg-white/[0.06] px-1 rounded">redirectUri</code> query parameter.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <div class="flex items-center gap-2 mb-2">
+ <span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs font-mono font-bold">GET</span>
+ <code class="text-sm font-semibold text-white">/oauth/callback/{provider}</code>
+ </div>
+ <p class="text-sm text-zinc-400">Handles the OAuth provider callback. Validates state, exchanges the authorization code for a token, fetches user info, creates an authentication cookie with claims, and redirects to the stored URI.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <div class="flex items-center gap-2 mb-2">
+ <span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs font-mono font-bold">GET</span>
+ <code class="text-sm font-semibold text-white">/oauth/logout</code>
+ </div>
+ <p class="text-sm text-zinc-400">Signs out the user and clears the authentication cookie. Accepts an optional <code class="text-xs bg-white/[0.06] px-1 rounded">redirectUri</code> query parameter for post-logout redirect.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Supported Providers -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Supported Providers</h2>
+ <p class="text-zinc-400 mb-4">Pre-configured defaults for major OAuth providers. Only <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">ClientId</code> and <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">ClientSecret</code> are required -- endpoints and scopes are auto-filled.</p>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Google</h3>
+ <p class="text-sm text-zinc-400 mb-2">Scopes: openid, profile, email</p>
+ <p class="text-xs text-zinc-500">Callback: /oauth/callback/google</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Microsoft</h3>
+ <p class="text-sm text-zinc-400 mb-2">Scopes: openid, profile, email</p>
+ <p class="text-xs text-zinc-500">Callback: /oauth/callback/microsoft</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">GitHub</h3>
+ <p class="text-sm text-zinc-400 mb-2">Scopes: user:email</p>
+ <p class="text-xs text-zinc-500">Callback: /oauth/callback/github</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Apple</h3>
+ <p class="text-sm text-zinc-400 mb-2">Scopes: name, email</p>
+ <p class="text-xs text-zinc-500">Callback: /oauth/callback/apple</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Facebook</h3>
+ <p class="text-sm text-zinc-400 mb-2">Scopes: email, public_profile</p>
+ <p class="text-xs text-zinc-500">Callback: /oauth/callback/facebook</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Custom Providers</h3>
+ <p class="text-sm text-zinc-400 mb-2">Any OAuth 2.0 / OpenID Connect provider (Okta, Auth0, etc.)</p>
+ <p class="text-xs text-zinc-500">Full endpoint configuration required</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- IOAuthSuccessHandler -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">OAuth Success Handling</h2>
+ <p class="text-zinc-400 mb-4">Implement <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">IOAuthSuccessHandler</code> to hook into the authentication flow for user management, adding custom claims, or controlling redirects.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">MyOAuthHandler</span> : <span class="text-yellow-400">IOAuthSuccessHandler</span>
+{
+ <span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">OAuthSuccessResult</span>?&gt; <span class="text-green-400">HandleAsync</span>(<span class="text-yellow-400">OAuthSuccessContext</span> context)
+ {
+ <span class="text-purple-400">var</span> <span class="text-blue-400">userService</span> = context.<span class="text-green-400">GetRequiredService</span>&lt;<span class="text-yellow-400">IUserService</span>&gt;();
+
+ <span class="text-zinc-500">// Find or create user in your database</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">user</span> = <span class="text-purple-400">await</span> userService.<span class="text-green-400">FindOrCreateFromOAuthAsync</span>(
+ providerId: context.UserInfo.Id,
+ provider: context.UserInfo.Provider,
+ email: context.UserInfo.Email,
+ name: context.UserInfo.Name
+ );
+
+ <span class="text-zinc-500">// Return additional claims for the cookie</span>
+ <span class="text-purple-400">return new</span> <span class="text-yellow-400">OAuthSuccessResult</span>
+ {
+ AdditionalClaims = <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Claim</span>&gt;
+ {
+ <span class="text-purple-400">new</span>(<span class="text-orange-400">"app_user_id"</span>, user.Id.<span class="text-green-400">ToString</span>()),
+ <span class="text-purple-400">new</span>(<span class="text-yellow-400">ClaimTypes</span>.Role, user.Role)
+ },
+ OverrideRedirectUri = <span class="text-orange-400">"/dashboard"</span>
+ };
+ }
+}
+
+<span class="text-zinc-500">// Register in Program.cs</span>
+builder.Services.<span class="text-green-400">AddScoped</span>&lt;<span class="text-yellow-400">IOAuthSuccessHandler</span>, <span class="text-yellow-400">MyOAuthHandler</span>&gt;();</code></pre>
+ </div>
+ </div>
+
+ <!-- Tag Helpers -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Tag Helpers</h2>
+ <p class="text-zinc-400 mb-6">Three built-in tag helpers for login, status display, and logout.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">&lt;noundry-oauth-login&gt;</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">Attribute</th><th class="text-left py-2 pr-4 text-white">Type</th><th class="text-left py-2 text-white">Description</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">provider</td><td class="py-2 pr-4">string</td><td class="py-2">Provider name (required unless show-all)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">show-all</td><td class="py-2 pr-4">bool</td><td class="py-2">Show buttons for all configured providers</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">button-text</td><td class="py-2 pr-4">string</td><td class="py-2">Custom button text</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">button-class</td><td class="py-2 pr-4">string</td><td class="py-2">CSS classes for button styling</td></tr>
+ <tr><td class="py-2 pr-4 font-mono text-xs">redirect-uri</td><td class="py-2 pr-4">string</td><td class="py-2">Post-login redirect destination</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">&lt;noundry-oauth-status&gt;</h3>
+ <p class="text-zinc-400 mb-2">Displays user avatar, name, and email when authenticated, or a "Not signed in" message for anonymous users.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>&lt;<span class="text-purple-400">noundry-oauth-status</span>
+ <span class="text-blue-400">show-avatar</span>=<span class="text-orange-400">"true"</span>
+ <span class="text-blue-400">show-name</span>=<span class="text-orange-400">"true"</span>
+ <span class="text-blue-400">show-email</span>=<span class="text-orange-400">"true"</span>&gt;
+&lt;/<span class="text-purple-400">noundry-oauth-status</span>&gt;</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">&lt;noundry-oauth-logout&gt;</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>&lt;<span class="text-purple-400">noundry-oauth-logout</span>
+ <span class="text-blue-400">button-text</span>=<span class="text-orange-400">"Sign Out"</span>
+ <span class="text-blue-400">redirect-uri</span>=<span class="text-orange-400">"/"</span>&gt;
+&lt;/<span class="text-purple-400">noundry-oauth-logout</span>&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Custom Provider Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Custom Provider Configuration</h2>
+ <p class="text-zinc-400 mb-4">Connect to any OAuth 2.0 provider by supplying full endpoint configuration.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>builder.Services.<span class="text-green-400">AddNoundryOAuth</span>(builder.Configuration, options =&gt;
+{
+ options.<span class="text-green-400">ConfigureCustomOAuthProvider</span>(
+ providerName: <span class="text-orange-400">"okta"</span>,
+ clientId: <span class="text-orange-400">"your-client-id"</span>,
+ clientSecret: <span class="text-orange-400">"your-client-secret"</span>,
+ authorizationEndpoint: <span class="text-orange-400">"https://your-domain.okta.com/oauth2/v1/authorize"</span>,
+ tokenEndpoint: <span class="text-orange-400">"https://your-domain.okta.com/oauth2/v1/token"</span>,
+ userInfoEndpoint: <span class="text-orange-400">"https://your-domain.okta.com/oauth2/v1/userinfo"</span>,
+ scopes: <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; { <span class="text-orange-400">"openid"</span>, <span class="text-orange-400">"profile"</span>, <span class="text-orange-400">"email"</span> },
+ usePkce: <span class="text-purple-400">true</span>
+ );
+});</code></pre>
+ </div>
+ </div>
+
+ <!-- Configuration Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Configuration Reference</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">Property</th><th class="text-left py-2 pr-4 text-white">Default</th><th class="text-left py-2 text-white">Description</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">DefaultRedirectUri</td><td class="py-2 pr-4">/</td><td class="py-2">Post-login redirect</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">LoginPath</td><td class="py-2 pr-4">/Login</td><td class="py-2">Login page path</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">LogoutPath</td><td class="py-2 pr-4">/oauth/logout</td><td class="py-2">Logout endpoint</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">AccessDeniedPath</td><td class="py-2 pr-4">/AccessDenied</td><td class="py-2">Access denied page</td></tr>
+ <tr><td class="py-2 pr-4 font-mono text-xs">RequireHttpsMetadata</td><td class="py-2 pr-4">true</td><td class="py-2">Enforce HTTPS</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Important Notes -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Important Notes</h2>
+ <div class="space-y-4">
+ <div class="bg-amber-500/10 border border-yellow-200 rounded-lg p-4">
+ <h3 class="font-semibold text-yellow-800 mb-2">Stateless Architecture</h3>
+ <p class="text-sm text-yellow-700">Do not use session state for authentication. Always use claims from cookie authentication. Access user data via <code class="bg-amber-500/10 px-1 rounded">User.FindFirst("claim_name")?.Value</code>.</p>
+ </div>
+ <div class="bg-amber-500/10 border border-yellow-200 rounded-lg p-4">
+ <h3 class="font-semibold text-yellow-800 mb-2">Login URL Pattern</h3>
+ <p class="text-sm text-yellow-700">The correct URL is <code class="bg-amber-500/10 px-1 rounded">/oauth/login/{provider}</code>. Do not use <code class="bg-amber-500/10 px-1 rounded">/auth/</code> or <code class="bg-amber-500/10 px-1 rounded">/login/</code> prefixes.</p>
+ </div>
+ <div class="bg-amber-500/10 border border-yellow-200 rounded-lg p-4">
+ <h3 class="font-semibold text-yellow-800 mb-2">GitHub Email Permission</h3>
+ <p class="text-sm text-yellow-700">For GitHub OAuth, you must enable email permissions in the GitHub OAuth App settings: Account permissions > Email addresses > Read-only.</p>
+ </div>
+ <div class="bg-amber-500/10 border border-yellow-200 rounded-lg p-4">
+ <h3 class="font-semibold text-yellow-800 mb-2">Callback URLs</h3>
+ <p class="text-sm text-yellow-700">Register exact callback URLs with each provider: <code class="bg-amber-500/10 px-1 rounded">https://yourdomain.com/oauth/callback/{provider}</code></p>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="taghelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">TagHelpers</h3>
+ <p class="text-sm text-zinc-400">Form groups, alerts, conditional rendering for Razor views.</p>
+ </a>
+ <a href="ui.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.UI</h3>
+ <p class="text-sm text-zinc-400">73 server-side UI components with Alpine.js interactivity.</p>
+ </a>
+ <a href="sanquhar.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Sanquhar</h3>
+ <p class="text-sm text-zinc-400">Email sending with templates for welcome and verification emails.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

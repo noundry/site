@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Guardian Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Guardian</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Guardian</h1>
+ <p class="text-xl text-zinc-400 mb-6">Lightweight guard clause library for defensive programming and parameter validation. Protect method entry points with a fluent <code class="bg-indigo-500/10 px-2 py-1 rounded">Guard.Against.*</code> API that throws appropriate exceptions on validation failure.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-500/10 text-blue-800">.NET 6.0+</span>
+ <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-white/[0.05] text-zinc-200">.NET Standard 2.0+</span>
+ <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-emerald-500/10 text-emerald-400">MIT License</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Guardian</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <p class="text-zinc-400 mb-4">Guardian uses the <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">Guard.Against</code> static property as the entry point. Each method validates its input and returns the validated value on success, enabling assignment chaining.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Guardian</span>;
+
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Product</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> Id { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Name { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">decimal</span> Price { <span class="text-purple-400">get</span>; }
+
+ <span class="text-purple-400">public</span> <span class="text-green-400">Product</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id</span>, <span class="text-yellow-400">string</span> <span class="text-blue-400">name</span>, <span class="text-yellow-400">decimal</span> <span class="text-blue-400">price</span>)
+ {
+ Id = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">id</span>);
+ Name = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrWhiteSpace</span>(<span class="text-blue-400">name</span>);
+ Price = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">price</span>);
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Key Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Return value pattern</h4>
+ <p class="text-zinc-400 text-sm">Every guard method returns the validated value, enabling direct assignment: <code class="bg-white/[0.05] px-1 rounded text-sm">Name = Guard.Against.Null(name);</code></p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Appropriate exceptions</h4>
+ <p class="text-zinc-400 text-sm">Throws the correct exception type: <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentNullException</code>, <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentException</code>, or <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentOutOfRangeException</code>.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Auto parameter names</h4>
+ <p class="text-zinc-400 text-sm">Uses <code class="bg-white/[0.05] px-1 rounded text-sm">[CallerArgumentExpression]</code> to automatically capture the parameter name in exception messages.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h4 class="font-semibold text-white mb-2">Wide compatibility</h4>
+ <p class="text-zinc-400 text-sm">Targets .NET 6/7/8/9/10 and .NET Standard 2.0/2.1 with polyfills for older frameworks.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Null Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Null Validation</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Guard.Against.Null&lt;T&gt;(value)</h3>
+ <p class="text-zinc-400 mb-3">Validates that a reference type or nullable value type is not null. Throws <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentNullException</code>. For nullable structs, returns the unwrapped value.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Reference type</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">name</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Null</span>(<span class="text-blue-400">inputName</span>);
+
+<span class="text-zinc-500">// Nullable struct - returns int, not int?</span>
+<span class="text-yellow-400">int</span> <span class="text-blue-400">value</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Null</span>(<span class="text-blue-400">nullableInt</span>);
+
+<span class="text-zinc-500">// With custom message</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">obj</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Null</span>(<span class="text-blue-400">input</span>, message: <span class="text-orange-400">"Input object is required"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- String Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">String Validation</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Guard.Against.NullOrWhiteSpace(value)</h3>
+ <p class="text-zinc-400 mb-3">Validates string is not null, empty, or whitespace-only. Throws <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-yellow-400">string</span> <span class="text-blue-400">name</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrWhiteSpace</span>(<span class="text-blue-400">input</span>);
+
+<span class="text-zinc-500">// Fails for: null, "", " ", "\t", "\n"</span>
+<span class="text-zinc-500">// Passes for: "a", " text ", "any content"</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Guard.Against.NullOrEmpty(value)</h3>
+ <p class="text-zinc-400 mb-3">Validates string is not null or empty. Whitespace-only strings pass. Throws <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-yellow-400">string</span> <span class="text-blue-400">code</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">input</span>);
+
+<span class="text-zinc-500">// Fails for: null, ""</span>
+<span class="text-zinc-500">// Passes for: " ", " ", "text"</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Guard.Against.InvalidFormat(value, pattern)</h3>
+ <p class="text-zinc-400 mb-3">Validates string matches a regex pattern. Throws <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">// Email validation</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">email</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidFormat</span>(
+ <span class="text-blue-400">input</span>,
+ <span class="text-orange-400">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span>);
+
+<span class="text-zinc-500">// Phone number (10 digits)</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">phone</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidFormat</span>(
+ <span class="text-blue-400">input</span>,
+ <span class="text-orange-400">@"^\d{10}$"</span>);
+
+<span class="text-zinc-500">// Account number with custom message</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">account</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidFormat</span>(
+ <span class="text-blue-400">input</span>,
+ <span class="text-orange-400">@"^[A-Z]{2}\d{6}$"</span>,
+ message: <span class="text-orange-400">"Account must be 2 letters followed by 6 digits"</span>);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Guard.Against.InvalidLength(value, minLength, maxLength)</h3>
+ <p class="text-zinc-400 mb-3">Validates string length is within bounds. Throws <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentOutOfRangeException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Username: 3-20 characters</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">username</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidLength</span>(<span class="text-blue-400">input</span>, <span class="text-orange-400">3</span>, <span class="text-orange-400">20</span>);
+
+<span class="text-zinc-500">// Fixed length (exactly 8 characters)</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">code</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidLength</span>(<span class="text-blue-400">input</span>, <span class="text-orange-400">8</span>, <span class="text-orange-400">8</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Numeric Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Numeric Validation</h2>
+ <p class="text-zinc-400 mb-4">All numeric guards work with any <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">IComparable&lt;T&gt;</code> type: int, long, short, byte, float, double, decimal, and more. They throw <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">ArgumentOutOfRangeException</code>.</p>
+
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Method</th>
+ <th class="px-4 py-3 font-semibold text-white">Passes When</th>
+ <th class="px-4 py-3 font-semibold text-white">Example</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">Negative(value)</td>
+ <td class="px-4 py-2 text-zinc-400">value &gt;= 0</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">0 passes, -1 fails</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">Zero(value)</td>
+ <td class="px-4 py-2 text-zinc-400">value != 0</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">1 passes, 0 fails</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">NegativeOrZero(value)</td>
+ <td class="px-4 py-2 text-zinc-400">value &gt; 0</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">1 passes, 0 fails</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">Positive(value)</td>
+ <td class="px-4 py-2 text-zinc-400">value &lt;= 0</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">0 passes, 1 fails</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">OutOfRange(value, min, max)</td>
+ <td class="px-4 py-2 text-zinc-400">min &lt;= value &lt;= max</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">5 in [1,10] passes</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">GreaterThan(value, max)</td>
+ <td class="px-4 py-2 text-zinc-400">value &lt;= max</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">max is upper bound</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">LessThan(value, min)</td>
+ <td class="px-4 py-2 text-zinc-400">value &gt;= min</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">min is lower bound</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">GreaterThanOrEqualTo(value, max)</td>
+ <td class="px-4 py-2 text-zinc-400">value &lt; max</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">strictly less than</td>
+ </tr>
+ <tr>
+ <td class="px-4 py-2 font-mono text-sm text-emerald-400">LessThanOrEqualTo(value, min)</td>
+ <td class="px-4 py-2 text-zinc-400">value &gt; min</td>
+ <td class="px-4 py-2 font-mono text-sm text-zinc-500">strictly greater than</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-yellow-400">int</span> <span class="text-blue-400">quantity</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Negative</span>(<span class="text-blue-400">input</span>);
+<span class="text-yellow-400">decimal</span> <span class="text-blue-400">price</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">input</span>);
+<span class="text-yellow-400">int</span> <span class="text-blue-400">divisor</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Zero</span>(<span class="text-blue-400">input</span>);
+<span class="text-yellow-400">int</span> <span class="text-blue-400">age</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">input</span>, <span class="text-orange-400">18</span>, <span class="text-orange-400">120</span>);
+<span class="text-yellow-400">decimal</span> <span class="text-blue-400">discount</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">percentage</span>, <span class="text-orange-400">0m</span>, <span class="text-orange-400">100m</span>);
+<span class="text-yellow-400">decimal</span> <span class="text-blue-400">maxPrice</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">GreaterThan</span>(<span class="text-blue-400">input</span>, <span class="text-orange-400">999999.99m</span>);
+<span class="text-yellow-400">decimal</span> <span class="text-blue-400">minAmount</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">LessThan</span>(<span class="text-blue-400">input</span>, <span class="text-orange-400">0.01m</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Default Value Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Default Value Validation</h2>
+ <p class="text-zinc-400 mb-4">Prevent default/uninitialized values from propagating through your system. Throws <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">ArgumentException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Struct defaults: Guid.Empty, default(DateTime), 0</span>
+<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">inputId</span>);
+<span class="text-yellow-400">DateTime</span> <span class="text-blue-400">date</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">inputDate</span>);
+<span class="text-yellow-400">int</span> <span class="text-blue-400">value</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">input</span>);
+
+<span class="text-zinc-500">// Reference type default (null)</span>
+<span class="text-yellow-400">string</span> <span class="text-blue-400">text</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Default</span>(<span class="text-blue-400">input</span>);
+
+<span class="text-zinc-500">// Convenience: Guard.Against.Default works for both structs and classes</span>
+<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id2</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Default</span>(<span class="text-blue-400">inputId</span>); <span class="text-zinc-500">// Same as DefaultStruct</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Enum Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Enum Validation</h2>
+ <p class="text-zinc-400 mb-4">Ensure enum values are actually defined members. Catches invalid casts like <code class="bg-white/[0.05] px-1 rounded text-sm">(OrderStatus)999</code>. Throws <code class="bg-white/[0.05] px-1 rounded text-sm">ArgumentException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public enum</span> <span class="text-yellow-400">OrderStatus</span> { Pending, Processing, Shipped, Delivered }
+
+<span class="text-zinc-500">// Valid</span>
+<span class="text-yellow-400">OrderStatus</span> <span class="text-blue-400">status</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NotInEnum</span>(<span class="text-blue-400">inputStatus</span>);
+
+<span class="text-zinc-500">// Catches invalid casts</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">invalid</span> = (<span class="text-yellow-400">OrderStatus</span>)<span class="text-orange-400">999</span>;
+<span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NotInEnum</span>(<span class="text-blue-400">invalid</span>); <span class="text-zinc-500">// Throws ArgumentException</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Collection Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Collection Validation</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Guard.Against.NullOrEmpty&lt;T&gt;(collection)</h3>
+ <p class="text-zinc-400 mb-3">Validates collection is not null and has at least one element. Returns the materialized collection.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">items</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">inputList</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">ids</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">productIds</span>);
+
+<span class="text-zinc-500">// Works with any IEnumerable&lt;T&gt;</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">array</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrEmpty</span>(<span class="text-purple-400">new</span>[] { <span class="text-orange-400">1</span>, <span class="text-orange-400">2</span>, <span class="text-orange-400">3</span> });
+<span class="text-purple-400">var</span> <span class="text-blue-400">list</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrEmpty</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; { <span class="text-orange-400">"a"</span>, <span class="text-orange-400">"b"</span> });</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Guard.Against.NotOneOf&lt;T&gt;(value, allowedValues)</h3>
+ <p class="text-zinc-400 mb-3">Validates a value exists in a set of allowed values.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-yellow-400">string</span> <span class="text-blue-400">fruit</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NotOneOf</span>(
+ <span class="text-blue-400">input</span>,
+ <span class="text-purple-400">new</span>[] { <span class="text-orange-400">"apple"</span>, <span class="text-orange-400">"banana"</span>, <span class="text-orange-400">"orange"</span> });
+
+<span class="text-yellow-400">string</span> <span class="text-blue-400">status</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NotOneOf</span>(
+ <span class="text-blue-400">input</span>,
+ <span class="text-purple-400">new</span>[] { <span class="text-orange-400">"active"</span>, <span class="text-orange-400">"inactive"</span>, <span class="text-orange-400">"pending"</span> },
+ message: <span class="text-orange-400">"Status must be one of: active, inactive, pending"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Condition Validation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Condition Validation</h2>
+ <p class="text-zinc-400 mb-4">Use custom boolean conditions for business rules that do not fit into other guard categories. Throws <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">ArgumentException</code>.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Basic condition</span>
+<span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(<span class="text-blue-400">age</span> &gt;= <span class="text-orange-400">18</span>, <span class="text-purple-400">nameof</span>(<span class="text-blue-400">age</span>), <span class="text-orange-400">"Must be 18 or older"</span>);
+
+<span class="text-zinc-500">// Business rule: sufficient funds</span>
+<span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">balance</span> &gt;= <span class="text-blue-400">withdrawalAmount</span>,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">withdrawalAmount</span>),
+ <span class="text-orange-400">$"Insufficient funds. Available: {balance}, Requested: {withdrawalAmount}"</span>);
+
+<span class="text-zinc-500">// Date range validation</span>
+<span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">startDate</span> &lt; <span class="text-blue-400">endDate</span>,
+ <span class="text-orange-400">"dateRange"</span>,
+ <span class="text-orange-400">"Start date must be before end date"</span>);
+
+<span class="text-zinc-500">// Uniqueness constraint</span>
+<span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(
+ !<span class="text-blue-400">existingIds</span>.<span class="text-green-400">Contains</span>(<span class="text-blue-400">newId</span>),
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">newId</span>),
+ <span class="text-orange-400">"ID already exists"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Exception Types -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Exception Types Reference</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Guard Method</th>
+ <th class="px-4 py-3 font-semibold text-white">Exception Type</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 font-mono text-sm">Null</td><td class="px-4 py-2 font-mono text-sm text-red-400">ArgumentNullException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">NullOrWhiteSpace</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">NullOrEmpty (string)</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">NullOrEmpty (collection)</td><td class="px-4 py-2 font-mono text-sm text-red-400">ArgumentNullException / ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Default, DefaultStruct</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Negative, Zero, NegativeOrZero, Positive</td><td class="px-4 py-2 font-mono text-sm text-orange-400">ArgumentOutOfRangeException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">OutOfRange</td><td class="px-4 py-2 font-mono text-sm text-orange-400">ArgumentOutOfRangeException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">GreaterThan, LessThan, etc.</td><td class="px-4 py-2 font-mono text-sm text-orange-400">ArgumentOutOfRangeException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">InvalidFormat</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">InvalidLength</td><td class="px-4 py-2 font-mono text-sm text-orange-400">ArgumentOutOfRangeException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">NotInEnum</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">NotOneOf</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Condition</td><td class="px-4 py-2 font-mono text-sm text-yellow-600">ArgumentException</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Real-World Patterns -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Real-World Patterns</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Constructor Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">Product</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> Id { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Name { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">decimal</span> Price { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> StockQuantity { <span class="text-purple-400">get</span>; }
+
+ <span class="text-purple-400">public</span> <span class="text-green-400">Product</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id</span>, <span class="text-yellow-400">string</span> <span class="text-blue-400">name</span>, <span class="text-yellow-400">decimal</span> <span class="text-blue-400">price</span>, <span class="text-yellow-400">int</span> <span class="text-blue-400">stockQuantity</span>)
+ {
+ Id = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">id</span>);
+ Name = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrWhiteSpace</span>(<span class="text-blue-400">name</span>);
+ Name = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidLength</span>(Name, <span class="text-orange-400">2</span>, <span class="text-orange-400">100</span>);
+ Price = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">price</span>);
+ StockQuantity = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Negative</span>(<span class="text-blue-400">stockQuantity</span>);
+ }
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Method Parameter Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">public void</span> <span class="text-green-400">ProcessOrder</span>(
+ <span class="text-yellow-400">Guid</span> <span class="text-blue-400">orderId</span>,
+ <span class="text-yellow-400">string</span> <span class="text-blue-400">customerEmail</span>,
+ <span class="text-yellow-400">decimal</span> <span class="text-blue-400">amount</span>,
+ <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Guid</span>&gt; <span class="text-blue-400">productIds</span>)
+{
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">orderId</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">InvalidFormat</span>(<span class="text-blue-400">customerEmail</span>, <span class="text-orange-400">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">amount</span>, <span class="text-orange-400">0.01m</span>, <span class="text-orange-400">100000m</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">productIds</span>);
+
+ <span class="text-zinc-500">// Process order...</span>
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Controller / API Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">ProductsController</span> : <span class="text-yellow-400">ControllerBase</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IProductService</span> <span class="text-blue-400">_service</span>;
+
+ <span class="text-purple-400">public</span> <span class="text-green-400">ProductsController</span>(<span class="text-yellow-400">IProductService</span> <span class="text-blue-400">service</span>)
+ {
+ <span class="text-blue-400">_service</span> = <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Null</span>(<span class="text-blue-400">service</span>);
+ }
+
+ [<span class="text-yellow-400">HttpGet</span>(<span class="text-orange-400">"{id}"</span>)]
+ <span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">ActionResult</span>&lt;<span class="text-yellow-400">Product</span>&gt;&gt; <span class="text-green-400">GetById</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id</span>)
+ {
+ <span class="text-purple-400">try</span>
+ {
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">DefaultStruct</span>(<span class="text-blue-400">id</span>);
+ <span class="text-purple-400">var</span> <span class="text-blue-400">product</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_service</span>.<span class="text-green-400">GetByIdAsync</span>(<span class="text-blue-400">id</span>);
+ <span class="text-purple-400">return</span> <span class="text-blue-400">product</span> == <span class="text-purple-400">null</span> ? <span class="text-green-400">NotFound</span>() : <span class="text-green-400">Ok</span>(<span class="text-blue-400">product</span>);
+ }
+ <span class="text-purple-400">catch</span> (<span class="text-yellow-400">ArgumentException</span> <span class="text-blue-400">ex</span>)
+ {
+ <span class="text-purple-400">return</span> <span class="text-green-400">BadRequest</span>(<span class="text-blue-400">ex</span>.Message);
+ }
+ }
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Business Rule: Bank Transfer</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">public void</span> <span class="text-green-400">Transfer</span>(<span class="text-yellow-400">BankAccount</span> <span class="text-blue-400">target</span>, <span class="text-yellow-400">decimal</span> <span class="text-blue-400">amount</span>)
+{
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Null</span>(<span class="text-blue-400">target</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">amount</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">GreaterThan</span>(<span class="text-blue-400">amount</span>, <span class="text-orange-400">1000000m</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">amount</span> &lt;= Balance,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">amount</span>),
+ <span class="text-orange-400">"Insufficient funds for transfer"</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">target</span>.Id != Id,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">target</span>),
+ <span class="text-orange-400">"Cannot transfer to same account"</span>);
+
+ Balance -= <span class="text-blue-400">amount</span>;
+ <span class="text-blue-400">target</span>.Balance += <span class="text-blue-400">amount</span>;
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Enum State Machine</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public void</span> <span class="text-green-400">UpdateStatus</span>(<span class="text-yellow-400">OrderStatus</span> <span class="text-blue-400">newStatus</span>)
+{
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">NotInEnum</span>(<span class="text-blue-400">newStatus</span>);
+ <span class="text-yellow-400">Guard</span>.Against.<span class="text-green-400">Condition</span>(
+ Status != <span class="text-yellow-400">OrderStatus</span>.Cancelled,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">newStatus</span>),
+ <span class="text-orange-400">"Cannot update status of cancelled order"</span>);
+
+ Status = <span class="text-blue-400">newStatus</span>;
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Common Regex Patterns -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Common Regex Patterns for InvalidFormat</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Pattern</th>
+ <th class="px-4 py-3 font-semibold text-white">Regex</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 text-zinc-400">Email</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^[^@\s]+@[^@\s]+\.[^@\s]+$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Phone (10 digits)</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^\d{10}$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">US ZIP Code</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^\d{5}(-\d{4})?$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">URL</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^https?://[^\s]+$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Alphanumeric</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^[a-zA-Z0-9]+$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">UUID/GUID</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^[0-9a-fA-F]{8}-...-[0-9a-fA-F]{12}$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Date (YYYY-MM-DD)</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^\d{4}-\d{2}-\d{2}$</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Hex Color</td><td class="px-4 py-2 font-mono text-sm text-orange-400">^#[0-9a-fA-F]{6}$</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Quick Decision Guide -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Decision Guide</h2>
+ <p class="text-zinc-400 mb-4">Choose the right guard method for your scenario:</p>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-3 font-semibold text-white">Scenario</th>
+ <th class="px-4 py-3 font-semibold text-white">Guard Method</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 text-zinc-400">Reference must not be null</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.Null(value)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">String must have content</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.NullOrWhiteSpace(value)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">String must match pattern</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.InvalidFormat(value, pattern)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">String length bounds</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.InvalidLength(value, min, max)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">GUID/DateTime not default</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.DefaultStruct(value)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Number must be positive</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.NegativeOrZero(value)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Number within range</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.OutOfRange(value, min, max)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Collection must have items</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.NullOrEmpty(collection)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Value in allowed set</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.NotOneOf(value, allowed)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Enum is defined</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.NotInEnum(enumValue)</td></tr>
+ <tr><td class="px-4 py-2 text-zinc-400">Custom business rule</td><td class="px-4 py-2 font-mono text-sm">Guard.Against.Condition(expr, name, msg)</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="assertive.html" class="block bg-zinc-950 rounded-lg border border-white/10 p-4 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white mb-1">Assertive</h3>
+ <p class="text-sm text-zinc-500">Fluent assertion library for expressive unit tests with method chaining.</p>
+ </a>
+ <a href="sod.html" class="block bg-zinc-950 rounded-lg border border-white/10 p-4 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white mb-1">Sod</h3>
+ <p class="text-sm text-zinc-500">Schema validation with fluent builders and detailed error messages.</p>
+ </a>
+ <a href="../libraries.html" class="block bg-zinc-950 rounded-lg border border-white/10 p-4 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white mb-1">All Libraries</h3>
+ <p class="text-sm text-zinc-500">Browse the complete Noundry library ecosystem.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

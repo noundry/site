@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>About - Noundry</title>
+ <meta name="description" content="Noundry is built and maintained by George Rios — a .NET developer with 25+ years of enterprise systems experience. Learn the story behind the platform.">
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Hero Section -->
+ <section class="pt-32 pb-16 bg-zinc-950 relative overflow-hidden">
+  <div class="absolute inset-0 hero-gradient pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="max-w-4xl">
+    <div class="inline-flex items-center px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 rounded-full mb-6">
+     <span class="text-indigo-400 text-xs font-semibold tracking-wider uppercase">About</span>
+    </div>
+    <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+     The <span class="text-indigo-400">person</span> behind Noundry
+    </h1>
+    <p class="text-xl text-zinc-400 leading-relaxed max-w-3xl">
+     Noundry isn't a committee. It's a focused body of work maintained by one senior .NET engineer who has spent 25+ years building enterprise systems, shipping production code, and discovering — the hard way — what actually matters for long-lived C# applications.
+    </p>
+   </div>
+  </div>
+ </section>
+
+ <!-- Profile Card -->
+ <section class="py-12 bg-zinc-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="bg-white/[0.02] rounded-2xl border border-white/5 p-8 lg:p-12">
+    <div class="grid lg:grid-cols-3 gap-8 items-start">
+     <div class="lg:col-span-1">
+      <div class="inline-flex items-center px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-4">
+       <span class="relative flex h-2 w-2 mr-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+       </span>
+       <span class="text-emerald-400 text-xs font-semibold">Actively shipping</span>
+      </div>
+      <h2 class="text-3xl font-bold text-white mb-2">George Rios</h2>
+      <p class="text-indigo-400 font-medium mb-4">Founder, Principal Engineer</p>
+      <div class="flex flex-wrap gap-2 mb-6">
+       <span class="px-3 py-1 bg-white/[0.04] border border-white/10 rounded-full text-xs text-zinc-400">.NET / C#</span>
+       <span class="px-3 py-1 bg-white/[0.04] border border-white/10 rounded-full text-xs text-zinc-400">25+ Years</span>
+       <span class="px-3 py-1 bg-white/[0.04] border border-white/10 rounded-full text-xs text-zinc-400">Enterprise</span>
+       <span class="px-3 py-1 bg-white/[0.04] border border-white/10 rounded-full text-xs text-zinc-400">Systems Integration</span>
+       <span class="px-3 py-1 bg-white/[0.04] border border-white/10 rounded-full text-xs text-zinc-400">AI-Augmented</span>
+      </div>
+     </div>
+     <div class="lg:col-span-2 space-y-4 text-zinc-400 leading-relaxed">
+      <p>
+       I've been writing C# and .NET code since before it was cool — starting in the ASP.NET Web Forms era, through WebMatrix and MVC, across every major .NET release up to .NET 10. That span gives me an unusual view: I've seen which abstractions survive, which "best practices" quietly rot, and which libraries you can still trust a decade later.
+      </p>
+      <p>
+       For the past 25 years I've built enterprise software for <strong class="text-zinc-200">JPMorgan Chase</strong>, <strong class="text-zinc-200">Ernst &amp; Young</strong>, <strong class="text-zinc-200">Kellstrom Aerospace</strong>, <strong class="text-zinc-200">Law360 (now LexisNexis)</strong>, <strong class="text-zinc-200">Catch Health</strong>, and a long list of MGAs, brokers, healthcare operators, and growth-stage SaaS companies. I've managed data-center migrations, unified HR and payroll systems across a bank merger, built a single codebase that powered 20 vertical lead-gen sites, and rescued 300-module legacy ERPs from the trash heap.
+      </p>
+      <p>
+       Noundry is the distillation of everything that kept working across all of it.
+      </p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Why Noundry Exists -->
+ <section class="py-20 bg-zinc-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+     <span class="section-label">Origin</span>
+     <h2 class="text-4xl font-bold text-white mt-3 mb-4">Why Noundry exists</h2>
+     <p class="text-lg text-zinc-400">Every enterprise .NET project I walked into had the same shape — and the same gaps.</p>
+    </div>
+    <div class="space-y-6 text-zinc-400 leading-relaxed text-lg">
+     <p>
+      Somewhere around my fifteenth greenfield .NET project, I noticed I kept writing the same infrastructure over and over: a Dapper wrapper with caching, a feature-flag gate, a role-aware auth layer, a forms backend, a job scheduler, yet another Razor UI kit.
+     </p>
+     <p>
+      Each project hired or borrowed a handful of loosely-related open-source libraries from different maintainers with different philosophies, stitched them together, and called it a stack. Six months later half of them were abandoned and nobody could remember why the DI registration looked the way it did.
+     </p>
+     <p>
+      <strong class="text-white">Noundry is the opposite of that.</strong> One coherent body of work. One aesthetic. One set of conventions. Forty-plus libraries that actually know about each other, a set of tools that compose instead of fight, and a CLI that threads it all together. It's what I wish I'd had on day one of every project for the last 25 years.
+     </p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Career Timeline -->
+ <section class="py-20 bg-zinc-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16">
+     <span class="section-label">Career</span>
+     <h2 class="text-4xl font-bold text-white mt-3 mb-4">25 years of enterprise .NET</h2>
+     <p class="text-lg text-zinc-400">Every Noundry library has a scar from one of these engagements.</p>
+    </div>
+
+    <div class="space-y-6">
+     <!-- Catch Health -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">Catch Health</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2021 – 2026</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Tech Lead &amp; Interim CTO</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Health-insurance marketplace serving 400K+ members. Architected AI-powered compliance monitoring, designed the analytics integration layer across every corporate system, and led the engineering team through rapid regulated growth.
+      </p>
+     </div>
+
+     <!-- FHK Insurance -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">FHK Insurance &amp; Insurancera Platform</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2019 – Present</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Founding Engineer</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Migrated a national brokerage off a legacy platform onto a purpose-built .NET CRM with policy, commissions, and NIPR compliance. Evolved into Insurancera — a self-hosted, AI-augmented, 15-module insurance management platform for MGAs and brokers.
+      </p>
+     </div>
+
+     <!-- Kellstrom -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">Kellstrom Aerospace</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2014 – 2015</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Lead Architect</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Led the migration of a 300+ module legacy .NET ERP (Phoenix) to a modern API-first architecture. Classic defragmentation: identify the seams in a monolith, rebuild the connective tissue without stopping the business.
+      </p>
+     </div>
+
+     <!-- 360Connect -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">360Connect</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2006 – 2013</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Principal Engineer</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Designed and maintained a single .NET codebase powering ~20 vertical lead-generation sites generating $350K+/month — one of the earliest multi-tenant platforms I ever shipped, long before SaaS conventions existed.
+      </p>
+     </div>
+
+     <!-- Law360 -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">Portfolio Media / Law360</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2005</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Senior Engineer</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Designed a single codebase launching 12+ practice-area legal publications with unified billing. Now owned by LexisNexis; used by 95% of top U.S. legal practices.
+      </p>
+     </div>
+
+     <!-- Ernst & Young -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">Ernst &amp; Young</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2004 – 2005</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Senior Developer</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Integrated global data vendors into a single compliance platform deployed to 100,000+ users across the firm — an early lesson in what "enterprise integration" really costs.
+      </p>
+     </div>
+
+     <!-- JPMorgan -->
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6 hover:border-indigo-500/30 transition-colors">
+      <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+       <h3 class="text-xl font-bold text-white">JPMorgan Chase</h3>
+       <span class="text-xs font-mono text-zinc-500 px-2 py-1 bg-white/[0.04] rounded">2001 – 2004</span>
+      </div>
+      <p class="text-zinc-500 text-sm mb-3">Infrastructure &amp; Application Engineer</p>
+      <p class="text-zinc-400 leading-relaxed">
+       Managed infrastructure during the Chase / JPMorgan merger. Unified HR, payroll, recruiting, and BI systems across data centers. Built accessHR serving 10,000+ daily users; increased per-server capacity 5x.
+      </p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Expertise Grid -->
+ <section class="py-20 bg-zinc-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="text-center max-w-3xl mx-auto mb-16">
+    <span class="section-label">Expertise</span>
+    <h2 class="text-4xl font-bold text-white mt-3 mb-4">What I build with</h2>
+    <p class="text-lg text-zinc-400">Deep across the full .NET stack, with particular strength in systems integration and regulated industries.</p>
+   </div>
+
+   <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white/[0.02] rounded-xl border border-white/5 p-8">
+     <div class="inline-flex items-center justify-center w-12 h-12 bg-indigo-500/10 rounded-xl mb-4">
+      <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+      </svg>
+     </div>
+     <h3 class="text-lg font-bold text-white mb-3">.NET &amp; C#</h3>
+     <ul class="text-zinc-400 text-sm space-y-2">
+      <li>.NET 6, 7, 8, 9, 10</li>
+      <li>ASP.NET Core, Minimal APIs</li>
+      <li>Blazor Server &amp; WebAssembly</li>
+      <li>Entity Framework, Dapper</li>
+      <li>SignalR, gRPC, MassTransit</li>
+      <li>NuGet authoring &amp; packaging</li>
+     </ul>
+    </div>
+
+    <div class="bg-white/[0.02] rounded-xl border border-white/5 p-8">
+     <div class="inline-flex items-center justify-center w-12 h-12 bg-emerald-500/10 rounded-xl mb-4">
+      <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+      </svg>
+     </div>
+     <h3 class="text-lg font-bold text-white mb-3">Data &amp; Integration</h3>
+     <ul class="text-zinc-400 text-sm space-y-2">
+      <li>PostgreSQL, SQL Server</li>
+      <li>Redis, RabbitMQ, Kafka</li>
+      <li>API design &amp; versioning</li>
+      <li>ETL &amp; schema unification</li>
+      <li>Legacy modernization</li>
+      <li>Event-driven architecture</li>
+     </ul>
+    </div>
+
+    <div class="bg-white/[0.02] rounded-xl border border-white/5 p-8">
+     <div class="inline-flex items-center justify-center w-12 h-12 bg-violet-500/10 rounded-xl mb-4">
+      <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+      </svg>
+     </div>
+     <h3 class="text-lg font-bold text-white mb-3">AI &amp; Tooling</h3>
+     <ul class="text-zinc-400 text-sm space-y-2">
+      <li>LLM-augmented .NET workflows</li>
+      <li>MCP server authoring</li>
+      <li>AI gateway &amp; router design</li>
+      <li>Docker, CI/CD, Railway</li>
+      <li>Observability &amp; diagnostics</li>
+      <li>Developer experience (DX)</li>
+     </ul>
+    </div>
+
+    <div class="bg-white/[0.02] rounded-xl border border-white/5 p-8">
+     <div class="inline-flex items-center justify-center w-12 h-12 bg-sky-500/10 rounded-xl mb-4">
+      <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+      </svg>
+     </div>
+     <h3 class="text-lg font-bold text-white mb-3">Regulated Domains</h3>
+     <ul class="text-zinc-400 text-sm space-y-2">
+      <li>Insurance (MGAs, brokers, TGAs)</li>
+      <li>Healthcare / HIPAA</li>
+      <li>Financial services</li>
+      <li>NIPR &amp; compliance</li>
+      <li>PII &amp; PHI handling</li>
+      <li>Audit logging &amp; lineage</li>
+     </ul>
+    </div>
+
+    <div class="bg-white/[0.02] rounded-xl border border-white/5 p-8">
+     <div class="inline-flex items-center justify-center w-12 h-12 bg-amber-500/10 rounded-xl mb-4">
+      <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+      </svg>
+     </div>
+     <h3 class="text-lg font-bold text-white mb-3">UI &amp; Frontend</h3>
+     <ul class="text-zinc-400 text-sm space-y-2">
+      <li>Razor components &amp; tag helpers</li>
+      <li>Tailwind CSS</li>
+      <li>Alpine.js, HTMX</li>
+      <li>TypeScript / JavaScript</li>
+      <li>Design systems &amp; tokens</li>
+      <li>Accessibility (WCAG)</li>
+     </ul>
+    </div>
+
+    <div class="bg-white/[0.02] rounded-xl border border-white/5 p-8">
+     <div class="inline-flex items-center justify-center w-12 h-12 bg-rose-500/10 rounded-xl mb-4">
+      <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+      </svg>
+     </div>
+     <h3 class="text-lg font-bold text-white mb-3">Leadership</h3>
+     <ul class="text-zinc-400 text-sm space-y-2">
+      <li>Fractional CTO engagements</li>
+      <li>Systems mapping &amp; audits</li>
+      <li>Architecture reviews</li>
+      <li>Team mentoring</li>
+      <li>Technical due diligence</li>
+      <li>Vendor evaluation</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Philosophy -->
+ <section class="py-20 bg-zinc-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+     <span class="section-label">Philosophy</span>
+     <h2 class="text-4xl font-bold text-white mt-3 mb-4">How Noundry is built</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6">
+      <h3 class="text-lg font-bold text-white mb-3">Coherence over popularity</h3>
+      <p class="text-zinc-400 leading-relaxed">Every library plays well with every other library. No dependency conflicts, no philosophical mismatches, no "here's six ways to do the same thing."</p>
+     </div>
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6">
+      <h3 class="text-lg font-bold text-white mb-3">Ship over perfect</h3>
+      <p class="text-zinc-400 leading-relaxed">Perfect architecture that ships next year is worse than a working one that ships next week. Noundry is versioned, public, and usable today.</p>
+     </div>
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6">
+      <h3 class="text-lg font-bold text-white mb-3">Opinionated defaults</h3>
+      <p class="text-zinc-400 leading-relaxed">You shouldn't have to make 50 decisions before your first endpoint responds. Good defaults, documented escape hatches, zero magic.</p>
+     </div>
+     <div class="bg-white/[0.02] rounded-xl border border-white/5 p-6">
+      <h3 class="text-lg font-bold text-white mb-3">LLM-first documentation</h3>
+      <p class="text-zinc-400 leading-relaxed">Every library ships with machine-readable guides so AI assistants generate correct code the first time. No hallucinated APIs.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Contact / Newsletter Form -->
+ <section id="contact" class="py-24 bg-zinc-950">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div class="text-center mb-10">
+    <span class="section-label">Get in touch</span>
+    <h2 class="text-4xl font-bold text-white mt-3 mb-4">Let's talk</h2>
+    <p class="text-lg text-zinc-400">Hiring me for a fractional CTO engagement, asking about Noundry, or just wanting to stay on the list — send a note below.</p>
+   </div>
+
+   <div class="bg-white/[0.02] rounded-2xl border border-white/5 p-8 lg:p-10"
+        x-data="{
+         form: { name: '', email: '', message: '' },
+         submitted: false,
+         error: '',
+         loading: false,
+         async submit() {
+          if (!this.form.email || !this.form.email.includes('@')) { this.error = 'Please enter a valid email'; return; }
+          if (!this.form.name) { this.error = 'Please enter your name'; return; }
+          this.loading = true;
+          this.error = '';
+          try {
+           const res = await fetch('https://forms.noundry.com/f/noundry-list', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(this.form),
+            redirect: 'manual'
+           });
+           if (res.ok || res.type === 'opaqueredirect' || res.status === 0) { this.submitted = true; }
+           else { this.error = 'Something went wrong. Please try again.'; }
+          } catch (e) { this.error = 'Unable to connect. Please try again later.'; }
+          finally { this.loading = false; }
+         }
+        }">
+    <template x-if="!submitted">
+     <form @submit.prevent="submit()" class="space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+       <div>
+        <label class="block text-sm font-semibold mb-2 text-zinc-400">
+         Name <span class="text-red-500">*</span>
+        </label>
+        <input type="text" x-model="form.name" required
+               placeholder="Your name"
+               class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/[0.03] text-white placeholder-zinc-600 focus:ring-2 focus:ring-indigo-500/50 focus:border-transparent outline-none transition-all">
+       </div>
+       <div>
+        <label class="block text-sm font-semibold mb-2 text-zinc-400">
+         Email <span class="text-red-500">*</span>
+        </label>
+        <input type="email" x-model="form.email" required
+               placeholder="you@example.com"
+               class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/[0.03] text-white placeholder-zinc-600 focus:ring-2 focus:ring-indigo-500/50 focus:border-transparent outline-none transition-all">
+       </div>
+      </div>
+
+      <div>
+       <label class="block text-sm font-semibold mb-2 text-zinc-400">Message</label>
+       <textarea x-model="form.message" rows="5"
+                 placeholder="Tell me about your project, your stack, or what you're trying to fix."
+                 class="w-full px-4 py-3 rounded-lg border border-white/10 bg-white/[0.03] text-white placeholder-zinc-600 focus:ring-2 focus:ring-indigo-500/50 focus:border-transparent outline-none transition-all resize-none"></textarea>
+      </div>
+
+      <button type="submit" :disabled="loading"
+              class="w-full bg-indigo-500 hover:bg-indigo-600 disabled:bg-indigo-500/50 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors shadow-lg">
+       <span x-show="!loading">Send Message</span>
+       <span x-show="loading">Sending...</span>
+      </button>
+
+      <p x-show="error" x-text="error" class="text-red-400 text-sm text-center"></p>
+      <p class="text-xs text-zinc-600 text-center">Powered by <a href="forms.html" class="text-indigo-400 hover:text-indigo-300">Noundry Forms</a> — no ads, no tracking, no resale.</p>
+     </form>
+    </template>
+
+    <template x-if="submitted">
+     <div class="text-center py-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 mb-4">
+       <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+       </svg>
+      </div>
+      <h3 class="text-2xl font-bold text-white mb-2">Message received</h3>
+      <p class="text-zinc-400">Thanks — I'll get back to you within 24 hours.</p>
+     </div>
+    </template>
+   </div>
+  </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

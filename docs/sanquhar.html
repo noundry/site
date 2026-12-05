@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Sanquhar Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Noundry.Sanquhar</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Sanquhar</h1>
+ <p class="text-xl text-zinc-400 mb-6">Provider-agnostic email library for ASP.NET Core with Razor templating, multi-provider support (SMTP, SendGrid, Mailgun), resilience policies, and OpenTelemetry metrics.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="bg-amber-500/10 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">v1.0.1</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">.NET 8.0 / 9.0 / 10.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">MIT License</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Sanquhar</span><br>
+ <span class="text-zinc-500"># Optional providers</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Sanquhar.SendGrid</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Sanquhar.Mailgun</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Register Services</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Sanquhar.Extensions</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = <span class="text-yellow-400">WebApplication</span>.<span class="text-green-400">CreateBuilder</span>(args);
+
+<span class="text-zinc-500">// SMTP (default)</span>
+builder.Services.<span class="text-green-400">AddSanquhar</span>(builder.Configuration);
+
+<span class="text-zinc-500">// Or with SendGrid</span>
+builder.Services.<span class="text-green-400">AddSanquhar</span>(builder.Configuration, options =&gt;
+ options.<span class="text-green-400">UseSendGrid</span>(builder.Configuration));
+
+<span class="text-zinc-500">// Or with Mailgun</span>
+builder.Services.<span class="text-green-400">AddSanquhar</span>(builder.Configuration, options =&gt;
+ options.<span class="text-green-400">UseMailgun</span>(builder.Configuration));</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Configure appsettings.json</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>{
+ <span class="text-orange-400">"Sanquhar"</span>: {
+ <span class="text-orange-400">"TemplatePath"</span>: <span class="text-orange-400">"EmailTemplates"</span>,
+ <span class="text-orange-400">"EnableTemplateCache"</span>: <span class="text-purple-400">true</span>,
+ <span class="text-orange-400">"Smtp"</span>: {
+ <span class="text-orange-400">"Host"</span>: <span class="text-orange-400">"smtp.example.com"</span>,
+ <span class="text-orange-400">"Port"</span>: <span class="text-orange-400">587</span>,
+ <span class="text-orange-400">"Username"</span>: <span class="text-orange-400">"user@example.com"</span>,
+ <span class="text-orange-400">"Password"</span>: <span class="text-orange-400">"your-password"</span>,
+ <span class="text-orange-400">"EnableSsl"</span>: <span class="text-purple-400">true</span>
+ },
+ <span class="text-orange-400">"Mail"</span>: {
+ <span class="text-orange-400">"DefaultFrom"</span>: <span class="text-orange-400">"noreply@example.com"</span>,
+ <span class="text-orange-400">"DefaultFromName"</span>: <span class="text-orange-400">"My Application"</span>
+ }
+ }
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">3. Send an Email</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">UserService</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IMailService</span> <span class="text-blue-400">_mailService</span>;
+
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">UserService</span>(<span class="text-yellow-400">IMailService</span> mailService) =&gt; _mailService = mailService;
+
+ <span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span> <span class="text-green-400">SendWelcomeEmailAsync</span>(<span class="text-yellow-400">string</span> email, <span class="text-yellow-400">string</span> username)
+ {
+ <span class="text-purple-400">var</span> <span class="text-blue-400">model</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">WelcomeEmailModel</span> { Username = username, Email = email };
+ <span class="text-purple-400">await</span> _mailService.<span class="text-green-400">SendFromTemplateAsync</span>(<span class="text-orange-400">"Welcome"</span>, model, email);
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Core API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core API</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">IMailService</h3>
+ <p class="text-zinc-400 mb-4">The primary service for sending emails. Inject via dependency injection.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">public interface</span> <span class="text-yellow-400">IMailService</span>
+{
+ <span class="text-zinc-500">// Create email from template (does NOT send)</span>
+ <span class="text-yellow-400">Task</span>&lt;<span class="text-yellow-400">MailMessage</span>&gt; <span class="text-green-400">CreateFromTemplateAsync</span>&lt;<span class="text-yellow-400">TModel</span>&gt;(<span class="text-yellow-400">string</span> templateName, <span class="text-yellow-400">TModel</span> model);
+
+ <span class="text-zinc-500">// Send pre-built email</span>
+ <span class="text-yellow-400">Task</span> <span class="text-green-400">SendAsync</span>(<span class="text-yellow-400">MailMessage</span> message);
+
+ <span class="text-zinc-500">// Create from template AND send in one call</span>
+ <span class="text-yellow-400">Task</span> <span class="text-green-400">SendFromTemplateAsync</span>&lt;<span class="text-yellow-400">TModel</span>&gt;(<span class="text-yellow-400">string</span> templateName, <span class="text-yellow-400">TModel</span> model, <span class="text-purple-400">params</span> <span class="text-yellow-400">string</span>[] recipients);
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">MailMessage Model</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">MailMessage</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Subject { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> Body { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Plain text</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> HtmlBody { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// HTML content</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; To { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; Cc { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; Bcc { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> From { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Auto-filled from config</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span>? ReplyTo { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">MailPriority</span> Priority { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">MailAttachment</span>&gt; Attachments { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-yellow-400">string</span>, <span class="text-yellow-400">string</span>&gt; Headers { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Template System -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Template System</h2>
+ <p class="text-zinc-400 mb-4">Sanquhar uses Razor templates for email body, subject, and plain text content.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">File Naming Convention</h3>
+ <div class="overflow-x-auto mb-6">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">File</th><th class="text-left py-2 pr-4 text-white">Purpose</th><th class="text-left py-2 text-white">Required</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">{Name}.cshtml</td><td class="py-2 pr-4">HTML body content</td><td class="py-2 font-semibold text-emerald-400">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">{Name}_Subject.cshtml</td><td class="py-2 pr-4">Email subject line</td><td class="py-2">No</td></tr>
+ <tr><td class="py-2 pr-4 font-mono text-xs">{Name}_Text.cshtml</td><td class="py-2 pr-4">Plain text alternative</td><td class="py-2">No</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Example Template</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+<pre><code><span class="text-zinc-500">// EmailTemplates/Welcome.cshtml</span>
+<span class="text-purple-400">@model</span> <span class="text-yellow-400">WelcomeEmailModel</span>
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+ &lt;h1&gt;Welcome, <span class="text-purple-400">@Model</span>.Username!&lt;/h1&gt;
+ &lt;p&gt;Thank you for registering on <span class="text-purple-400">@Model</span>.RegistrationDate.<span class="text-green-400">ToString</span>(<span class="text-orange-400">"D"</span>).&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-zinc-500">// EmailTemplates/Welcome_Subject.cshtml</span>
+<span class="text-purple-400">@model</span> <span class="text-yellow-400">WelcomeEmailModel</span>
+Welcome to Our Service, <span class="text-purple-400">@Model</span>.Username!</code></pre>
+ </div>
+ </div>
+
+ <!-- Sending Patterns -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Sending Patterns</h2>
+ <div class="space-y-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">One-liner with Template</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-purple-400">await</span> _mailService.<span class="text-green-400">SendFromTemplateAsync</span>(<span class="text-orange-400">"Welcome"</span>, model, email);</code></pre>
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Two-step with Customization</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">message</span> = <span class="text-purple-400">await</span> _mailService.<span class="text-green-400">CreateFromTemplateAsync</span>(<span class="text-orange-400">"Welcome"</span>, model);
+message.To.<span class="text-green-400">Add</span>(email);
+message.Cc.<span class="text-green-400">Add</span>(<span class="text-orange-400">"manager@example.com"</span>);
+message.Priority = <span class="text-yellow-400">MailPriority</span>.High;
+<span class="text-purple-400">await</span> _mailService.<span class="text-green-400">SendAsync</span>(message);</code></pre>
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">With Attachments</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">message</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">MailMessage</span> { Subject = <span class="text-orange-400">"Report"</span>, HtmlBody = <span class="text-orange-400">"&lt;p&gt;See attached.&lt;/p&gt;"</span> };
+message.To.<span class="text-green-400">Add</span>(to);
+message.Attachments.<span class="text-green-400">Add</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">MailAttachment</span>
+{
+ FileName = <span class="text-orange-400">"report.pdf"</span>,
+ Content = fileBytes,
+ ContentType = <span class="text-orange-400">"application/pdf"</span>
+});
+<span class="text-purple-400">await</span> _mailService.<span class="text-green-400">SendAsync</span>(message);</code></pre>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Provider Comparison -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Provider Comparison</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">Feature</th><th class="text-left py-2 pr-4 text-white">SMTP</th><th class="text-left py-2 pr-4 text-white">SendGrid</th><th class="text-left py-2 text-white">Mailgun</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Click Tracking</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Yes</td><td class="py-2">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Open Tracking</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Yes</td><td class="py-2">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Sandbox Mode</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Yes</td><td class="py-2">No</td></tr>
+ <tr><td class="py-2 pr-4">API-based</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Yes</td><td class="py-2">Yes</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Advanced Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Advanced Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Resilience Policies (Polly)</h3>
+ <p class="text-sm text-zinc-400">Automatic retry with exponential backoff, circuit breaker (opens after 5 failures), and configurable timeout. Enabled via <code class="bg-white/[0.06] px-1 rounded text-xs">Sanquhar:Resilience</code> config section.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Template Caching</h3>
+ <p class="text-sm text-zinc-400">In-memory template caching with configurable expiration and size limits. Manage via <code class="bg-white/[0.06] px-1 rounded text-xs">ITemplateCacheManager</code> for invalidation and clearing.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Email Validation</h3>
+ <p class="text-sm text-zinc-400">RFC 5322 compliant email validation via <code class="bg-white/[0.06] px-1 rounded text-xs">IEmailValidator</code>. Checks format, domain, length, and character validity.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">OpenTelemetry Metrics</h3>
+ <p class="text-sm text-zinc-400">Automatic metrics: emails sent/failed, send duration, templates rendered, and cache hit/miss counters.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Health Checks</h3>
+ <p class="text-sm text-zinc-400">Built-in SMTP health check for monitoring. Register via <code class="bg-white/[0.06] px-1 rounded text-xs">AddSanquharSmtpCheck()</code>.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Structured Logging</h3>
+ <p class="text-sm text-zinc-400">Detailed event IDs for send start/success/fail, template rendering, and validation events with correlation IDs.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Resilience Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Resilience Configuration</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>{
+ <span class="text-orange-400">"Sanquhar"</span>: {
+ <span class="text-orange-400">"Resilience"</span>: {
+ <span class="text-orange-400">"Enabled"</span>: <span class="text-purple-400">true</span>,
+ <span class="text-orange-400">"MaxRetryAttempts"</span>: <span class="text-orange-400">3</span>,
+ <span class="text-orange-400">"CircuitBreakerThreshold"</span>: <span class="text-orange-400">5</span>,
+ <span class="text-orange-400">"CircuitBreakerBreakDurationSeconds"</span>: <span class="text-orange-400">30</span>,
+ <span class="text-orange-400">"TimeoutSeconds"</span>: <span class="text-orange-400">30</span>
+ }
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Error Handling -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Error Handling</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-purple-400">try</span>
+{
+ <span class="text-purple-400">if</span> (!_validator.<span class="text-green-400">IsValid</span>(to))
+ <span class="text-purple-400">return</span> <span class="text-yellow-400">EmailResult</span>.<span class="text-green-400">Failed</span>(<span class="text-orange-400">"Invalid email address"</span>);
+
+ <span class="text-purple-400">await</span> _mailService.<span class="text-green-400">SendFromTemplateAsync</span>(template, model, to);
+ <span class="text-purple-400">return</span> <span class="text-yellow-400">EmailResult</span>.<span class="text-green-400">Success</span>();
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">FileNotFoundException</span> ex)
+{
+ _logger.<span class="text-green-400">LogError</span>(ex, <span class="text-orange-400">"Template {Template} not found"</span>, template);
+ <span class="text-purple-400">return</span> <span class="text-yellow-400">EmailResult</span>.<span class="text-green-400">Failed</span>($<span class="text-orange-400">"Template not found"</span>);
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">Exception</span> ex)
+{
+ _logger.<span class="text-green-400">LogError</span>(ex, <span class="text-orange-400">"Failed to send email to {To}"</span>, to);
+ <span class="text-purple-400">return</span> <span class="text-yellow-400">EmailResult</span>.<span class="text-green-400">Failed</span>(ex.Message);
+}</code></pre>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="authnz.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Authnz</h3>
+ <p class="text-sm text-zinc-400">OAuth authentication with multi-provider support.</p>
+ </a>
+ <a href="razorhelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">RazorHelpers</h3>
+ <p class="text-sm text-zinc-400">Fluent HTML builder for rendering email templates programmatically.</p>
+ </a>
+ <a href="taghelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">TagHelpers</h3>
+ <p class="text-sm text-zinc-400">Form groups, alerts, and conditional rendering tag helpers.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

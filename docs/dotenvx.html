@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.DotEnvX Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">DotEnvX</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.DotEnvX</h1>
+ <p class="text-xl text-zinc-400 mb-6">Secure, feature-complete .env file management for .NET with encryption, vault support, dependency injection, and a powerful CLI tool.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.DotEnvX</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <p class="text-zinc-400 mb-4">Get up and running in seconds. Create a <code class="bg-white/[0.05] px-1 rounded">.env</code> file and load it in your application.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Create a .env file</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-blue-400">DATABASE_URL</span>=postgresql://localhost/mydb
+<span class="text-blue-400">API_KEY</span>=sk-1234567890abcdef
+<span class="text-blue-400">DEBUG</span>=true
+<span class="text-blue-400">PORT</span>=3000</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Load in your application</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.DotEnvX.Core</span>;
+
+<span class="text-zinc-500">// Load .env file</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>();
+
+<span class="text-zinc-500">// Access variables</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">dbUrl</span> = <span class="text-yellow-400">Environment</span>.<span class="text-green-400">GetEnvironmentVariable</span>(<span class="text-orange-400">"DATABASE_URL"</span>);
+<span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"Database: {dbUrl}"</span>);</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">3. ASP.NET Core Integration</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.DotEnvX.Core.Extensions</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = <span class="text-yellow-400">WebApplication</span>.<span class="text-green-400">CreateBuilder</span>(args);
+
+<span class="text-zinc-500">// Add to configuration pipeline</span>
+<span class="text-blue-400">builder</span>.Configuration.<span class="text-green-400">AddDotEnvX</span>();
+
+<span class="text-zinc-500">// Register DI service</span>
+<span class="text-blue-400">builder</span>.Services.<span class="text-green-400">AddDotEnvX</span>(options =>
+{
+ options.Path = <span class="text-purple-400">new</span>[] { <span class="text-orange-400">".env"</span>, <span class="text-orange-400">$".env.{builder.Environment.EnvironmentName}"</span> };
+ options.Overload = <span class="text-orange-400">true</span>;
+});</code></pre></div>
+ </div>
+
+ <!-- Core Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core Features</h2>
+ <div class="grid md:grid-cols-2 gap-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">ECIES Encryption</h3>
+ <p class="text-sm text-zinc-400">Protect sensitive values with secp256k1 + AES-256-GCM encryption. Encrypted values are safe to commit to source control.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Vault Files</h3>
+ <p class="text-sm text-zinc-400">Encrypt entire .env files into a single <code>.env.vault</code> for secure multi-environment deployment.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Dependency Injection</h3>
+ <p class="text-sm text-zinc-400">Thread-safe <code>IDotEnvService</code> with read, write, reload, and change notification support.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Configuration Provider</h3>
+ <p class="text-sm text-zinc-400">Integrates with <code>IConfiguration</code> and supports hot reload when .env files change.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Variable Expansion</h3>
+ <p class="text-sm text-zinc-400">Reference other variables using <code>${VAR}</code> syntax with fallback to process environment.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Static API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Static API (DotEnv Class)</h2>
+ <p class="text-zinc-400 mb-4">The <code>DotEnv</code> static class provides the primary entry point for loading, parsing, and managing environment variables.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Config / ConfigAsync</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Basic usage</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>();
+
+<span class="text-zinc-500">// With options</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">DotEnvOptions</span>
+{
+ Path = <span class="text-purple-400">new</span>[] { <span class="text-orange-400">".env"</span>, <span class="text-orange-400">".env.production"</span> },
+ Overload = <span class="text-orange-400">true</span>,
+ Strict = <span class="text-orange-400">true</span>,
+ PrivateKey = <span class="text-orange-400">"abc..."</span>
+});
+
+<span class="text-zinc-500">// Async usage</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-purple-400">await</span> <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">ConfigAsync</span>(options, cancellationToken);
+
+<span class="text-zinc-500">// Check result</span>
+<span class="text-purple-400">if</span> (result.Error != <span class="text-orange-400">null</span>)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"Error: {result.Error.Message}"</span>);</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">DotEnvOptions Reference</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Option</th>
+ <th class="text-left py-2 pr-4 font-semibold">Default</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Path</code></td><td class="py-2 pr-4"><code>[".env"]</code></td><td class="py-2">Files to load</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Overload</code></td><td class="py-2 pr-4"><code>false</code></td><td class="py-2">Override existing environment variables</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Strict</code></td><td class="py-2 pr-4"><code>false</code></td><td class="py-2">Throw on errors</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Ignore</code></td><td class="py-2 pr-4"><code>null</code></td><td class="py-2">Error codes to ignore</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>PrivateKey</code></td><td class="py-2 pr-4"><code>null</code></td><td class="py-2">Private key for decryption</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>EnvKeysFile</code></td><td class="py-2 pr-4"><code>".env.keys"</code></td><td class="py-2">Keys file path</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>DotEnvKey</code></td><td class="py-2 pr-4"><code>null</code></td><td class="py-2">DOTENV_KEY for vault decryption</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Convention</code></td><td class="py-2 pr-4"><code>null</code></td><td class="py-2">Loading convention ("nextjs" or "flow")</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Set / Get</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Set a value</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Set</span>(<span class="text-orange-400">"API_KEY"</span>, <span class="text-orange-400">"my-secret-key"</span>);
+
+<span class="text-zinc-500">// Set with encryption</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Set</span>(<span class="text-orange-400">"DB_PASSWORD"</span>, <span class="text-orange-400">"secret123"</span>, <span class="text-purple-400">new</span> <span class="text-yellow-400">SetOptions</span> { Encrypt = <span class="text-orange-400">true</span> });
+
+<span class="text-zinc-500">// Get a value (requires Config() first)</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>();
+<span class="text-purple-400">var</span> <span class="text-blue-400">value</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Get</span>(<span class="text-orange-400">"API_KEY"</span>);
+
+<span class="text-zinc-500">// Get with strict mode (throws if not found)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">value</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Get</span>(<span class="text-orange-400">"API_KEY"</span>, <span class="text-purple-400">new</span> <span class="text-yellow-400">GetOptions</span> { Strict = <span class="text-orange-400">true</span> });</code></pre></div>
+ </div>
+
+ <!-- Dependency Injection -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Dependency Injection</h2>
+ <p class="text-zinc-400 mb-4">Register the thread-safe <code>IDotEnvService</code> for production-ready environment variable access.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Registration</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Basic registration</span>
+services.<span class="text-green-400">AddDotEnvX</span>();
+
+<span class="text-zinc-500">// With configuration</span>
+services.<span class="text-green-400">AddDotEnvX</span>(options =>
+{
+ options.Path = <span class="text-purple-400">new</span>[] { <span class="text-orange-400">".env"</span>, <span class="text-orange-400">".env.local"</span> };
+ options.Overload = <span class="text-orange-400">true</span>;
+});
+
+<span class="text-zinc-500">// With encryption</span>
+services.<span class="text-green-400">AddEncryptedDotEnvX</span>(privateKey, <span class="text-orange-400">".env"</span>, <span class="text-orange-400">".env.production"</span>);
+
+<span class="text-zinc-500">// With vault</span>
+services.<span class="text-green-400">AddDotEnvXVault</span>(dotEnvKey, <span class="text-orange-400">".env.vault"</span>);</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">IDotEnvService Usage</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">MyService</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IDotEnvService</span> <span class="text-blue-400">_env</span>;
+
+ <span class="text-purple-400">public</span> <span class="text-green-400">MyService</span>(<span class="text-yellow-400">IDotEnvService</span> env) => _env = env;
+
+ <span class="text-purple-400">public void</span> <span class="text-green-400">Example</span>()
+ {
+ <span class="text-purple-400">var</span> <span class="text-blue-400">apiKey</span> = _env.<span class="text-green-400">Get</span>(<span class="text-orange-400">"API_KEY"</span>); <span class="text-zinc-500">// null if missing</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">dbUrl</span> = _env.<span class="text-green-400">GetOrDefault</span>(<span class="text-orange-400">"DB_URL"</span>, <span class="text-orange-400">"localhost"</span>); <span class="text-zinc-500">// default if missing</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">secret</span> = _env.<span class="text-green-400">GetRequired</span>(<span class="text-orange-400">"SECRET"</span>); <span class="text-zinc-500">// throws if missing</span>
+
+ <span class="text-purple-400">if</span> (_env.<span class="text-green-400">Contains</span>(<span class="text-orange-400">"FEATURE_FLAG"</span>))
+ <span class="text-zinc-500">// Feature is enabled</span>
+
+ _env.<span class="text-green-400">Set</span>(<span class="text-orange-400">"LAST_UPDATE"</span>, <span class="text-yellow-400">DateTime</span>.UtcNow.<span class="text-green-400">ToString</span>(<span class="text-orange-400">"O"</span>));
+ _env.<span class="text-green-400">Set</span>(<span class="text-orange-400">"SECRET"</span>, <span class="text-orange-400">"value"</span>, encrypt: <span class="text-orange-400">true</span>);
+ }
+}</code></pre></div>
+ </div>
+
+ <!-- Encryption -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Encryption</h2>
+ <p class="text-zinc-400 mb-4">DotEnvX uses ECIES (Elliptic Curve Integrated Encryption Scheme) with secp256k1 and AES-256-GCM for military-grade encryption of environment variables.</p>
+
+ <div class="bg-white/[0.03] rounded-lg p-4 mb-4">
+ <h3 class="font-semibold text-white mb-2">Encryption Details</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li><strong>Curve:</strong> secp256k1 (256-bit, same as Bitcoin)</li>
+ <li><strong>Symmetric Cipher:</strong> AES-256-GCM</li>
+ <li><strong>Key Derivation:</strong> SHA-256 from ECDH shared secret</li>
+ <li><strong>Nonce:</strong> 12 bytes (96-bit, randomly generated)</li>
+ <li><strong>Tag:</strong> 16 bytes (128-bit authentication tag)</li>
+ </ul>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Encryption Workflow</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// 1. Generate keypair (one-time setup)</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">keypair</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">GenerateKeypair</span>();
+<span class="text-yellow-400">File</span>.<span class="text-green-400">WriteAllText</span>(<span class="text-orange-400">".env.keys"</span>, <span class="text-orange-400">$"DOTENV_PRIVATE_KEY={keypair.PrivateKey}"</span>);
+
+<span class="text-zinc-500">// 2. Set encrypted values</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Set</span>(<span class="text-orange-400">"DB_PASSWORD"</span>, <span class="text-orange-400">"secret123"</span>, <span class="text-purple-400">new</span> <span class="text-yellow-400">SetOptions</span> { Encrypt = <span class="text-orange-400">true</span> });
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Set</span>(<span class="text-orange-400">"API_KEY"</span>, <span class="text-orange-400">"sk-abc123"</span>, <span class="text-purple-400">new</span> <span class="text-yellow-400">SetOptions</span> { Encrypt = <span class="text-orange-400">true</span> });
+
+<span class="text-zinc-500">// 3. Load in application (auto-decrypts using .env.keys)</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>();
+<span class="text-purple-400">var</span> <span class="text-blue-400">dbPassword</span> = <span class="text-yellow-400">Environment</span>.<span class="text-green-400">GetEnvironmentVariable</span>(<span class="text-orange-400">"DB_PASSWORD"</span>);
+<span class="text-zinc-500">// Returns: "secret123" (decrypted!)</span></code></pre></div>
+ </div>
+
+ <!-- Vault Files -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Vault Files</h2>
+ <p class="text-zinc-400 mb-4">Vault files encrypt entire .env files into a single <code>.env.vault</code> file that is safe to commit. Use DOTENV_KEY to decrypt specific environments at deploy time.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Create vault from multiple environments</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">CreateVault</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-yellow-400">string</span>, <span class="text-yellow-400">string</span>&gt;
+{
+ { <span class="text-orange-400">"production"</span>, <span class="text-orange-400">".env.production"</span> },
+ { <span class="text-orange-400">"staging"</span>, <span class="text-orange-400">".env.staging"</span> },
+ { <span class="text-orange-400">"development"</span>, <span class="text-orange-400">".env.development"</span> }
+}, <span class="text-orange-400">".env.vault"</span>);
+
+<span class="text-zinc-500">// Save DOTENV_KEYs to secure secret management</span>
+<span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> (env, key) <span class="text-purple-400">in</span> result.EnvironmentKeys)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"DOTENV_KEY_{env.ToUpper()}={key.DotEnvKey}"</span>);
+
+<span class="text-zinc-500">// Load from vault in production</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">DotEnvOptions</span>
+{
+ Path = <span class="text-purple-400">new</span>[] { <span class="text-orange-400">".env.vault"</span> },
+ DotEnvKey = productionDotEnvKey
+});</code></pre></div>
+ </div>
+
+
+ <!-- File Types & Best Practices -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">File Types & Best Practices</h2>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">File</th>
+ <th class="text-left py-2 pr-4 font-semibold">Purpose</th>
+ <th class="text-left py-2 font-semibold">Commit?</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>.env</code></td><td class="py-2 pr-4">Default environment variables</td><td class="py-2">Yes (if encrypted)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>.env.local</code></td><td class="py-2 pr-4">Local overrides</td><td class="py-2">No</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>.env.{environment}</code></td><td class="py-2 pr-4">Environment-specific</td><td class="py-2">Yes (if encrypted)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>.env.keys</code></td><td class="py-2 pr-4">Private keys for decryption</td><td class="py-2 font-bold text-red-500">NEVER</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>.env.vault</code></td><td class="py-2 pr-4">Encrypted vault for deployment</td><td class="py-2">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>.env.example</code></td><td class="py-2 pr-4">Template showing required variables</td><td class="py-2">Yes</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Error Handling -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Error Handling</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Pattern 1: Check result error</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>();
+<span class="text-purple-400">if</span> (result.Error != <span class="text-orange-400">null</span>)
+{
+ <span class="text-purple-400">if</span> (result.Error <span class="text-purple-400">is</span> <span class="text-yellow-400">DotEnvError</span> envError)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"[{envError.Code}] {envError.Message}"</span>);
+}
+
+<span class="text-zinc-500">// Pattern 2: Strict mode (throws on error)</span>
+<span class="text-purple-400">try</span>
+{
+ <span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">DotEnvOptions</span> { Strict = <span class="text-orange-400">true</span> });
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">DotEnvError</span> ex)
+{
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"[{ex.Code}] {ex.Message}"</span>);
+}
+
+<span class="text-zinc-500">// Pattern 3: Ignore specific errors</span>
+<span class="text-yellow-400">DotEnv</span>.<span class="text-green-400">Config</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">DotEnvOptions</span>
+{
+ Ignore = <span class="text-purple-400">new</span>[] { <span class="text-orange-400">"MISSING_ENV_FILE"</span> }
+});</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Error Codes</h3>
+ <div class="grid md:grid-cols-2 gap-2 text-sm text-zinc-400">
+ <div class="bg-white/[0.03] rounded px-3 py-2"><code>MISSING_ENV_FILE</code> - .env file not found</div>
+ <div class="bg-white/[0.03] rounded px-3 py-2"><code>DECRYPTION_FAILED</code> - Failed to decrypt value</div>
+ <div class="bg-white/[0.03] rounded px-3 py-2"><code>INVALID_DOTENV_KEY</code> - Malformed DOTENV_KEY</div>
+ <div class="bg-white/[0.03] rounded px-3 py-2"><code>MISSING_PRIVATE_KEY</code> - Private key required</div>
+ <div class="bg-white/[0.03] rounded px-3 py-2"><code>KEY_NOT_FOUND</code> - Variable not found</div>
+ <div class="bg-white/[0.03] rounded px-3 py-2"><code>ENV_FILE_WRITE_ERROR</code> - Failed to write file</div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="spinup.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.Spinup</h3>
+ <p class="text-sm text-zinc-400">Provision cloud infrastructure across AWS, Azure, GCP, and DigitalOcean.</p>
+ </a>
+ <a href="engine.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry Engine</h3>
+ <p class="text-sm text-zinc-400">Docker-first deployment platform for .NET applications.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

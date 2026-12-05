@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry Forms Platform Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Forms</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry Forms Platform</h1>
+ <p class="text-xl text-zinc-400 mb-6">A serverless form submission platform. Capture HTML form data from any website, optionally email it, and manage submissions through a modern dashboard. Built with the Noundry tooling ecosystem.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Quick start</span><br>
+ <span class="text-emerald-400">$ git clone https://github.com/noundry/NoundryForms.git</span><br>
+ <span class="text-emerald-400">$ cd NoundryForms/src/NoundryForms.Web && dotnet run</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">How It Works</h2>
+ <p class="text-zinc-400 mb-4">Three simple steps: create an endpoint, point your HTML form, and receive submissions.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Point your form to Noundry Forms</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">&lt;form</span> <span class="text-blue-400">action</span>=<span class="text-orange-400">"https://forms.noundry.com/f/contact"</span> <span class="text-blue-400">method</span>=<span class="text-orange-400">"POST"</span><span class="text-purple-400">&gt;</span>
+ <span class="text-purple-400">&lt;input</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"text"</span> <span class="text-blue-400">name</span>=<span class="text-orange-400">"name"</span> <span class="text-blue-400">required</span><span class="text-purple-400">&gt;</span>
+ <span class="text-purple-400">&lt;input</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"email"</span> <span class="text-blue-400">name</span>=<span class="text-orange-400">"email"</span> <span class="text-blue-400">required</span><span class="text-purple-400">&gt;</span>
+ <span class="text-purple-400">&lt;textarea</span> <span class="text-blue-400">name</span>=<span class="text-orange-400">"message"</span> <span class="text-blue-400">required</span><span class="text-purple-400">&gt;&lt;/textarea&gt;</span>
+ <span class="text-purple-400">&lt;button</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span><span class="text-purple-400">&gt;</span>Send<span class="text-purple-400">&lt;/button&gt;</span>
+<span class="text-purple-400">&lt;/form&gt;</span></code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Or use email-based endpoints</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">&lt;!-- Submissions are emailed directly --&gt;</span>
+<span class="text-purple-400">&lt;form</span> <span class="text-blue-400">action</span>=<span class="text-orange-400">"https://forms.noundry.com/f/you@example.com"</span> <span class="text-blue-400">method</span>=<span class="text-orange-400">"POST"</span><span class="text-purple-400">&gt;</span>
+ <span class="text-zinc-500">&lt;!-- Form fields --&gt;</span>
+<span class="text-purple-400">&lt;/form&gt;</span></code></pre></div>
+ </div>
+
+ <!-- Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Dashboard</h3>
+ <p class="text-sm text-zinc-400">Statistics, recent forms, submission tracking with IP, domain, and timestamps.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Email Notifications</h3>
+ <p class="text-sm text-zinc-400">Optional email delivery via Mailgun for each form submission.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">AJAX Support</h3>
+ <p class="text-sm text-zinc-400">JavaScript helper for no-redirect submissions with custom success/error messages.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Spam Protection</h3>
+ <p class="text-sm text-zinc-400">Built-in honeypot field support. Submissions with filled honeypot fields are silently rejected.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">CSV Export</h3>
+ <p class="text-sm text-zinc-400">Export form submissions for analysis in spreadsheet applications.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">OAuth Login</h3>
+ <p class="text-sm text-zinc-400">GitHub authentication plus traditional username/password login.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- API Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">API Reference</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Submit Form</h3>
+ <div class="bg-white/[0.03] rounded-lg p-4 mb-4">
+ <code class="text-sm font-mono">POST /f/{slug}</code>
+ <p class="text-sm text-zinc-400 mt-2">Content-Type: application/x-www-form-urlencoded</p>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Reserved Fields</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Field</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>_redirect_url</code></td><td class="py-2">Custom URL to redirect after submission</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>_subject</code></td><td class="py-2">Custom email subject line</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>_honeypot</code></td><td class="py-2">Spam protection - submission rejected if filled</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>_gotcha</code></td><td class="py-2">Alternative honeypot field name</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">AJAX Response</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code>{
+ <span class="text-blue-400">"success"</span>: <span class="text-orange-400">true</span>,
+ <span class="text-blue-400">"message"</span>: <span class="text-orange-400">"Form submitted successfully."</span>,
+ <span class="text-blue-400">"redirectUrl"</span>: <span class="text-orange-400">"https://..."</span>,
+ <span class="text-blue-400">"submissionId"</span>: <span class="text-orange-400">"guid"</span>
+}</code></pre></div>
+ <p class="text-sm text-zinc-400">AJAX is detected via <code>Accept: application/json</code> header or <code>X-Requested-With: XMLHttpRequest</code>.</p>
+ </div>
+
+ <!-- JavaScript Helper -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">JavaScript Helper</h2>
+ <p class="text-zinc-400 mb-4">Include the helper script for AJAX form submissions without page redirects.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">&lt;script</span> <span class="text-blue-400">src</span>=<span class="text-orange-400">"https://forms.noundry.com/js/noundry-forms.js"</span><span class="text-purple-400">&gt;&lt;/script&gt;</span>
+
+<span class="text-purple-400">&lt;form</span> <span class="text-blue-400">action</span>=<span class="text-orange-400">"https://forms.noundry.com/f/contact"</span>
+ <span class="text-blue-400">method</span>=<span class="text-orange-400">"POST"</span>
+ <span class="text-blue-400">data-noundry-form</span>
+ <span class="text-blue-400">data-success-message</span>=<span class="text-orange-400">"Thanks! We'll be in touch."</span>
+ <span class="text-blue-400">data-error-message</span>=<span class="text-orange-400">"Oops! Please try again."</span><span class="text-purple-400">&gt;</span>
+ <span class="text-zinc-500">&lt;!-- Form fields --&gt;</span>
+<span class="text-purple-400">&lt;/form&gt;</span></code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Data Attributes</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Attribute</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-noundry-form</code></td><td class="py-2">Enable AJAX submission (required)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-success-message</code></td><td class="py-2">Custom success message</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-error-message</code></td><td class="py-2">Custom error message</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-redirect</code></td><td class="py-2">URL to redirect on success</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-loading-text</code></td><td class="py-2">Button text while submitting (default: "Sending...")</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-on-success</code></td><td class="py-2">Global function name to call on success</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>data-on-error</code></td><td class="py-2">Global function name to call on error</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">JavaScript Events</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code>form.<span class="text-green-400">addEventListener</span>(<span class="text-orange-400">'noundry:success'</span>, (e) => {
+ <span class="text-yellow-400">console</span>.<span class="text-green-400">log</span>(<span class="text-orange-400">'Submission ID:'</span>, e.detail.submissionId);
+});
+
+form.<span class="text-green-400">addEventListener</span>(<span class="text-orange-400">'noundry:error'</span>, (e) => {
+ <span class="text-yellow-400">console</span>.<span class="text-green-400">log</span>(<span class="text-orange-400">'Error:'</span>, e.detail.message);
+});</code></pre></div>
+ </div>
+
+ <!-- Spam Protection -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Spam Protection</h2>
+ <p class="text-zinc-400 mb-4">Add a hidden honeypot field to prevent bot submissions. Bots will fill it; humans will not.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">&lt;!-- Hidden honeypot - bots will fill this, humans won't --&gt;</span>
+<span class="text-purple-400">&lt;div</span> <span class="text-blue-400">style</span>=<span class="text-orange-400">"position: absolute; left: -9999px;"</span><span class="text-purple-400">&gt;</span>
+ <span class="text-purple-400">&lt;input</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"text"</span> <span class="text-blue-400">name</span>=<span class="text-orange-400">"_honeypot"</span> <span class="text-blue-400">tabindex</span>=<span class="text-orange-400">"-1"</span> <span class="text-blue-400">autocomplete</span>=<span class="text-orange-400">"off"</span><span class="text-purple-400">&gt;</span>
+<span class="text-purple-400">&lt;/div&gt;</span></code></pre></div>
+ </div>
+
+ <!-- Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Configuration</h2>
+ <p class="text-zinc-400 mb-4">Configure via environment variables in a <code>.env</code> file.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># Database (required)</span>
+<span class="text-blue-400">DATABASE_CONNECTION_STRING</span>=Host=localhost;Port=5432;Database=noundryforms;...
+
+<span class="text-zinc-500"># OAuth (optional)</span>
+<span class="text-blue-400">GITHUB_CLIENT_ID</span>=your_github_client_id
+<span class="text-blue-400">GITHUB_CLIENT_SECRET</span>=your_github_client_secret
+
+<span class="text-zinc-500"># Email via Mailgun (optional)</span>
+<span class="text-blue-400">MAILGUN_API_KEY</span>=your_mailgun_api_key
+<span class="text-blue-400">MAILGUN_DOMAIN</span>=your_mailgun_domain
+<span class="text-blue-400">MAIL_FROM_ADDRESS</span>=forms@yourdomain.com
+
+<span class="text-zinc-500"># Application</span>
+<span class="text-blue-400">APP_BASE_URL</span>=https://forms.yourdomain.com</code></pre></div>
+ </div>
+
+ <!-- Security -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Security Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">BCrypt Password Hashing</h3>
+ <p class="text-sm text-zinc-400">Secure password storage using BCrypt.Net-Next.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">CSRF Protection</h3>
+ <p class="text-sm text-zinc-400">Anti-forgery tokens on all dashboard forms.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Rate Limiting</h3>
+ <p class="text-sm text-zinc-400">30 requests/minute per form endpoint, 100/minute global.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Security Headers</h3>
+ <p class="text-sm text-zinc-400">X-Content-Type-Options, X-Frame-Options, X-XSS-Protection headers applied.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Noundry Packages Used -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Built with Noundry</h2>
+ <p class="text-zinc-400 mb-4">Forms showcases the full Noundry ecosystem in a production application.</p>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Package</th>
+ <th class="text-left py-2 font-semibold">Purpose</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.Tuxedo</code></td><td class="py-2">Lightweight ORM for PostgreSQL</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.Tuxedo.Bowtie</code></td><td class="py-2">Schema migrations</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.Authnz</code></td><td class="py-2">OAuth 2.0 authentication (GitHub)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.DotEnvX</code></td><td class="py-2">Environment variable loading</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.Guardian</code></td><td class="py-2">Guard clauses and validation</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.Sanquhar</code></td><td class="py-2">Email templating</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.UI</code></td><td class="py-2">Pre-built UI components</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>Noundry.Tailbreeze</code></td><td class="py-2">Tailwind CSS v4 integration</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Project Structure -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Project Structure</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code>NoundryForms/
+├── src/
+│ └── NoundryForms.Web/
+│ ├── Configuration/ <span class="text-zinc-500"># Settings classes</span>
+│ ├── DTOs/ <span class="text-zinc-500"># API response models</span>
+│ ├── Endpoints/ <span class="text-zinc-500"># Minimal API endpoints</span>
+│ ├── Models/ <span class="text-zinc-500"># Entity models (Account, Form, Submission)</span>
+│ ├── Services/ <span class="text-zinc-500"># Business logic</span>
+│ ├── EmailTemplates/ <span class="text-zinc-500"># Razor email templates</span>
+│ ├── Pages/ <span class="text-zinc-500"># Razor Pages (Dashboard, Forms, Submissions)</span>
+│ └── wwwroot/js/ <span class="text-zinc-500"># noundry-forms.js helper</span>
+├── tests/
+│ └── NoundryForms.Tests/
+├── docker-compose.yml
+└── NoundryForms.sln</code></pre></div>
+ </div>
+
+ <!-- Docker Deployment -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Docker Deployment</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># docker-compose.yml</span>
+<span class="text-blue-400">version</span>: <span class="text-orange-400">'3.8'</span>
+<span class="text-blue-400">services</span>:
+ <span class="text-blue-400">app</span>:
+ <span class="text-blue-400">build</span>: ./src/NoundryForms.Web
+ <span class="text-blue-400">ports</span>:
+ - <span class="text-orange-400">"5000:8080"</span>
+ <span class="text-blue-400">environment</span>:
+ - DATABASE_CONNECTION_STRING=Host=db;Port=5432;...
+ <span class="text-blue-400">depends_on</span>:
+ - db
+
+ <span class="text-blue-400">db</span>:
+ <span class="text-blue-400">image</span>: postgres:16
+ <span class="text-blue-400">environment</span>:
+ - POSTGRES_DB=noundryforms
+ - POSTGRES_PASSWORD=your_password
+ <span class="text-blue-400">volumes</span>:
+ - postgres_data:/var/lib/postgresql/data</code></pre></div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto"><pre><code><span class="text-emerald-400">$ docker-compose up -d</span></code></pre></div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="dotenvx.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.DotEnvX</h3>
+ <p class="text-sm text-zinc-400">Manage environment variables for Forms configuration.</p>
+ </a>
+ <a href="engine.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry Engine</h3>
+ <p class="text-sm text-zinc-400">Deploy Forms to production with Docker containers.</p>
+ </a>
+ <a href="jobs.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.Jobs</h3>
+ <p class="text-sm text-zinc-400">Schedule cleanup and export jobs for form submissions.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>
