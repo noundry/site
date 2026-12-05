@@ -1,0 +1,229 @@
+# Noundry
+
+> The modern C# development platform that accelerates your journey from idea to production with intelligent tools, reusable components, and comprehensive documentation.
+
+Noundry is an independent, opinionated development platform for .NET and C# developers. It provides a cohesive suite of NuGet libraries, CLI tools, hosted services, and AI integrations that cover the full application lifecycle — from authentication and data access through UI components, email, testing, deployment, monitoring, and AI integration.
+
+Website: https://noundry.com
+NuGet Packages: https://packages.noundry.com
+Social: https://x.com/@noundryfx
+
+## Target Audience
+
+- .NET developers building on .NET 8, 9, and 10
+- C# 12–14 users
+- Full-stack ASP.NET Core, Razor Pages, and Blazor developers
+- Teams that want modern, opinionated tooling with sensible defaults
+- Developers who value performance, developer experience, and minimal configuration
+
+## Technology Stack
+
+- Runtime: .NET 8 / 9 / 10, C# 12–14
+- Web frameworks: ASP.NET Core, Razor Pages, Blazor (Server and WebAssembly)
+- Frontend: Tailwind CSS, Alpine.js
+- Databases: PostgreSQL, SQL Server, MySQL, SQLite
+- AI providers: OpenAI, Anthropic Claude, Google Gemini
+- Deployment: Docker, Linux servers
+
+---
+
+## Core Libraries
+
+### Noundry.Tuxedo (ORM)
+
+High-performance ORM built on Dapper's speed with added functionality. Provides built-in CRUD operations, multi-database support (SQL Server, PostgreSQL, MySQL, SQLite), bulk operations, caching, and resiliency with retry policies. Includes health check integration and diagnostic tooling. 90%+ code coverage.
+
+Key features:
+- `GetAllAsync<T>()`, `InsertAsync()`, `UpdateAsync()`, `DeleteAsync()`
+- `BulkInsertAsync()` with configurable batch sizes
+- Multi-provider: `AddTuxedoPostgres()`, `AddTuxedoSqlServer()`, `AddTuxedoMySql()`, `AddTuxedoSqlite()`
+- Built-in connection resiliency and health checks
+- Enterprise extensions for diagnostics
+
+### Noundry.Tuxedo.Bowtie (Schema Sync)
+
+Database schema synchronization tool and CLI. Syncs your database schema from C# POCO model classes. Attribute-driven configuration, automatic migration DDL generation, supports all Tuxedo-supported databases. 87.6% code coverage.
+
+CLI usage: `bowtie sync --provider postgres`
+
+### Noundry.Tuxedo.Cufflink (Test Data Generation)
+
+Intelligent fake data generation library and CLI tool. Generates realistic test data with 100+ data types, automatic foreign key detection, and deterministic seeding. Available as both a NuGet library and a global .NET CLI tool.
+
+CLI usage: `cufflink generate --table Users --rows 1000`
+
+### Noundry.Tuxedo.Auditor (Audit Logging)
+
+Automatic CRUD audit logging with database-specific JSON storage. Tracks inserts, updates, and deletes with before/after snapshots, soft delete detection, and configurable user providers.
+
+### Noundry.Tuxedo.Exceptions (Exception Translation)
+
+Strongly-typed database exception translation for async operations. Converts raw database errors into meaningful .NET exceptions across all supported database providers.
+
+### Noundry.Slurp (CSV Ingestion)
+
+High-performance CSV-to-database ingestion tool. Smart schema inference, automatic table creation, 125,000+ rows/sec throughput. Supports PostgreSQL, SQL Server, MySQL, SQLite.
+
+CLI usage: `slurp customers.csv --provider postgres --connection $DB_URL`
+
+---
+
+## Authentication & Authorization
+
+### Noundry.Authnz (NuGet Library)
+
+Developer-first authentication and authorization library for ASP.NET Core. Provides OAuth 2.0 + OpenID Connect with RS256 JWT tokens, PKCE support, and multi-tenant architecture.
+
+### AuthnzNet (CLI Tool / OAuth Server)
+
+A local OAuth 2.0 + OIDC server delivered as a .NET CLI tool. Free forever. Provides built-in Login and Consent UI for local development. Designed to swap seamlessly to Google, GitHub, or Azure AD in production.
+
+Website: https://authnz.net
+
+---
+
+## Web UI & Components
+
+### Noundry.Tailbreeze (Tailwind CSS Integration)
+
+Zero-config Tailwind CSS integration for ASP.NET Core. Auto-installs the standalone Tailwind CLI (no Node.js required), hot reload in development, production-optimized output. Supports Tailwind v3 LTS and v4. Works on .NET 8–10.
+
+Configuration options: custom content paths, input/output CSS paths, Tailwind version selection, minification control.
+
+### Noundry.Blazor (Blazor Components)
+
+60+ production-ready Blazor components built entirely with Tailwind CSS. Supports both WebAssembly and Server hosting models.
+
+### Noundry.UI (Razor Components)
+
+73+ server-side Razor UI components with Alpine.js interactivity and Tailwind CSS styling. Full model binding support.
+
+### Noundry.UI Blocks (Copy-Paste Components)
+
+Copy-paste ready UI component blocks. 28 free community blocks plus 200+ premium blocks. Includes forms, heroes, pricing sections, dashboards, admin panels, and responsive mobile-first layouts.
+
+### Noundry Blueprints (Code Patterns)
+
+Production-ready code patterns and shortcuts. Free community edition with additional 500+ blueprints in paid plans. Includes an interactive blueprint builder and video tutorials.
+
+---
+
+## Integration & Communication
+
+### Noundry.Connector (API Client Generator)
+
+API client generator library with a CLI code generator wizard. Generates strongly-typed C# models and Refit interfaces from REST APIs (OpenAPI/Swagger). Features automatic authentication, type-safe clients, CRUD operations, rate limiting, and caching.
+
+### Noundry.Sanquhar (Email)
+
+Modern .NET 8–10 mailing library with a Razor template engine. Supports SMTP, SendGrid, and Mailgun providers. Template caching, async/await throughout.
+
+### Noundry.Streams (Event Streaming)
+
+High-performance event stream ingestion and relay service. 50K+ messages/second throughput, sub-millisecond p99 latency, zero message loss guarantee, crash-safe persistence. Built on lock-free channels.
+
+---
+
+## Configuration, Validation & Testing
+
+### Noundry.DotEnvX (Environment Configuration)
+
+Enhanced .env file support for .NET with AES-256 encryption, validation, and environment-specific configurations (.env.development, .env.production, .env.testing).
+
+### Noundry.Guardian (Guard Clauses)
+
+Lightweight guard clause library for defensive programming and input validation.
+
+### Noundry.Sod (Fluent Validation)
+
+Fluent validation library for building complex validation rules with clear, structured error messages.
+
+### Noundry.Assertive (Test Assertions)
+
+Fluent assertion library for expressive unit tests. Zero dependencies, 15+ assertion methods, 95%+ code coverage. Built for .NET 8–10.
+
+---
+
+## Monitoring
+
+### Noundry.Sentinel (APM) — Preview
+
+Application Performance Monitoring for .NET. Integrates in 2 lines of code with less than 0.1% CPU overhead. Tracks CPU, memory, GC pressure, HTTP requests, exceptions, and database queries. Self-hostable or use the managed service. Free tier available.
+
+---
+
+## AI
+
+### Noundry.AIG (AI Gateway)
+
+Unified AI Gateway for .NET developers. Access OpenAI, Anthropic Claude, and Google Gemini through a single, consistent API. Features automatic failover between providers, streaming support, a fluent prompt builder, and prompt chaining (TOON pattern). Hosted at https://api.noundry.ai as a BYOK (Bring Your Own Key) service — no markup on provider costs.
+
+### NoundryMCP (Model Context Protocol)
+
+50+ curated .NET expert guides and 24+ anti-pattern detections delivered via the Model Context Protocol. Free, no API key required. Covers .NET 8–10 and C# 12–14. Integrates with Claude Code, Cursor, and Windsurf.
+
+### DotNetMCP
+
+Free expert .NET knowledge for AI assistants via MCP, sponsored by Noundry. Provides the same curated .NET guides as NoundryMCP.
+
+Website: https://dotnetmcp.com
+
+---
+
+## Ecosystem Services
+
+### Noundry Engine (Deployment CLI)
+
+Docker-first .NET deployment for Linux servers. One-command setup (`ndng up`), free test subdomains (*.noundry.app), database containers (PostgreSQL, MySQL, SQL Server), Redis and RabbitMQ support, real-time log tailing, and automatic SSL.
+
+Website: https://engine.noundry.com
+
+### Noundry Forms
+
+Hosted form handling service for collecting submissions (newsletter signups, contact forms). Endpoint: https://forms.noundry.com
+
+### Noundry Jobs
+
+Background task scheduling service with cron expression support.
+
+Website: https://jobs.noundry.com
+
+---
+
+## Getting Started
+
+### NoundryStarter Template
+
+A full-stack ASP.NET Core starter template available on GitHub. Pre-configured with Tailbreeze, Authnz, Tuxedo ORM, and common patterns. Clone and start building immediately.
+
+### Quick Start
+
+1. Create a new .NET project: `dotnet new webapi -n MyApi`
+2. Add Noundry packages: `dotnet add package Noundry.Tuxedo`, `dotnet add package Noundry.Authnz`, etc.
+3. Configure services in `Program.cs`
+4. Deploy with Noundry Engine: `ndng up`
+
+Documentation: https://noundry.com/docs.html
+Getting Started Guide: https://noundry.com/getting-started.html
+Help Center: https://noundry.com/help.html
+Community: https://noundry.com/community.html
+Contact: https://noundry.com/contact.html
+
+---
+
+## Key Differentiators
+
+1. **Modern .NET first** — built for .NET 8+ from the ground up, not ported from other ecosystems
+2. **Cohesive ecosystem** — libraries designed to work together (auth, data, UI, deployment, monitoring, AI)
+3. **Zero-config developer experience** — sensible defaults, minimal boilerplate (e.g., Tailbreeze, Sentinel)
+4. **Performance-first** — built on proven fast foundations (Dapper, lock-free channels)
+5. **Multi-provider support** — no vendor lock-in for databases, auth providers, email services, or AI models
+6. **Local development first** — AuthnzNet for local OAuth, Sentinel self-hostable
+7. **AI-native** — unified gateway for multiple AI providers with automatic failover
+8. **Full lifecycle** — covers authentication through deployment and monitoring
+
+---
+
+Noundry is not affiliated with, endorsed by, or sponsored by Microsoft Corporation, Amazon, Inc., or Google LLC. Noundry is an independent platform that provides modern, opinionated tooling and components for C# developers.
+
+(c) 2025-2026 Noundry. All rights reserved.

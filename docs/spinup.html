@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Spinup Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Spinup</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Spinup</h1>
+ <p class="text-xl text-zinc-400 mb-6">Multi-cloud infrastructure provisioning CLI. Deploy VMs, networks, and load balancers across AWS, Azure, GCP, and DigitalOcean using Terraform with built-in security hardening.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install</span><br>
+ <span class="text-emerald-400">$ dotnet tool install -g Noundry.Spinup</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># Validate prerequisites (Terraform + cloud credentials)</span>
+<span class="text-emerald-400">$ spinup validate</span>
+
+<span class="text-zinc-500"># Provision a VM interactively</span>
+<span class="text-emerald-400">$ spinup provision</span>
+
+<span class="text-zinc-500"># Or provision with CLI arguments</span>
+<span class="text-emerald-400">$ spinup provision --cloud aws --region us-east-1 --resource vm --name my-server -y</span>
+
+<span class="text-zinc-500"># List all resources</span>
+<span class="text-emerald-400">$ spinup list</span>
+
+<span class="text-zinc-500"># Destroy a resource</span>
+<span class="text-emerald-400">$ spinup destroy --name my-server -y</span></code></pre></div>
+ </div>
+
+ <!-- Core Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">4 Cloud Providers</h3>
+ <p class="text-sm text-zinc-400">AWS, Azure, GCP, and DigitalOcean with identical interface. 12 Terraform templates for all resource/provider combinations.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">3 Resource Types</h3>
+ <p class="text-sm text-zinc-400">VM, Network, and LoadBalancer. Each generates production-ready Terraform configurations with proper security groups.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Stack Deployments</h3>
+ <p class="text-sm text-zinc-400">Deploy complete application stacks (small/medium/large/xl) with a single command. 16 built-in stack templates.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Security Hardening</h3>
+ <p class="text-sm text-zinc-400">Automatic VM hardening: UFW firewall, fail2ban, SSH hardening, kernel hardening, IP whitelisting.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Commands Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Commands Reference</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">spinup provision</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Option</th>
+ <th class="text-left py-2 pr-4 font-semibold">Alias</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--cloud</code></td><td class="py-2 pr-4"><code>-c</code></td><td class="py-2">aws, azure, gcp, or digitalocean</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--region</code></td><td class="py-2 pr-4"><code>-r</code></td><td class="py-2">Cloud region (e.g., us-east-1)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--resource</code></td><td class="py-2 pr-4"><code>--type</code></td><td class="py-2">vm, network, or loadbalancer</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--name</code></td><td class="py-2 pr-4"><code>-n</code></td><td class="py-2">Resource name</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--instance-type</code></td><td class="py-2 pr-4"><code>--size</code></td><td class="py-2">Instance type (default varies)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--security-level</code></td><td class="py-2 pr-4">-</td><td class="py-2">minimal, default, or maximum</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--ssh-port</code></td><td class="py-2 pr-4">-</td><td class="py-2">Custom SSH port (default: 22)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--auto-approve</code></td><td class="py-2 pr-4"><code>-y</code></td><td class="py-2">Skip confirmation prompts</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Other Commands</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Command</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>spinup list</code></td><td class="py-2">List all provisioned resources</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>spinup destroy --name &lt;n&gt;</code></td><td class="py-2">Destroy a provisioned resource</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>spinup plan --name &lt;n&gt;</code></td><td class="py-2">Show Terraform plan without applying</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>spinup validate</code></td><td class="py-2">Check prerequisites and credentials</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Stack Deployments -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Stack Deployments</h2>
+ <p class="text-zinc-400 mb-4">Deploy complete application stacks with a single command. Choose from 4 predefined templates across all cloud providers.</p>
+
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Size</th>
+ <th class="text-left py-2 pr-4 font-semibold">VMs</th>
+ <th class="text-left py-2 pr-4 font-semibold">Network</th>
+ <th class="text-left py-2 pr-4 font-semibold">LB</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-semibold">small</td><td class="py-2 pr-4">2</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">No</td><td class="py-2">1 web + 1 database</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-semibold">medium</td><td class="py-2 pr-4">3</td><td class="py-2 pr-4">Yes</td><td class="py-2 pr-4">No</td><td class="py-2">2 web + 1 database</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-semibold">large</td><td class="py-2 pr-4">4</td><td class="py-2 pr-4">Yes</td><td class="py-2 pr-4">Yes</td><td class="py-2">3 web + 1 data (db+cache)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-semibold">xl</td><td class="py-2 pr-4">7</td><td class="py-2 pr-4">Yes</td><td class="py-2 pr-4">Yes</td><td class="py-2">4 web + 2 db + 1 cache</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># Create a large stack on AWS</span>
+<span class="text-emerald-400">$ spinup stack create --template large --cloud aws --region us-east-1 --name myapp -y</span>
+
+<span class="text-zinc-500"># List all stacks</span>
+<span class="text-emerald-400">$ spinup stack list</span>
+
+<span class="text-zinc-500"># View available templates</span>
+<span class="text-emerald-400">$ spinup stack templates</span>
+
+<span class="text-zinc-500"># Destroy an entire stack</span>
+<span class="text-emerald-400">$ spinup stack destroy --name myapp -y</span></code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Custom Stack Definition</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code>{
+ <span class="text-blue-400">"name"</span>: <span class="text-orange-400">"myapp"</span>,
+ <span class="text-blue-400">"cloud"</span>: <span class="text-orange-400">"aws"</span>,
+ <span class="text-blue-400">"region"</span>: <span class="text-orange-400">"us-east-1"</span>,
+ <span class="text-blue-400">"securityLevel"</span>: <span class="text-orange-400">"default"</span>,
+ <span class="text-blue-400">"resources"</span>: [
+ { <span class="text-blue-400">"type"</span>: <span class="text-orange-400">"network"</span>, <span class="text-blue-400">"name"</span>: <span class="text-orange-400">"network"</span>, <span class="text-blue-400">"cidr"</span>: <span class="text-orange-400">"10.0.0.0/16"</span> },
+ { <span class="text-blue-400">"type"</span>: <span class="text-orange-400">"loadbalancer"</span>, <span class="text-blue-400">"name"</span>: <span class="text-orange-400">"lb"</span>, <span class="text-blue-400">"port"</span>: <span class="text-orange-400">80</span> },
+ { <span class="text-blue-400">"type"</span>: <span class="text-orange-400">"vm"</span>, <span class="text-blue-400">"name"</span>: <span class="text-orange-400">"web"</span>, <span class="text-blue-400">"count"</span>: <span class="text-orange-400">3</span>, <span class="text-blue-400">"instanceType"</span>: <span class="text-orange-400">"t3.small"</span> },
+ { <span class="text-blue-400">"type"</span>: <span class="text-orange-400">"vm"</span>, <span class="text-blue-400">"name"</span>: <span class="text-orange-400">"db"</span>, <span class="text-blue-400">"count"</span>: <span class="text-orange-400">1</span>, <span class="text-blue-400">"instanceType"</span>: <span class="text-orange-400">"t3.large"</span> }
+ ]
+}</code></pre></div>
+ </div>
+
+ <!-- Security Hardening -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Security Hardening</h2>
+ <p class="text-zinc-400 mb-4">All VMs are automatically hardened by default. Your public IP is auto-detected and whitelisted for SSH access.</p>
+
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Feature</th>
+ <th class="text-center py-2 pr-4 font-semibold">Minimal</th>
+ <th class="text-center py-2 pr-4 font-semibold">Default</th>
+ <th class="text-center py-2 font-semibold">Maximum</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Auto Security Updates</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Disable Root SSH</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Key-Only SSH Auth</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">UFW Firewall + IP Whitelist</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Fail2ban</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Kernel Hardening</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 pr-4 text-center">Yes</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Remove Unnecessary Packages</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 text-center">Yes</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Disable IPv6</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 pr-4 text-center">-</td><td class="py-2 text-center">Yes</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Cloud Provider Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Cloud Provider Configuration</h2>
+
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">AWS</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-xs text-zinc-400 overflow-x-auto"><pre><code>export AWS_ACCESS_KEY_ID=xxx
+export AWS_SECRET_ACCESS_KEY=xxx</code></pre></div>
+ <p class="text-xs text-zinc-500 mt-2">Regions: us-east-1, us-west-2, eu-west-1, eu-central-1, ap-south-1, ...</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Azure</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-xs text-zinc-400 overflow-x-auto"><pre><code>export ARM_CLIENT_ID=xxx
+export ARM_CLIENT_SECRET=xxx
+export ARM_SUBSCRIPTION_ID=xxx
+export ARM_TENANT_ID=xxx</code></pre></div>
+ <p class="text-xs text-zinc-500 mt-2">Regions: eastus, westus2, northeurope, westeurope, ...</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">GCP</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-xs text-zinc-400 overflow-x-auto"><pre><code>export GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json
+export GOOGLE_CLOUD_PROJECT=my-project-id</code></pre></div>
+ <p class="text-xs text-zinc-500 mt-2">Regions: us-central1, us-east1, europe-west1, asia-east1, ...</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">DigitalOcean</h3>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-xs text-zinc-400 overflow-x-auto"><pre><code>export DIGITALOCEAN_TOKEN=your-api-token</code></pre></div>
+ <p class="text-xs text-zinc-500 mt-2">Regions: nyc1, nyc3, sfo3, ams3, sgp1, lon1, fra1</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- SSH Access -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">SSH Access After Provisioning</h2>
+ <p class="text-zinc-400 mb-4">SSH keys are automatically generated and stored locally. Default usernames vary by cloud provider.</p>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Provider</th>
+ <th class="text-left py-2 pr-4 font-semibold">Username</th>
+ <th class="text-left py-2 font-semibold">Key Location</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">AWS</td><td class="py-2 pr-4"><code>ubuntu</code></td><td class="py-2"><code>~/.spinup/workspaces/&lt;name&gt;/&lt;name&gt;_ssh_key.pem</code></td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Azure</td><td class="py-2 pr-4"><code>azureuser</code></td><td class="py-2"><code>~/.spinup/workspaces/&lt;name&gt;/&lt;name&gt;_ssh_key.pem</code></td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">GCP</td><td class="py-2 pr-4"><code>ubuntu</code></td><td class="py-2"><code>~/.spinup/workspaces/&lt;name&gt;/&lt;name&gt;_ssh_key.pem</code></td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">DigitalOcean</td><td class="py-2 pr-4"><code>root</code></td><td class="py-2"><code>~/.spinup/workspaces/&lt;name&gt;/&lt;name&gt;_ssh_key.pem</code></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># Connect to an AWS VM</span>
+<span class="text-emerald-400">$ ssh -i ~/.spinup/workspaces/my-server/my-server_ssh_key.pem ubuntu@&lt;public-ip&gt;</span>
+
+<span class="text-zinc-500"># Connect with custom SSH port</span>
+<span class="text-emerald-400">$ ssh -i ~/.spinup/workspaces/my-server/my-server_ssh_key.pem -p 2222 ubuntu@&lt;public-ip&gt;</span>
+
+<span class="text-zinc-500"># Verify security hardening was applied</span>
+<span class="text-emerald-400">$ cat /var/log/spinup-security.log</span>
+<span class="text-emerald-400">$ sudo ufw status verbose</span>
+<span class="text-emerald-400">$ sudo fail2ban-client status sshd</span></code></pre></div>
+ </div>
+
+ <!-- Prerequisites -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Prerequisites</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">.NET 8.0 SDK</h3>
+ <p class="text-sm text-zinc-400">Required runtime for the CLI tool.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Terraform >= 1.0.0</h3>
+ <p class="text-sm text-zinc-400">Must be in PATH. Verify with <code>terraform version</code>.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Cloud Credentials</h3>
+ <p class="text-sm text-zinc-400">Environment variables for your chosen cloud provider.</p>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="engine.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry Engine</h3>
+ <p class="text-sm text-zinc-400">Deploy .NET apps to the VMs you provisioned with Spinup.</p>
+ </a>
+ <a href="dotenvx.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.DotEnvX</h3>
+ <p class="text-sm text-zinc-400">Manage environment variables for your cloud infrastructure.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

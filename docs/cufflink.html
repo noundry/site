@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Tuxedo.Cufflink Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Cufflink</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero Section -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400 mr-4">
+ <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+ </div>
+ <div>
+ <h1 class="text-4xl font-bold text-white">Noundry.Tuxedo.Cufflink</h1>
+ <p class="text-lg text-zinc-400">Fake Data Generation & Database Seeding for Tuxedo ORM</p>
+ </div>
+ </div>
+ <p class="text-zinc-500 mb-6 max-w-3xl">
+ Cufflink is a fake data generation library and CLI tool that uses Bogus to generate realistic test data based on your Tuxedo entity models. It automatically detects foreign key relationships, performs topological sorting for correct insert order, and uses bulk operations for high-performance data loading across SQL Server, PostgreSQL, MySQL, and SQLite.
+ </p>
+ <div class="flex flex-wrap gap-4">
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400">
+ <pre><code>dotnet add package Noundry.Tuxedo.Cufflink</code></pre>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400">
+ <pre><code>dotnet tool install --global Noundry.Tuxedo.Cufflink.CLI</code></pre>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Feature Grid -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Intelligent Data Generation</h3>
+ <p class="text-sm text-zinc-400">Uses Bogus to generate realistic data based on property names: Email, FirstName, Phone, Address, Price, and more.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">FK/PK Relationship Aware</h3>
+ <p class="text-sm text-zinc-400">Automatically detects foreign keys by naming convention (CategoryId -> Category) for int, long, and Guid types.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Topological Sort</h3>
+ <p class="text-sm text-zinc-400">Determines correct insert order based on FK dependencies. Parent tables are populated before child tables.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">JSON/JSONB Column Support</h3>
+ <p class="text-sm text-zinc-400">Generate fake JSON data via auto-detection, JSON schemas, or custom generators.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Three Usage Modes</h3>
+ <p class="text-sm text-zinc-400">Interactive wizard CLI, command-line mode for automation, and programmatic library usage.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Bulk Insert Performance</h3>
+ <p class="text-sm text-zinc-400">Uses Tuxedo's high-performance bulk operations with configurable batch sizes.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- CLI Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CLI Quick Start</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-zinc-500"># Install the CLI tool</span>
+dotnet tool install --global Noundry.Tuxedo.Cufflink.CLI
+
+<span class="text-zinc-500"># Launch interactive wizard (recommended for beginners)</span>
+cufflink wizard
+
+<span class="text-zinc-500"># Generate 1000 fake records per table</span>
+cufflink generate --records 1000
+
+<span class="text-zinc-500"># Specify database provider and connection string</span>
+cufflink generate --records 500 \
+ --provider SqlServer \
+ --connection-string <span class="text-orange-400">"Server=.;Database=TestDb;Integrated Security=true"</span>
+
+<span class="text-zinc-500"># Generate with JSON schema support</span>
+cufflink generate --records 1000 --json-schema-dir ./schemas
+
+<span class="text-zinc-500"># Show information about discovered models</span>
+cufflink info</code></pre>
+ </div>
+ </div>
+
+ <!-- Library Usage -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Library Usage</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Generate Fake Data</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Cufflink</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Cufflink.Core</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">engine</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">CufflinkEngine</span>();
+
+<span class="text-zinc-500">// Generate from assembly (scans for [Table] decorated classes)</span>
+<span class="text-purple-400">await</span> <span class="text-blue-400">engine</span>.<span class="text-green-400">GenerateFakeAsync</span>(
+ assembly: <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Program</span>).Assembly,
+ recordCount: <span class="text-orange-400">1000</span>,
+ connectionString: <span class="text-orange-400">"Data Source=app.db"</span>,
+ provider: <span class="text-yellow-400">DatabaseProvider</span>.SQLite);
+
+<span class="text-zinc-500">// Generate for specific model types</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">types</span> = <span class="text-purple-400">new</span>[] { <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Category</span>), <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Product</span>) };
+<span class="text-purple-400">await</span> <span class="text-blue-400">engine</span>.<span class="text-green-400">GenerateFakeAsync</span>(
+ modelTypes: <span class="text-blue-400">types</span>,
+ recordCount: <span class="text-orange-400">500</span>,
+ connectionString: <span class="text-orange-400">"Data Source=app.db"</span>,
+ provider: <span class="text-yellow-400">DatabaseProvider</span>.SQLite);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Seed Predefined Data</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">seedData</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-yellow-400">Type</span>, <span class="text-yellow-400">List</span>&lt;<span class="text-purple-400">object</span>&gt;&gt;
+{
+ {
+ <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Category</span>),
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-purple-400">object</span>&gt;
+ {
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">Category</span> { Id = <span class="text-orange-400">1</span>, Name = <span class="text-orange-400">"Electronics"</span> },
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">Category</span> { Id = <span class="text-orange-400">2</span>, Name = <span class="text-orange-400">"Books"</span> }
+ }
+ },
+ {
+ <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Product</span>),
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-purple-400">object</span>&gt;
+ {
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">Product</span> { Id = <span class="text-orange-400">1</span>, Name = <span class="text-orange-400">"Laptop"</span>, Price = <span class="text-orange-400">999.99m</span>, CategoryId = <span class="text-orange-400">1</span> },
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">Product</span> { Id = <span class="text-orange-400">2</span>, Name = <span class="text-orange-400">"Novel"</span>, Price = <span class="text-orange-400">14.99m</span>, CategoryId = <span class="text-orange-400">2</span> }
+ }
+ }
+};
+
+<span class="text-purple-400">await</span> <span class="text-blue-400">engine</span>.<span class="text-green-400">SeedAsync</span>(
+ seedData: <span class="text-blue-400">seedData</span>,
+ connectionString: <span class="text-orange-400">"Data Source=app.db"</span>,
+ provider: <span class="text-yellow-400">DatabaseProvider</span>.SQLite);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Use in Program.cs</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = <span class="text-yellow-400">WebApplication</span>.<span class="text-green-400">CreateBuilder</span>(<span class="text-blue-400">args</span>);
+<span class="text-zinc-500">// ... configure services ...</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">app</span> = <span class="text-blue-400">builder</span>.<span class="text-green-400">Build</span>();
+
+<span class="text-zinc-500">// Generate test data in development</span>
+<span class="text-purple-400">if</span> (<span class="text-blue-400">app</span>.Environment.<span class="text-green-400">IsDevelopment</span>())
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">engine</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">CufflinkEngine</span>();
+ <span class="text-purple-400">await</span> <span class="text-blue-400">engine</span>.<span class="text-green-400">GenerateFakeAsync</span>(
+ assembly: <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Program</span>).Assembly,
+ recordCount: <span class="text-orange-400">100</span>,
+ connectionString: <span class="text-blue-400">builder</span>.Configuration.<span class="text-green-400">GetConnectionString</span>(<span class="text-orange-400">"DefaultConnection"</span>)!,
+ provider: <span class="text-yellow-400">DatabaseProvider</span>.SQLite);
+}
+
+<span class="text-blue-400">app</span>.<span class="text-green-400">Run</span>();</code></pre>
+ </div>
+ </div>
+
+ <!-- How It Works -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">How It Works</h2>
+ <div class="space-y-6">
+ <div>
+ <h3 class="text-lg font-semibold text-white mb-2">1. Model Discovery</h3>
+ <p class="text-zinc-500 mb-3">Cufflink scans assemblies for classes decorated with <code>[Table]</code> attributes from Tuxedo. Use <code>ModelScanner.ScanType()</code> for single types or <code>ModelScanner.ScanCurrentDirectory()</code> for all DLLs.</p>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold text-white mb-2">2. Relationship Analysis</h3>
+ <p class="text-zinc-500 mb-3">Foreign keys are detected automatically by naming convention -- properties ending in "Id" (e.g., <code>CategoryId</code> references <code>Category</code>). Supports <code>int</code>, <code>long</code>, and <code>Guid</code> FK types. Nullable FKs require the <code>[ForeignKey]</code> attribute from Bowtie.</p>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold text-white mb-2">3. Topological Sort</h3>
+ <p class="text-zinc-500 mb-3">Tables are sorted by dependency order. Parent tables (no FKs) are inserted first, then child tables that reference them.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>Categories <span class="text-zinc-500">(no dependencies)</span>
+ |
+Products <span class="text-zinc-500">(depends on Categories)</span>
+ |
+Orders <span class="text-zinc-500">(depends on Products)</span></code></pre>
+ </div>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold text-white mb-2">4. Intelligent Data Generation</h3>
+ <p class="text-zinc-500 mb-3">Bogus generates realistic data based on property names and types:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public class</span> <span class="text-yellow-400">User</span>
+{
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Email</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// -> "john.doe@example.com"</span>
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">FirstName</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// -> "John"</span>
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">LastName</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// -> "Doe"</span>
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Phone</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// -> "(555) 123-4567"</span>
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Address</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// -> "123 Main Street, City, ST 12345"</span>
+ <span class="text-purple-400">public decimal</span> <span class="text-blue-400">Price</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// -> Random decimal</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">DateTime</span> <span class="text-blue-400">CreatedAt</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }<span class="text-zinc-500">// -> Recent past date</span>
+}</code></pre>
+ </div>
+ </div>
+ <div>
+ <h3 class="text-lg font-semibold text-white mb-2">5. Bulk Insert</h3>
+ <p class="text-zinc-500">Uses Tuxedo's high-performance bulk operations to insert data efficiently in configurable batch sizes.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Model Examples -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Model Examples</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Contrib</span>;
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"Categories"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Category</span>
+{
+ [<span class="text-yellow-400">Key</span>]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">string</span>.Empty;
+}
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"Products"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Product</span>
+{
+ [<span class="text-yellow-400">Key</span>]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">string</span>.Empty;
+ <span class="text-purple-400">public decimal</span> <span class="text-blue-400">Price</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ <span class="text-zinc-500">// Automatically detected as FK to Categories.Id (by naming convention)</span>
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">CategoryId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ <span class="text-zinc-500">// Guid FK also detected automatically</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">CreatedById</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ <span class="text-zinc-500">// Nullable FK: NOT detected -- use [ForeignKey] attribute</span>
+ <span class="text-purple-400">public int</span>? <span class="text-blue-400">OptionalCategoryId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- JSON Column Support -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">JSON/JSONB Column Support</h2>
+ <p class="text-zinc-500 mb-4">Cufflink generates fake JSON data for columns detected as JSON types. Three approaches:</p>
+ <div class="grid md:grid-cols-3 gap-4 mb-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Auto-Generation</h3>
+ <p class="text-sm text-zinc-400">Automatically detects JSON columns by naming convention (Metadata, Settings, Config, Data, etc.).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">JSON Schemas</h3>
+ <p class="text-sm text-zinc-400">Provide JSON schema files in a directory for structured fake JSON generation.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Custom Generators</h3>
+ <p class="text-sm text-zinc-400">Use the <code>[Column(TypeName = "jsonb")]</code> attribute to explicitly mark JSON columns.</p>
+ </div>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"Products"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Product</span>
+{
+ [<span class="text-yellow-400">Key</span>]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">string</span>.Empty;
+
+ <span class="text-zinc-500">// Auto-detected as JSON by name</span>
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Metadata</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-orange-400">"{}"</span>;
+
+ <span class="text-zinc-500">// Explicitly marked as JSONB</span>
+ [<span class="text-yellow-400">Column</span>(TypeName = <span class="text-orange-400">"jsonb"</span>)]
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Settings</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-orange-400">"{}"</span>;
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- DI Extension -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Extension Method</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Quick way to generate data from ServiceProvider</span>
+<span class="text-purple-400">await</span> <span class="text-blue-400">services</span>.<span class="text-green-400">BuildServiceProvider</span>()
+ .<span class="text-green-400">GenerateFakeDataAsync</span>(
+ recordCount: <span class="text-orange-400">1000</span>,
+ provider: <span class="text-yellow-400">DatabaseProvider</span>.SQLite);</code></pre>
+ </div>
+ </div>
+
+ <!-- Related Packages -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Related Packages</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <a href="tuxedo.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Tuxedo</h3>
+ <p class="text-sm text-zinc-400">Core ORM that Cufflink generates data for. Define models with [Table], [Key], and other attributes.</p>
+ </a>
+ <a href="bowtie.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Bowtie</h3>
+ <p class="text-sm text-zinc-400">Create the database schema before seeding with Cufflink. Provides [ForeignKey] for explicit FK declaration.</p>
+ </a>
+ <a href="slurp.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Slurp</h3>
+ <p class="text-sm text-zinc-400">Import real CSV data instead of generating fake data.</p>
+ </a>
+ <a href="connector.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Connector</h3>
+ <p class="text-sm text-zinc-400">HTTP API client library for fetching data from external APIs.</p>
+ </a>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

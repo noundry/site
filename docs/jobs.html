@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Jobs Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Jobs</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Jobs</h1>
+ <p class="text-xl text-zinc-400 mb-6">A .NET library and CLI tool for creating scheduled automation jobs. Provides APIs for database operations, file management, HTTP requests, email sending, and heartbeat monitoring.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install library and CLI</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.Jobs</span><br>
+ <span class="text-emerald-400">$ dotnet tool install --global Noundry.Jobs.Tool</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <p class="text-zinc-400 mb-4">Write a script that queries a database, processes data, and sends an email report -- all scheduled via cron or Task Scheduler.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Database</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Email</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Files</span>;
+
+<span class="text-zinc-500">// Connect to database</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">db</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsDb</span>(<span class="text-orange-400">"Host=localhost;Database=mydb;Username=user;Password=pass;"</span>,
+ <span class="text-yellow-400">DatabaseType</span>.PostgreSql);
+
+<span class="text-zinc-500">// Query data</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">orders</span> = <span class="text-purple-400">await</span> db.<span class="text-green-400">QueryAsync</span>&lt;<span class="text-yellow-400">Order</span>&gt;(
+ <span class="text-orange-400">"SELECT * FROM orders WHERE created_at >= @StartDate"</span>,
+ <span class="text-purple-400">new</span> { StartDate = <span class="text-yellow-400">DateTime</span>.UtcNow.<span class="text-green-400">AddDays</span>(<span class="text-orange-400">-1</span>) });
+
+<span class="text-zinc-500">// Write report</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">report</span> = <span class="text-orange-400">$"Daily Orders: {orders.Count()}"</span>;
+<span class="text-purple-400">await</span> <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">WriteAllTextAsync</span>(<span class="text-orange-400">"report.txt"</span>, report);
+
+<span class="text-zinc-500">// Send email</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">email</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsEmail</span>(<span class="text-orange-400">"smtp.example.com"</span>, <span class="text-orange-400">587</span>, <span class="text-orange-400">"user"</span>, <span class="text-orange-400">"pass"</span>);
+<span class="text-purple-400">await</span> email.<span class="text-green-400">SendAsync</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">EmailMessage</span>
+{
+ From = <span class="text-orange-400">"jobs@company.com"</span>,
+ To = <span class="text-orange-400">"team@company.com"</span>,
+ Subject = <span class="text-orange-400">"Daily Order Report"</span>,
+ Body = report
+});</code></pre></div>
+ </div>
+
+ <!-- Core APIs -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core APIs</h2>
+ <div class="grid md:grid-cols-2 gap-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">JobsDb - Database</h3>
+ <p class="text-sm text-zinc-400">Query, insert, update, delete across SQL Server, PostgreSQL, MySQL, and SQLite. Powered by Noundry.Tuxedo ORM.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">JobsFile - Files</h3>
+ <p class="text-sm text-zinc-400">Static API for file read/write, copy, move, delete, directory listing, and recursive operations.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">JobsApi - HTTP</h3>
+ <p class="text-sm text-zinc-400">Fluent HTTP client with GET/POST/PUT/PATCH/DELETE, authentication, file upload/download, and typed responses.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">JobsEmail - Email</h3>
+ <p class="text-sm text-zinc-400">Send emails via SMTP with HTML bodies and file attachments. Built on MailKit.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Database API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Database API (JobsDb)</h2>
+ <p class="text-zinc-400 mb-4">Supports SQL Server, PostgreSQL, MySQL, and SQLite with parameterized queries and transactions.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Initialize for different databases</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">pg</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsDb</span>(<span class="text-orange-400">"Host=localhost;Database=mydb;..."</span>, <span class="text-yellow-400">DatabaseType</span>.PostgreSql);
+<span class="text-purple-400">var</span> <span class="text-blue-400">sql</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsDb</span>(<span class="text-orange-400">"Server=localhost;Database=mydb;..."</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">lite</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsDb</span>(<span class="text-orange-400">"Data Source=local.db"</span>, <span class="text-yellow-400">DatabaseType</span>.Sqlite);
+
+<span class="text-zinc-500">// Query operations</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">users</span> = <span class="text-purple-400">await</span> db.<span class="text-green-400">QueryAsync</span>&lt;<span class="text-yellow-400">User</span>&gt;(<span class="text-orange-400">"SELECT * FROM users WHERE active = @Active"</span>,
+ <span class="text-purple-400">new</span> { Active = <span class="text-orange-400">true</span> });
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">user</span> = <span class="text-purple-400">await</span> db.<span class="text-green-400">QueryFirstOrDefaultAsync</span>&lt;<span class="text-yellow-400">User</span>&gt;(
+ <span class="text-orange-400">"SELECT * FROM users WHERE id = @Id"</span>, <span class="text-purple-400">new</span> { Id = <span class="text-orange-400">123</span> });
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">count</span> = <span class="text-purple-400">await</span> db.<span class="text-green-400">ExecuteScalarAsync</span>&lt;<span class="text-yellow-400">long</span>&gt;(<span class="text-orange-400">"SELECT COUNT(*) FROM users"</span>);
+
+<span class="text-zinc-500">// Execute with parameters</span>
+<span class="text-purple-400">await</span> db.<span class="text-green-400">ExecuteAsync</span>(<span class="text-orange-400">"DELETE FROM logs WHERE created_at &lt; @CutoffDate"</span>,
+ <span class="text-purple-400">new</span> { CutoffDate = <span class="text-yellow-400">DateTime</span>.UtcNow.<span class="text-green-400">AddDays</span>(<span class="text-orange-400">-90</span>) });
+
+<span class="text-zinc-500">// Transaction</span>
+<span class="text-purple-400">await</span> db.<span class="text-green-400">ExecuteInTransactionAsync</span>(<span class="text-purple-400">async</span> conn =>
+{
+ <span class="text-purple-400">await</span> db.<span class="text-green-400">ExecuteAsync</span>(<span class="text-orange-400">"INSERT INTO orders ..."</span>, <span class="text-purple-400">new</span> { ... });
+ <span class="text-purple-400">await</span> db.<span class="text-green-400">ExecuteAsync</span>(<span class="text-orange-400">"UPDATE inventory ..."</span>, <span class="text-purple-400">new</span> { ... });
+ <span class="text-zinc-500">// Auto-rollback on exception, auto-commit on success</span>
+});</code></pre></div>
+ </div>
+
+ <!-- File API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">File API (JobsFile)</h2>
+ <p class="text-zinc-400 mb-4">All methods are static. Covers read, write, copy, move, delete, and directory operations.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500">// Read/Write</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">content</span> = <span class="text-purple-400">await</span> <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">ReadAllTextAsync</span>(<span class="text-orange-400">"config.json"</span>);
+<span class="text-purple-400">await</span> <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">WriteAllTextAsync</span>(<span class="text-orange-400">"output.txt"</span>, <span class="text-orange-400">"Hello, World!"</span>);
+<span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">WriteAllText</span>(<span class="text-orange-400">"log.txt"</span>, logEntry, append: <span class="text-orange-400">true</span>);
+
+<span class="text-zinc-500">// Copy/Move/Delete</span>
+<span class="text-purple-400">await</span> <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">CopyAsync</span>(<span class="text-orange-400">"source.txt"</span>, <span class="text-orange-400">"backup/source.txt"</span>);
+<span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">Move</span>(<span class="text-orange-400">"temp.txt"</span>, <span class="text-orange-400">"final.txt"</span>);
+<span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">Delete</span>(<span class="text-orange-400">"temp.txt"</span>); <span class="text-zinc-500">// safe - no error if missing</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">deleted</span> = <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">DeleteMany</span>(<span class="text-orange-400">"/logs"</span>, <span class="text-orange-400">"*.log"</span>);
+
+<span class="text-zinc-500">// Directory operations</span>
+<span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">CreateDirectory</span>(<span class="text-orange-400">"/data/output/reports"</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">files</span> = <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">List</span>(<span class="text-orange-400">"/data"</span>, <span class="text-orange-400">"*.csv"</span>, recursive: <span class="text-orange-400">true</span>);
+<span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">CopyDirectory</span>(<span class="text-orange-400">"/source"</span>, <span class="text-orange-400">"/backup"</span>);</code></pre></div>
+ </div>
+
+ <!-- HTTP API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">HTTP API (JobsApi)</h2>
+ <p class="text-zinc-400 mb-4">Fluent HTTP client with built-in authentication, typed responses, and file operations.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">api</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsApi</span>()
+ .<span class="text-green-400">WithBaseUrl</span>(<span class="text-orange-400">"https://api.example.com"</span>)
+ .<span class="text-green-400">WithBearerToken</span>(<span class="text-orange-400">"sk-abc123"</span>)
+ .<span class="text-green-400">WithTimeout</span>(<span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">30</span>));
+
+<span class="text-zinc-500">// Typed GET request</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">users</span> = <span class="text-purple-400">await</span> api.<span class="text-green-400">GetAsync</span>&lt;<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">User</span>&gt;&gt;(<span class="text-orange-400">"/users"</span>);
+
+<span class="text-zinc-500">// POST with payload</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-purple-400">await</span> api.<span class="text-green-400">PostAsync</span>&lt;<span class="text-yellow-400">OrderResponse</span>&gt;(<span class="text-orange-400">"/orders"</span>, <span class="text-purple-400">new</span> { ProductId = <span class="text-orange-400">1</span>, Qty = <span class="text-orange-400">5</span> });
+
+<span class="text-zinc-500">// Download/Upload files</span>
+<span class="text-purple-400">await</span> api.<span class="text-green-400">DownloadFileAsync</span>(<span class="text-orange-400">"/reports/daily.pdf"</span>, <span class="text-orange-400">"report.pdf"</span>);
+<span class="text-purple-400">await</span> api.<span class="text-green-400">UploadFileAsync</span>(<span class="text-orange-400">"/uploads"</span>, <span class="text-orange-400">"data.csv"</span>);</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Authentication Methods</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Method</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>WithBearerToken(token)</code></td><td class="py-2">Set Bearer token auth header</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>WithBasicAuth(user, pass)</code></td><td class="py-2">Set Basic auth header</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>WithApiKey(header, key)</code></td><td class="py-2">Set custom API key header</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>WithHeader(name, value)</code></td><td class="py-2">Set any custom header</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Email API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Email API (JobsEmail)</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">email</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsEmail</span>(<span class="text-orange-400">"smtp.office365.com"</span>, <span class="text-orange-400">587</span>, <span class="text-orange-400">"user@company.com"</span>, <span class="text-orange-400">"password"</span>);
+
+<span class="text-purple-400">await</span> email.<span class="text-green-400">SendAsync</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">EmailMessage</span>
+{
+ From = <span class="text-orange-400">"jobs@company.com"</span>,
+ To = <span class="text-orange-400">"team@company.com"</span>,
+ Subject = <span class="text-orange-400">"Daily Report"</span>,
+ Body = <span class="text-orange-400">"&lt;h1&gt;Report&lt;/h1&gt;&lt;p&gt;All systems operational.&lt;/p&gt;"</span>,
+ IsHtml = <span class="text-orange-400">true</span>,
+ Attachments = <span class="text-purple-400">new</span> <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">string</span>&gt; { <span class="text-orange-400">"report.csv"</span>, <span class="text-orange-400">"chart.png"</span> }
+});</code></pre></div>
+ </div>
+
+ <!-- CLI Tool -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CLI Tool (njobs)</h2>
+ <p class="text-zinc-400 mb-4">Schedule and run jobs from the command line using <code>.csx</code> script files.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># Run a job script</span>
+<span class="text-emerald-400">$ njobs run daily-report.csx</span>
+
+<span class="text-zinc-500"># Schedule with cron (Linux)</span>
+<span class="text-emerald-400">$ njobs schedule --script daily-report.csx --cron "0 8 * * *"</span>
+
+<span class="text-zinc-500"># List scheduled jobs</span>
+<span class="text-emerald-400">$ njobs list</span></code></pre></div>
+ </div>
+
+ <!-- Heartbeat API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Heartbeat API (JobsHeartbeat)</h2>
+ <p class="text-zinc-400 mb-4">Send heartbeat signals to Noundry Jobs Monitor for job monitoring. Alerts you when scheduled jobs fail to run.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">heartbeat</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsHeartbeat</span>(<span class="text-orange-400">"https://jobs.noundry.com"</span>, <span class="text-orange-400">"your-api-key"</span>);
+
+<span class="text-zinc-500">// Signal job start</span>
+<span class="text-purple-400">await</span> heartbeat.<span class="text-green-400">StartAsync</span>(<span class="text-orange-400">"daily-report"</span>);
+
+<span class="text-zinc-500">// ... run job ...</span>
+
+<span class="text-zinc-500">// Signal job complete</span>
+<span class="text-purple-400">await</span> heartbeat.<span class="text-green-400">CompleteAsync</span>(<span class="text-orange-400">"daily-report"</span>);
+
+<span class="text-zinc-500">// Or signal failure</span>
+<span class="text-purple-400">await</span> heartbeat.<span class="text-green-400">FailAsync</span>(<span class="text-orange-400">"daily-report"</span>, <span class="text-orange-400">"Database connection timeout"</span>);</code></pre></div>
+ </div>
+
+ <!-- File Processing Pipeline -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Complete Example: File Processing Pipeline</h2>
+ <p class="text-zinc-400 mb-4">A practical example combining database, file, and email APIs to process CSV files, generate a report, and notify your team.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Database</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Files</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Email</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Jobs.Heartbeat</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">heartbeat</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsHeartbeat</span>(<span class="text-orange-400">"https://jobs.noundry.com"</span>, <span class="text-orange-400">"key"</span>);
+<span class="text-purple-400">await</span> heartbeat.<span class="text-green-400">StartAsync</span>(<span class="text-orange-400">"csv-pipeline"</span>);
+
+<span class="text-purple-400">try</span>
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">inputDir</span> = <span class="text-orange-400">"/data/input"</span>;
+ <span class="text-purple-400">var</span> <span class="text-blue-400">archiveDir</span> = <span class="text-orange-400">"/data/archive"</span>;
+ <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">CreateDirectory</span>(archiveDir);
+
+ <span class="text-zinc-500">// Process all CSV files in input directory</span>
+ <span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">file</span> <span class="text-purple-400">in</span> <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">List</span>(inputDir, <span class="text-orange-400">"*.csv"</span>))
+ {
+ <span class="text-purple-400">var</span> <span class="text-blue-400">content</span> = <span class="text-purple-400">await</span> <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">ReadAllTextAsync</span>(file);
+ <span class="text-zinc-500">// ... process content ...</span>
+
+ <span class="text-zinc-500">// Archive with timestamp</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">name</span> = <span class="text-orange-400">$"{Path.GetFileNameWithoutExtension(file)}_{DateTime.UtcNow:yyyyMMdd}.csv"</span>;
+ <span class="text-yellow-400">JobsFile</span>.<span class="text-green-400">Move</span>(file, <span class="text-yellow-400">Path</span>.<span class="text-green-400">Combine</span>(archiveDir, name));
+ }
+
+ <span class="text-zinc-500">// Cleanup old archives (older than 90 days)</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">db</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">JobsDb</span>(connStr, <span class="text-yellow-400">DatabaseType</span>.PostgreSql);
+ <span class="text-purple-400">await</span> db.<span class="text-green-400">ExecuteAsync</span>(<span class="text-orange-400">"DELETE FROM logs WHERE created &lt; @Cut"</span>,
+ <span class="text-purple-400">new</span> { Cut = <span class="text-yellow-400">DateTime</span>.UtcNow.<span class="text-green-400">AddDays</span>(<span class="text-orange-400">-90</span>) });
+
+ <span class="text-purple-400">await</span> heartbeat.<span class="text-green-400">CompleteAsync</span>(<span class="text-orange-400">"csv-pipeline"</span>);
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">Exception</span> ex)
+{
+ <span class="text-purple-400">await</span> heartbeat.<span class="text-green-400">FailAsync</span>(<span class="text-orange-400">"csv-pipeline"</span>, ex.Message);
+ <span class="text-purple-400">throw</span>;
+}</code></pre></div>
+ </div>
+
+ <!-- Supported Databases -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Supported Databases</h2>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Database</th>
+ <th class="text-left py-2 pr-4 font-semibold">Enum Value</th>
+ <th class="text-left py-2 font-semibold">Connection String Example</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">SQL Server</td><td class="py-2 pr-4"><code>DatabaseType.SqlServer</code></td><td class="py-2"><code>Server=localhost;Database=mydb;...</code></td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">PostgreSQL</td><td class="py-2 pr-4"><code>DatabaseType.PostgreSql</code></td><td class="py-2"><code>Host=localhost;Database=mydb;...</code></td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">MySQL</td><td class="py-2 pr-4"><code>DatabaseType.MySql</code></td><td class="py-2"><code>Server=localhost;Database=mydb;...</code></td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">SQLite</td><td class="py-2 pr-4"><code>DatabaseType.Sqlite</code></td><td class="py-2"><code>Data Source=local.db</code></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p class="text-sm text-zinc-500">Default is <code>DatabaseType.SqlServer</code> when no type is specified. All operations support parameterized queries to prevent SQL injection.</p>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="dotenvx.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.DotEnvX</h3>
+ <p class="text-sm text-zinc-400">Manage database credentials and API keys for your jobs.</p>
+ </a>
+ <a href="engine.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry Engine</h3>
+ <p class="text-sm text-zinc-400">Deploy job scripts to production servers.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

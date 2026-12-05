@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Web App Starter Guide - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Web App Starter</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Web App Starter Guide</h1>
+ <p class="text-xl text-zinc-400 mb-6">Build a full-stack web application with OAuth authentication, Tuxedo ORM, Bowtie schema sync, and responsive UI using Noundry libraries. Get from zero to production in minutes.</p>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># Clone the starter template</span>
+<span class="text-blue-400">$ git clone https://github.com/noundry/NoundryStarter MyWebApp</span>
+
+<span class="text-zinc-500"># Navigate to the web project</span>
+<span class="text-blue-400">$ cd MyWebApp/src/NoundryStarter.Web</span>
+
+<span class="text-zinc-500"># Restore and run</span>
+<span class="text-blue-400">$ dotnet restore</span>
+<span class="text-blue-400">$ dotnet run</span></code></pre>
+ </div>
+ <p class="text-sm text-zinc-400 mt-3">Your web app will be available at <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">https://localhost:5001</code>.</p>
+ </div>
+
+ <!-- What's Included -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">What's Included</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Authentication &amp; Authorization</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li>Noundry.Authnz OAuth 2.0</li>
+ <li>Role-based access control</li>
+ <li>OAuth providers (Google, GitHub, Microsoft)</li>
+ <li>Login, register, and profile pages</li>
+ </ul>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Database</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li>Noundry.Tuxedo ORM (Dapper-based)</li>
+ <li>Bowtie attribute-based schema sync</li>
+ <li>PostgreSQL support</li>
+ <li>Cufflink seed data and sample entities</li>
+ </ul>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">UI Components</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li>Noundry.UI component library</li>
+ <li>Tailwind CSS integration</li>
+ <li>Responsive design</li>
+ <li>Dark mode support</li>
+ </ul>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Developer Experience</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li>Hot reload support</li>
+ <li>Structured logging configured</li>
+ <li>Docker support</li>
+ <li>Environment-based config</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <!-- Step-by-Step Guide -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Step-by-Step Guide</h2>
+
+ <div class="space-y-6">
+ <!-- Step 1 -->
+ <div class="bg-white/[0.03] rounded-lg p-6 border-l-4 border-blue-500">
+ <h3 class="font-semibold text-white mb-2">Step 1: Clone the Starter</h3>
+ <p class="text-sm text-zinc-400 mb-3">Clone the Noundry Web App Starter from GitHub. All Noundry packages come pre-configured.</p>
+ <div class="bg-zinc-950 rounded-lg p-3 font-mono text-sm text-zinc-400">
+ <code>$ git clone https://github.com/noundry/NoundryStarter MyWebApp</code>
+ </div>
+ </div>
+
+ <!-- Step 2 -->
+ <div class="bg-white/[0.03] rounded-lg p-6 border-l-4 border-green-500">
+ <h3 class="font-semibold text-white mb-2">Step 2: Restore Dependencies</h3>
+ <p class="text-sm text-zinc-400 mb-3">Navigate to the web project and restore NuGet packages.</p>
+ <div class="bg-zinc-950 rounded-lg p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>$ cd MyWebApp/src/NoundryStarter.Web
+$ dotnet restore</code></pre>
+ </div>
+ </div>
+
+ <!-- Step 3 -->
+ <div class="bg-white/[0.03] rounded-lg p-6 border-l-4 border-purple-500">
+ <h3 class="font-semibold text-white mb-2">Step 3: Configure Database</h3>
+ <p class="text-sm text-zinc-400 mb-3">Set your PostgreSQL connection string in <code class="text-xs bg-white/[0.06] px-1 rounded">.env</code>. Bowtie automatically syncs your schema on startup.</p>
+ <div class="bg-zinc-950 rounded-lg p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># .env file</span>
+DATABASE_CONNECTION_STRING="Host=localhost;Database=MyWebAppDb;Username=postgres;Password=secret"</code></pre>
+ </div>
+ </div>
+
+ <!-- Step 4 -->
+ <div class="bg-white/[0.03] rounded-lg p-6 border-l-4 border-orange-500">
+ <h3 class="font-semibold text-white mb-2">Step 4: Configure Authentication</h3>
+ <p class="text-sm text-zinc-400 mb-3">Set up OAuth providers by adding your client ID and secret.</p>
+ <div class="bg-zinc-950 rounded-lg p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// appsettings.json</span>
+{
+ <span class="text-green-400">"Authentication"</span>: {
+ <span class="text-green-400">"Google"</span>: {
+ <span class="text-green-400">"ClientId"</span>: <span class="text-orange-400">"your-client-id"</span>,
+ <span class="text-green-400">"ClientSecret"</span>: <span class="text-orange-400">"your-client-secret"</span>
+ }
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Step 5 -->
+ <div class="bg-white/[0.03] rounded-lg p-6 border-l-4 border-cyan-500">
+ <h3 class="font-semibold text-white mb-2">Step 5: Run and Develop</h3>
+ <p class="text-sm text-zinc-400 mb-3">Start the application with hot reload for rapid development.</p>
+ <div class="bg-zinc-950 rounded-lg p-3 font-mono text-sm text-zinc-400">
+ <code>$ dotnet watch run</code>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Project Structure -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Project Structure</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>MyWebApp/
+ <span class="text-blue-400">Pages/</span> <span class="text-zinc-500"># Razor Pages</span>
+ <span class="text-blue-400">Account/</span> <span class="text-zinc-500"># Login, Register, Profile</span>
+ <span class="text-blue-400">Admin/</span> <span class="text-zinc-500"># Admin dashboard</span>
+ Index.cshtml <span class="text-zinc-500"># Home page</span>
+ <span class="text-blue-400">Models/</span> <span class="text-zinc-500"># Entity models</span>
+ <span class="text-blue-400">Data/</span> <span class="text-zinc-500"># Tuxedo repositories, queries</span>
+ <span class="text-blue-400">Services/</span> <span class="text-zinc-500"># Business logic</span>
+ <span class="text-blue-400">wwwroot/</span> <span class="text-zinc-500"># Static assets, CSS</span>
+ Program.cs <span class="text-zinc-500"># Application entry point</span>
+ appsettings.json <span class="text-zinc-500"># Configuration</span>
+ Dockerfile <span class="text-zinc-500"># Container support</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Using Noundry Components -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Using Noundry Components</h2>
+ <p class="text-zinc-400 mb-4">The template comes pre-configured with Noundry component libraries. Here are examples of using them in your Razor Pages.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Program.cs Setup</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">builder</span> = WebApplication.<span class="text-green-400">CreateBuilder</span>(args);
+
+<span class="text-zinc-500">// Add Noundry services</span>
+builder.Services.<span class="text-green-400">AddAuthnz</span>(builder.Configuration);
+builder.Services.<span class="text-green-400">AddTuxedo</span>(builder.Configuration
+ .<span class="text-green-400">GetConnectionString</span>(<span class="text-orange-400">"DefaultConnection"</span>));
+
+<span class="text-zinc-500">// Add Razor Pages with Noundry tag helpers</span>
+builder.Services.<span class="text-green-400">AddRazorPages</span>();
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">app</span> = builder.<span class="text-green-400">Build</span>();
+
+app.<span class="text-green-400">UseAuthentication</span>();
+app.<span class="text-green-400">UseAuthorization</span>();
+app.<span class="text-green-400">MapRazorPages</span>();
+
+app.<span class="text-green-400">Run</span>();</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Database Model with Bowtie Attributes</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">// Models/Customer.cs</span>
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"customers"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Customer</span>
+{
+ [<span class="text-yellow-400">ExplicitKey</span>]
+ [<span class="text-yellow-400">DefaultValue</span>(<span class="text-orange-400">"gen_random_uuid()"</span>)]
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"id"</span>, <span class="text-orange-400">"uuid"</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> Id { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"first_name"</span>, <span class="text-orange-400">"varchar(100)"</span>)]
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> FirstName { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"email"</span>, <span class="text-orange-400">"varchar(255)"</span>)]
+ [<span class="text-yellow-400">Index</span>(IsUnique = <span class="text-purple-400">true</span>)]
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> Email { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"is_active"</span>, <span class="text-orange-400">"boolean"</span>)]
+ [<span class="text-yellow-400">DefaultValue</span>(<span class="text-orange-400">"true"</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">bool</span> IsActive { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">true</span>;
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Environment Configuration with DotEnvX</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># .env file (development)</span>
+<span class="text-blue-400">DATABASE_CONNECTION_STRING</span>=<span class="text-orange-400">"Host=localhost;Database=MyWebAppDb;Username=postgres;Password=secret"</span>
+<span class="text-blue-400">GOOGLE_CLIENT_ID</span>=<span class="text-orange-400">"your-client-id"</span>
+<span class="text-blue-400">GOOGLE_CLIENT_SECRET</span>=<span class="text-orange-400">"your-client-secret"</span>
+<span class="text-blue-400">GITHUB_CLIENT_ID</span>=<span class="text-orange-400">"your-github-client-id"</span>
+<span class="text-blue-400">GITHUB_CLIENT_SECRET</span>=<span class="text-orange-400">"your-github-client-secret"</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Adding Pages -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Adding New Pages</h2>
+ <p class="text-zinc-400 mb-4">The template uses Razor Pages with Tailwind CSS. Add new pages to the Pages directory.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Pages/Customers/Index.cshtml.cs</span>
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">IndexModel</span> : <span class="text-yellow-400">PageModel</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IDbConnection</span> _db;
+
+ <span class="text-purple-400">public</span> <span class="text-green-400">IndexModel</span>(<span class="text-yellow-400">IDbConnection</span> <span class="text-blue-400">db</span>) =&gt; _db = db;
+
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">IReadOnlyList</span>&lt;<span class="text-yellow-400">Customer</span>&gt; Customers { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = [];
+
+ <span class="text-purple-400">public async</span> <span class="text-yellow-400">Task</span> <span class="text-green-400">OnGetAsync</span>()
+ {
+ Customers = (<span class="text-purple-400">await</span> _db.<span class="text-green-400">GetAllAsync</span>&lt;<span class="text-yellow-400">Customer</span>&gt;())
+ .<span class="text-green-400">ToList</span>();
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Perfect For -->
+ <div class="mb-12">
+ <div class="bg-emerald-500/10 border border-green-200 rounded-lg p-6">
+ <h3 class="text-lg font-semibold text-green-900 mb-3">Perfect For</h3>
+ <ul class="space-y-2 text-emerald-400">
+ <li>SaaS applications</li>
+ <li>Internal tools and dashboards</li>
+ <li>Customer-facing web portals</li>
+ <li>E-commerce platforms</li>
+ <li>Content management systems</li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Noundry Packages Used -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Noundry Packages Included</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500">&lt;!-- Key packages in the template --&gt;</span>
+&lt;PackageReference Include=<span class="text-orange-400">"Noundry.UI"</span> /&gt;
+&lt;PackageReference Include=<span class="text-orange-400">"Noundry.Authnz"</span> /&gt;
+&lt;PackageReference Include=<span class="text-orange-400">"Noundry.Tuxedo"</span> /&gt;
+&lt;PackageReference Include=<span class="text-orange-400">"Noundry.Tailbreeze"</span> /&gt;
+&lt;PackageReference Include=<span class="text-orange-400">"Noundry.TagHelpers"</span> /&gt;
+&lt;PackageReference Include=<span class="text-orange-400">"Noundry.DotEnvX"</span> /&gt;</code></pre>
+ </div>
+ <div class="grid md:grid-cols-3 gap-3">
+ <div class="bg-white/[0.03] rounded-lg p-3">
+ <h4 class="font-semibold text-sm text-white mb-1">Noundry.UI</h4>
+ <p class="text-xs text-zinc-400">Pre-built Razor components for forms, tables, modals, alerts, and more.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-3">
+ <h4 class="font-semibold text-sm text-white mb-1">Noundry.Authnz</h4>
+ <p class="text-xs text-zinc-400">OAuth 2.0 authentication with social login (Google, GitHub, Microsoft) and role management.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-3">
+ <h4 class="font-semibold text-sm text-white mb-1">Noundry.Tuxedo</h4>
+ <p class="text-xs text-zinc-400">Lightweight ORM with Dapper-compatible API for database access.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-3">
+ <h4 class="font-semibold text-sm text-white mb-1">Noundry.Tailbreeze</h4>
+ <p class="text-xs text-zinc-400">Tailwind CSS integration with dark mode and build pipeline.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-3">
+ <h4 class="font-semibold text-sm text-white mb-1">Noundry.TagHelpers</h4>
+ <p class="text-xs text-zinc-400">Custom tag helpers for Razor Pages and MVC views.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-3">
+ <h4 class="font-semibold text-sm text-white mb-1">Noundry.DotEnvX</h4>
+ <p class="text-xs text-zinc-400">Environment variable management with encryption support.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Customization Tips -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Customization Tips</h2>
+ <div class="space-y-3">
+ <div class="bg-white/[0.03] rounded-lg p-4 border-l-4 border-blue-500">
+ <h3 class="font-semibold text-white mb-1">Database Configuration</h3>
+ <p class="text-sm text-zinc-400">The template uses PostgreSQL with Noundry.Tuxedo ORM. Bowtie automatically syncs your schema from model attributes on startup — no manual migration commands needed.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 border-l-4 border-green-500">
+ <h3 class="font-semibold text-white mb-1">Add OAuth Providers</h3>
+ <p class="text-sm text-zinc-400">The template supports Google and GitHub by default. Add Microsoft, Facebook, or custom OpenID Connect providers in <code class="text-xs bg-white/[0.06] px-1 rounded">Program.cs</code>.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 border-l-4 border-purple-500">
+ <h3 class="font-semibold text-white mb-1">Customize the UI Theme</h3>
+ <p class="text-sm text-zinc-400">Modify <code class="text-xs bg-white/[0.06] px-1 rounded">tailwind.config.js</code> to change colors, fonts, and breakpoints. Noundry.Tailbreeze handles the CSS build pipeline.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 border-l-4 border-orange-500">
+ <h3 class="font-semibold text-white mb-1">Add Background Services</h3>
+ <p class="text-sm text-zinc-400">Register hosted services in <code class="text-xs bg-white/[0.06] px-1 rounded">Program.cs</code> for background processing, scheduled tasks, or message queue consumers.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Deployment -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Deployment</h2>
+ <p class="text-zinc-400 mb-4">Use <a href="spinup.html" class="text-indigo-400 hover:text-indigo-400">Noundry Spinup</a> to provision a security-hardened VM on any cloud, then deploy your app with Docker.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Provision a VM with Spinup</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500"># Install Spinup</span>
+<span class="text-blue-400">$ dotnet tool install -g Noundry.Spinup</span>
+
+<span class="text-zinc-500"># Set your cloud credentials (example: AWS)</span>
+<span class="text-blue-400">$ export AWS_ACCESS_KEY_ID=your-key</span>
+<span class="text-blue-400">$ export AWS_SECRET_ACCESS_KEY=your-secret</span>
+
+<span class="text-zinc-500"># Provision a VM (AWS, Azure, GCP, or DigitalOcean)</span>
+<span class="text-blue-400">$ spinup provision --cloud aws --region us-east-1 --resource vm --name mywebapp -y</span>
+
+<span class="text-zinc-500"># Or use DigitalOcean</span>
+<span class="text-blue-400">$ export DIGITALOCEAN_TOKEN=your-api-token</span>
+<span class="text-blue-400">$ spinup provision --cloud digitalocean --region nyc3 --resource vm --name mywebapp -y</span></code></pre>
+ </div>
+ <p class="text-sm text-zinc-400 mb-6">Spinup automatically hardens the VM with UFW firewall, fail2ban, SSH key-only auth, and your IP whitelisted.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Build and Deploy</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500"># Build for production</span>
+<span class="text-blue-400">$ dotnet publish -c Release -o ./publish</span>
+
+<span class="text-zinc-500"># Or use Docker</span>
+<span class="text-blue-400">$ docker build -t mywebapp .</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">3. SSH and Run</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># SSH into your VM (key auto-generated by Spinup)</span>
+<span class="text-blue-400">$ ssh -i ~/.spinup/workspaces/mywebapp/mywebapp_ssh_key.pem ubuntu@&lt;public-ip&gt;</span>
+
+<span class="text-zinc-500"># Deploy with Docker on the VM</span>
+<span class="text-blue-400">$ docker run -d -p 80:80 --env-file .env mywebapp</span></code></pre>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Resources</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="api-starter.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">API Starter Guide</h3>
+ <p class="text-sm text-zinc-400">Build a REST API with Noundry</p>
+ </a>
+ <a href="authnz.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">Authnz</h3>
+ <p class="text-sm text-zinc-400">Authentication &amp; authorization library</p>
+ </a>
+ <a href="tuxedo.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">Tuxedo</h3>
+ <p class="text-sm text-zinc-400">ORM for database access</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

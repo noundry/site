@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Tuxedo.Bowtie Migrations Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Bowtie</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero Section -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-violet-500/10 rounded-lg flex items-center justify-center text-violet-400 mr-4">
+ <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+ </div>
+ <div>
+ <h1 class="text-4xl font-bold text-white">Noundry.Tuxedo.Bowtie</h1>
+ <p class="text-lg text-zinc-400">Attribute-Based Database Migrations for Tuxedo ORM</p>
+ </div>
+ </div>
+ <p class="text-zinc-500 mb-6 max-w-3xl">
+ Bowtie automatically creates and updates database tables based on your .NET model classes. Define your schema with attributes, and Bowtie generates the correct DDL for SQL Server, PostgreSQL, MySQL, and SQLite -- including indexes, foreign keys, check constraints, and default values.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 inline-block">
+ <pre><code>dotnet add package Noundry.Tuxedo.Bowtie</code></pre>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Feature Grid -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Multi-Database DDL</h3>
+ <p class="text-sm text-zinc-400">Generate correct SQL for SQL Server, PostgreSQL, MySQL, and SQLite from the same model classes.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Advanced Indexing</h3>
+ <p class="text-sm text-zinc-400">B-Tree, Hash, GIN, GiST, BRIN, Clustered, NonClustered, ColumnStore, FullText, and Spatial indexes.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">CLI Tool</h3>
+ <p class="text-sm text-zinc-400">Command-line interface for sync, generate, and validate operations with CI/CD support.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Data Loss Analysis</h3>
+ <p class="text-sm text-zinc-400">Automatic risk detection with severity levels (High, Medium, Low) for schema changes.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Database Introspection</h3>
+ <p class="text-sm text-zinc-400">Read existing schema for intelligent diff-based migrations.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Dry Run & Script Output</h3>
+ <p class="text-sm text-zinc-400">Preview changes without applying or output DDL scripts for manual review.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Define Models with Attributes</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Contrib</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Bowtie.Attributes</span>;
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"Products"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Product</span>
+{
+ [<span class="text-yellow-400">Key</span>]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Column</span>(MaxLength = <span class="text-orange-400">200</span>)]
+ [<span class="text-yellow-400">Index</span>(<span class="text-orange-400">"IX_Products_Name"</span>)]
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">string</span>.Empty;
+
+ [<span class="text-yellow-400">Column</span>(Precision = <span class="text-orange-400">18</span>, Scale = <span class="text-orange-400">2</span>)]
+ [<span class="text-yellow-400">CheckConstraint</span>(<span class="text-orange-400">"Price > 0"</span>)]
+ <span class="text-purple-400">public decimal</span> <span class="text-blue-400">Price</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">ForeignKey</span>(<span class="text-orange-400">"Categories"</span>, ReferencedColumn = <span class="text-orange-400">"Id"</span>,
+ OnDelete = <span class="text-yellow-400">ReferentialAction</span>.Cascade)]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">CategoryId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">DefaultValue</span>(<span class="text-orange-400">"GETDATE()"</span>, IsRawSql = <span class="text-purple-400">true</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">DateTime</span> <span class="text-blue-400">CreatedAt</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Register in ASP.NET Core</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Bowtie</span>;
+
+<span class="text-zinc-500">// Simplified API (v0.5.0+)</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddBowtie</span>(<span class="text-blue-400">options</span> =>
+{
+ <span class="text-blue-400">options</span>.ConnectionString = <span class="text-orange-400">"your-connection-string"</span>;
+ <span class="text-blue-400">options</span>.Provider = <span class="text-yellow-400">DatabaseProvider</span>.SqlServer;
+ <span class="text-blue-400">options</span>.AutoMigrate = <span class="text-purple-400">true</span>;
+});
+
+<span class="text-zinc-500">// Or provider-specific shorthand</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddBowtieForProvider</span>(<span class="text-yellow-400">DatabaseProvider</span>.Postgres, <span class="text-orange-400">"connection-string"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Extended Attributes -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Bowtie Attributes</h2>
+ <div class="space-y-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Index("name", IsUnique, IndexType)]</code></h3>
+ <p class="text-sm text-zinc-400">Create an index on the column. Supports named, unique, and type-specific indexes. Use the <code>Group</code> and <code>Order</code> properties for composite indexes.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[ForeignKey("Table", ReferencedColumn, OnDelete, OnUpdate)]</code></h3>
+ <p class="text-sm text-zinc-400">Define a foreign key constraint with referential actions (Cascade, NoAction, SetNull, SetDefault, Restrict).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Unique("name")]</code></h3>
+ <p class="text-sm text-zinc-400">Add a unique constraint on the column with an optional constraint name.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[CheckConstraint("expression", Name)]</code></h3>
+ <p class="text-sm text-zinc-400">Add a CHECK constraint with a SQL expression.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[DefaultValue("value", IsRawSql)]</code></h3>
+ <p class="text-sm text-zinc-400">Set a default value. Use <code>IsRawSql = true</code> for SQL expressions like <code>GETDATE()</code> or <code>NOW()</code>.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[TableOrder(n)]</code></h3>
+ <p class="text-sm text-zinc-400">Control table creation order. Lower values are created first. Use tiers: 1 for base tables, 2 for dependents, 3 for deeply nested.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Index Types -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Index Types by Database</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-3 py-2">IndexType</th>
+ <th class="px-3 py-2">SQL Server</th>
+ <th class="px-3 py-2">PostgreSQL</th>
+ <th class="px-3 py-2">MySQL</th>
+ <th class="px-3 py-2">SQLite</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-3 py-2 font-mono text-xs">BTree</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">Hash</td><td class="px-3 py-2">No</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">GIN</td><td class="px-3 py-2">No</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td><td class="px-3 py-2">No</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">GiST</td><td class="px-3 py-2">No</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td><td class="px-3 py-2">No</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">Clustered</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td><td class="px-3 py-2">No</td><td class="px-3 py-2">No</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">ColumnStore</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td><td class="px-3 py-2">No</td><td class="px-3 py-2">No</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">FullText</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">Spatial</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">No</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Composite Indexes -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Composite Indexes</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"OrderItems"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">OrderItem</span>
+{
+ [<span class="text-yellow-400">Key</span>]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Index</span>(Group = <span class="text-orange-400">"IX_OrderItems_OrderProduct"</span>, Order = <span class="text-orange-400">1</span>)]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">OrderId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Index</span>(Group = <span class="text-orange-400">"IX_OrderItems_OrderProduct"</span>, Order = <span class="text-orange-400">2</span>)]
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">ProductId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Base Entity Inheritance -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Base Entity Inheritance</h2>
+ <p class="text-zinc-500 mb-4">Bowtie (v0.4.0+) correctly handles inherited properties from base classes:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public abstract class</span> <span class="text-yellow-400">BaseEntity</span>
+{
+ [<span class="text-yellow-400">ExplicitKey</span>]
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"id"</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"created_at"</span>)]
+ [<span class="text-yellow-400">DefaultValue</span>(<span class="text-orange-400">"NOW()"</span>, IsRawSql = <span class="text-purple-400">true</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">DateTime</span> <span class="text-blue-400">CreatedAt</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"is_deleted"</span>)]
+ <span class="text-purple-400">public bool</span> <span class="text-blue-400">IsDeleted</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"tickets"</span>)]
+[<span class="text-yellow-400">TableOrder</span>(<span class="text-orange-400">2</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Ticket</span> : <span class="text-yellow-400">BaseEntity</span>
+{
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"title"</span>)]
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Title</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">string</span>.Empty;
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"requester_id"</span>)]
+ [<span class="text-yellow-400">ForeignKey</span>(<span class="text-orange-400">"users"</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">RequesterId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+<span class="text-zinc-500">// Bowtie creates: id, created_at, is_deleted, title, requester_id columns</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Table Order -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Foreign Key Ordering with [TableOrder]</h2>
+ <p class="text-zinc-500 mb-4">Use the <code>[TableOrder]</code> attribute to control table creation order and avoid foreign key errors:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code>[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"users"</span>)]
+[<span class="text-yellow-400">TableOrder</span>(<span class="text-orange-400">1</span>)] <span class="text-zinc-500">// Tier 1: no dependencies</span>
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">User</span> : <span class="text-yellow-400">BaseEntity</span> { }
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"campuses"</span>)]
+[<span class="text-yellow-400">TableOrder</span>(<span class="text-orange-400">1</span>)] <span class="text-zinc-500">// Tier 1: no dependencies</span>
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Campus</span> : <span class="text-yellow-400">BaseEntity</span> { }
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"tickets"</span>)]
+[<span class="text-yellow-400">TableOrder</span>(<span class="text-orange-400">2</span>)] <span class="text-zinc-500">// Tier 2: depends on users and campuses</span>
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Ticket</span> : <span class="text-yellow-400">BaseEntity</span>
+{
+ [<span class="text-yellow-400">ForeignKey</span>(<span class="text-orange-400">"users"</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">RequesterId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"ticket_comments"</span>)]
+[<span class="text-yellow-400">TableOrder</span>(<span class="text-orange-400">3</span>)] <span class="text-zinc-500">// Tier 3: depends on tickets and users</span>
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">TicketComment</span> : <span class="text-yellow-400">BaseEntity</span>
+{
+ [<span class="text-yellow-400">ForeignKey</span>(<span class="text-orange-400">"tickets"</span>)]
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">TicketId</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- CLI Tool -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CLI Tool</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-zinc-500"># Install globally</span>
+dotnet tool install -g Noundry.Tuxedo.Bowtie.CLI
+
+<span class="text-zinc-500"># Or install locally (recommended for CI/CD)</span>
+dotnet new tool-manifest
+dotnet tool install Noundry.Tuxedo.Bowtie.CLI</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Commands</h3>
+ <div class="overflow-x-auto mb-6">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-4 py-3">Command</th>
+ <th class="px-4 py-3">Purpose</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 font-mono text-sm">bowtie sync</td><td class="px-4 py-2">Synchronize database schema with model classes</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">bowtie generate</td><td class="px-4 py-2">Generate DDL scripts without database connection</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">bowtie validate</td><td class="px-4 py-2">Validate model compatibility with target database</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Usage Examples</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-zinc-500"># Sync schema (SQL Server)</span>
+bowtie sync \
+ --assembly ./bin/Release/net8.0/MyApp.dll \
+ --connection-string <span class="text-orange-400">"Server=.;Database=MyDb;Integrated Security=true"</span> \
+ --provider SqlServer
+
+<span class="text-zinc-500"># Dry run to preview changes (PostgreSQL)</span>
+bowtie sync \
+ --assembly ./MyApp.dll \
+ --connection-string <span class="text-orange-400">"Host=localhost;Database=mydb;Username=postgres;Password=pass"</span> \
+ --provider PostgreSQL \
+ --dry-run
+
+<span class="text-zinc-500"># Generate DDL script for multiple databases</span>
+bowtie generate -a ./MyApp.dll -p SqlServer -o sqlserver.sql
+bowtie generate -a ./MyApp.dll -p PostgreSQL -o postgresql.sql
+bowtie generate -a ./MyApp.dll -p MySQL -o mysql.sql
+
+<span class="text-zinc-500"># Validate models against a provider</span>
+bowtie validate --assembly ./MyApp.dll --provider PostgreSQL --verbose</code></pre>
+ </div>
+ </div>
+
+ <!-- Data Loss Analysis -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Data Loss Analysis</h2>
+ <p class="text-zinc-500 mb-4">Bowtie (v0.5.0+) includes automatic data loss detection and prevention:</p>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-4 py-3">Severity</th>
+ <th class="px-4 py-3">Description</th>
+ <th class="px-4 py-3">Examples</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-4 py-2 text-red-400 font-semibold">High</td><td class="px-4 py-2">Data loss likely</td><td class="px-4 py-2">TableDrop, ColumnDrop</td></tr>
+ <tr><td class="px-4 py-2 text-yellow-600 font-semibold">Medium</td><td class="px-4 py-2">Potential truncation</td><td class="px-4 py-2">LengthReduction, PrecisionReduction</td></tr>
+ <tr><td class="px-4 py-2 text-indigo-400 font-semibold">Low</td><td class="px-4 py-2">Compatibility issues</td><td class="px-4 py-2">DataTypeChange, NullabilityChange</td></tr>
+ <tr><td class="px-4 py-2 text-emerald-400 font-semibold">None</td><td class="px-4 py-2">Safe operation</td><td class="px-4 py-2">AddColumn, AddIndex</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">analyzer</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">DataLossAnalyzer</span>();
+<span class="text-purple-400">var</span> <span class="text-blue-400">risks</span> = <span class="text-blue-400">analyzer</span>.<span class="text-green-400">Analyze</span>(<span class="text-blue-400">currentSchema</span>, <span class="text-blue-400">proposedSchema</span>);
+
+<span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">risk</span> <span class="text-purple-400">in</span> <span class="text-blue-400">risks</span>.<span class="text-green-400">Where</span>(r => r.Severity >= <span class="text-yellow-400">RiskSeverity</span>.Medium))
+{
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"[{risk.Severity}] {risk.Table}.{risk.Column}: {risk.Description}"</span>);
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Programmatic API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Programmatic API</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Bowtie</span>;
+
+<span class="text-zinc-500">// Sync all entity types from assembly</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">sync</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">DatabaseSynchronizer</span>(<span class="text-blue-400">connection</span>, <span class="text-yellow-400">DatabaseProvider</span>.SqlServer);
+<span class="text-purple-400">await</span> <span class="text-blue-400">sync</span>.<span class="text-green-400">SynchronizeAsync</span>(<span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Product</span>).Assembly);
+
+<span class="text-zinc-500">// Sync specific types</span>
+<span class="text-purple-400">await</span> <span class="text-blue-400">sync</span>.<span class="text-green-400">SynchronizeAsync</span>(<span class="text-purple-400">new</span>[] { <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Product</span>), <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">Category</span>) });
+
+<span class="text-zinc-500">// Generate DDL without executing</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">analyzer</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">ModelAnalyzer</span>();
+<span class="text-purple-400">var</span> <span class="text-blue-400">table</span> = <span class="text-blue-400">analyzer</span>.<span class="text-green-400">Analyze</span>&lt;<span class="text-yellow-400">Product</span>&gt;();
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">generator</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">SqlServerDdlGenerator</span>();
+<span class="text-purple-400">string</span> <span class="text-blue-400">createSql</span> = <span class="text-blue-400">generator</span>.<span class="text-green-400">GenerateCreateTable</span>(<span class="text-blue-400">table</span>);
+<span class="text-purple-400">string</span> <span class="text-blue-400">indexSql</span> = <span class="text-blue-400">generator</span>.<span class="text-green-400">GenerateIndexes</span>(<span class="text-blue-400">table</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- CI/CD Integration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CI/CD Integration</h2>
+ <h3 class="text-lg font-semibold text-white mb-3">GitHub Actions</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">- name:</span> Install Bowtie CLI
+ <span class="text-purple-400">run:</span> dotnet tool install -g Noundry.Tuxedo.Bowtie.CLI
+
+<span class="text-purple-400">- name:</span> Generate Migration Script
+ <span class="text-purple-400">run:</span> |
+ bowtie generate \
+ --assembly ./bin/Release/net8.0/MyApp.dll \
+ --provider SqlServer \
+ --output migration.sql
+
+<span class="text-purple-400">- name:</span> Apply Migration (Staging)
+ <span class="text-purple-400">if:</span> github.ref == <span class="text-orange-400">'refs/heads/develop'</span>
+ <span class="text-purple-400">run:</span> |
+ bowtie sync \
+ --assembly ./bin/Release/net8.0/MyApp.dll \
+ --connection-string <span class="text-orange-400">"${{ secrets.STAGING_DB }}"</span> \
+ --provider SqlServer</code></pre>
+ </div>
+ <h3 class="text-lg font-semibold text-white mb-3">MSBuild Integration</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">&lt;Target</span> Name=<span class="text-orange-400">"GenerateSchema"</span> AfterTargets=<span class="text-orange-400">"Build"</span>
+ Condition=<span class="text-orange-400">"'$(Configuration)' == 'Debug'"</span><span class="text-purple-400">&gt;</span>
+ <span class="text-purple-400">&lt;Exec</span> Command=<span class="text-orange-400">"bowtie generate -a $(OutputPath)$(AssemblyName).dll -p SQLite -o schema.sql"</span> <span class="text-purple-400">/&gt;</span>
+<span class="text-purple-400">&lt;/Target&gt;</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Related Packages -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Related Packages</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <a href="tuxedo.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Tuxedo</h3>
+ <p class="text-sm text-zinc-400">Core ORM with CRUD, query builder, bulk operations, and more.</p>
+ </a>
+ <a href="cufflink.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Cufflink</h3>
+ <p class="text-sm text-zinc-400">Fake data generation with Bogus for testing and database seeding.</p>
+ </a>
+ <a href="connector.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Connector</h3>
+ <p class="text-sm text-zinc-400">HTTP API client library with authentication, caching, and rate limiting.</p>
+ </a>
+ <a href="slurp.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Slurp</h3>
+ <p class="text-sm text-zinc-400">High-performance CSV-to-database ingestion tool.</p>
+ </a>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

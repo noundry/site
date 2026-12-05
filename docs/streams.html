@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Streams - Event Streaming - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Noundry.Streams</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.Streams</h1>
+ <p class="text-xl text-zinc-400 mb-6">High-performance .NET event streaming service. Ingest messages via HTTP with sub-millisecond latency, persist to SQLite with WAL mode, and relay to configured HTTP endpoints with retry logic. 50K+ messages/second throughput.</p>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Overview -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Overview</h2>
+ <p class="text-zinc-400 mb-4">
+ Noundry Streams is a high-performance event streaming service that ingests, persists, and relays messages. It uses System.Threading.Channels for lock-free queuing and Tuxedo ORM for data access. The service targets .NET 8.0, 9.0, and 10.0 (multi-target) and uses ASP.NET Core Minimal APIs.
+ </p>
+ <div class="grid md:grid-cols-3 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Ingest</h3>
+ <p class="text-sm text-zinc-400">HTTP message ingestion with sub-millisecond latency. Content-agnostic payload handling.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Persist</h3>
+ <p class="text-sm text-zinc-400">Crash-safe SQLite with WAL mode. Batch writing with configurable intervals.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Relay</h3>
+ <p class="text-sm text-zinc-400">HTTP endpoint forwarding with configurable retry logic, backoff, and dead letter queue.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Architecture -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Architecture</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">src/</span>
+<span class="text-blue-400">NoundryStreams.Core/</span> <span class="text-zinc-500"># Core library (no ASP.NET dependency)</span>
+ Configuration/ <span class="text-zinc-500"># NoundryStreamsOptions</span>
+ Database/ <span class="text-zinc-500"># Repositories (Tuxedo ORM)</span>
+ Models/ <span class="text-zinc-500"># StreamConfig, RelayConfig, Messages</span>
+ Services/ <span class="text-zinc-500"># StreamManager, BatchWriter, RelayWorker</span>
+ Telemetry/ <span class="text-zinc-500"># OpenTelemetry integration</span>
+
+<span class="text-blue-400">NoundryStreams.Service/</span> <span class="text-zinc-500"># ASP.NET Core host</span>
+ Endpoints/ <span class="text-zinc-500"># IngestEndpoints, AdminEndpoints</span>
+ Middleware/ <span class="text-zinc-500"># ApiKeyAuth, ExceptionHandling</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Core Models -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core Models</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">StreamConfig</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public sealed class</span> <span class="text-yellow-400">StreamConfig</span>
+{
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> StreamId { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// Unique identifier</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span>? DisplayName { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">bool</span> OrderingRequired { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// Sequential processing</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> RetentionHours { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">168</span>; <span class="text-zinc-500">// 7 days default</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span>? OtelEndpoint { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// OpenTelemetry OTLP/gRPC</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> ChannelCapacity { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">5000</span>; <span class="text-zinc-500">// Bounded channel (backpressure)</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> BatchIntervalMs { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">50</span>; <span class="text-zinc-500">// Max wait before batch write</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> BatchMaxSize { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">500</span>; <span class="text-zinc-500">// Max messages per transaction</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> RelayWorkerCount { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">4</span>; <span class="text-zinc-500">// Parallel workers</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">bool</span> Enabled { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">true</span>;
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">RelayConfig</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public sealed class</span> <span class="text-yellow-400">RelayConfig</span>
+{
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> StreamId { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; }
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> EndpointUrl { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// HTTP/HTTPS destination</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span> HttpMethod { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">"POST"</span>;
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">string</span>? Headers { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// JSON: {"Authorization": "Bearer x"}</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> TimeoutMs { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">5000</span>;
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> RetryAttempts { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">3</span>;
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">int</span> RetryBackoffMs { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } = <span class="text-orange-400">1000</span>; <span class="text-zinc-500">// Base: attempt * backoff</span>
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">IncomingMessage</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public sealed record</span> <span class="text-yellow-400">IncomingMessage</span>
+{
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> StreamId { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; }
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">string</span> ContentType { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// MIME type from HTTP header</span>
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">byte</span>[] Payload { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// Raw bytes (content-agnostic)</span>
+ <span class="text-purple-400">public required</span> <span class="text-yellow-400">long</span> ReceivedAt { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// Unix timestamp ms</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">bool</span> OrderingRequired { <span class="text-purple-400">get</span>; <span class="text-purple-400">init</span>; } <span class="text-zinc-500">// Per-message ordering override</span>
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- HTTP API Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">HTTP API Reference</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Ingestion Endpoints</h3>
+ <div class="space-y-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4 border-l-4 border-teal-500">
+ <div class="flex items-center gap-2 mb-2">
+ <span class="bg-teal-500/10 text-teal-800 text-xs font-bold px-2 py-1 rounded">POST</span>
+ <code class="text-sm font-mono text-white">/streams/{streamId}/ingest</code>
+ </div>
+ <p class="text-sm text-zinc-400 mb-2">Primary message ingestion endpoint. Accepts raw bytes with any content type.</p>
+ <div class="text-xs text-zinc-500">
+ <span class="font-semibold">Success:</span> 202 Accepted |
+ <span class="font-semibold">Errors:</span> 404 (stream not found), 400 (disabled), 503 (backpressure)
+ </div>
+ </div>
+ <div class="bg-zinc-950 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># Example ingestion request</span>
+<span class="text-purple-400">$</span> curl -X POST http://localhost:5000/streams/webhook-events/ingest \
+ -H <span class="text-orange-400">"Content-Type: application/json"</span> \
+ -H <span class="text-orange-400">"X-API-Key: your-api-key"</span> \
+ -d <span class="text-orange-400">'{"event": "user.signup", "userId": 12345}'</span></code></pre>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 border-l-4 border-cyan-500">
+ <div class="flex items-center gap-2 mb-2">
+ <span class="bg-cyan-500/10 text-cyan-800 text-xs font-bold px-2 py-1 rounded">POST</span>
+ <code class="text-sm font-mono text-white">/ingest</code>
+ </div>
+ <p class="text-sm text-zinc-400">Alternative endpoint with header/query-based stream selection. Priority: <code class="text-xs bg-white/[0.05] px-1 rounded">X-Stream-Id</code> header > <code class="text-xs bg-white/[0.05] px-1 rounded">stream</code> query parameter.</p>
+ </div>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Admin Endpoints</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead>
+ <tr class="border-b border-white/10">
+ <th class="text-left py-3 px-4 font-semibold text-white">Method</th>
+ <th class="text-left py-3 px-4 font-semibold text-white">Endpoint</th>
+ <th class="text-left py-3 px-4 font-semibold text-white">Description</th>
+ </tr>
+ </thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-1.5 py-0.5 rounded">POST</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams</td>
+ <td class="py-2 px-4">Create a new stream</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-indigo-500/10 text-blue-800 text-xs font-bold px-1.5 py-0.5 rounded">GET</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams</td>
+ <td class="py-2 px-4">List all active streams</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-indigo-500/10 text-blue-800 text-xs font-bold px-1.5 py-0.5 rounded">GET</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}</td>
+ <td class="py-2 px-4">Get stream details</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-1.5 py-0.5 rounded">POST</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}/relays</td>
+ <td class="py-2 px-4">Add relay configuration</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-indigo-500/10 text-blue-800 text-xs font-bold px-1.5 py-0.5 rounded">GET</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}/metrics</td>
+ <td class="py-2 px-4">Get real-time stream metrics</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-amber-500/10 text-yellow-800 text-xs font-bold px-1.5 py-0.5 rounded">PUT</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}/enable</td>
+ <td class="py-2 px-4">Enable a stream</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-amber-500/10 text-yellow-800 text-xs font-bold px-1.5 py-0.5 rounded">PUT</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}/disable</td>
+ <td class="py-2 px-4">Disable a stream</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-1.5 py-0.5 rounded">POST</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}/cleanup</td>
+ <td class="py-2 px-4">Trigger immediate cleanup of expired messages</td>
+ </tr>
+ <tr class="border-b border-white/5">
+ <td class="py-2 px-4"><span class="bg-indigo-500/10 text-blue-800 text-xs font-bold px-1.5 py-0.5 rounded">GET</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/admin/streams/{streamId}/stats</td>
+ <td class="py-2 px-4">Get stream statistics</td>
+ </tr>
+ <tr>
+ <td class="py-2 px-4"><span class="bg-indigo-500/10 text-blue-800 text-xs font-bold px-1.5 py-0.5 rounded">GET</span></td>
+ <td class="py-2 px-4 font-mono text-xs">/metrics</td>
+ <td class="py-2 px-4">Prometheus-compatible metrics for all streams</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Create Stream Example</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">$</span> curl -X POST http://localhost:5000/admin/streams \
+ -H <span class="text-orange-400">"Content-Type: application/json"</span> \
+ -d <span class="text-orange-400">'{
+ "streamId": "webhook-events",
+ "displayName": "Webhook Events",
+ "retentionHours": 168,
+ "channelCapacity": 10000,
+ "batchMaxSize": 500,
+ "relayWorkerCount": 4
+ }'</span>
+
+<span class="text-zinc-500"># Response: 201 Created</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Add Relay Endpoint</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">$</span> curl -X POST http://localhost:5000/admin/streams/webhook-events/relays \
+ -H <span class="text-orange-400">"Content-Type: application/json"</span> \
+ -d <span class="text-orange-400">'{
+ "endpointUrl": "https://api.example.com/webhooks",
+ "httpMethod": "POST",
+ "headers": {"Authorization": "Bearer token123"},
+ "timeoutMs": 5000,
+ "retryAttempts": 3,
+ "retryBackoffMs": 1000
+ }'</span>
+
+<span class="text-zinc-500"># Response: 201 Created {"configId": 1}</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Configuration</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// appsettings.json</span>
+{
+ <span class="text-green-400">"NoundryStreams"</span>: {
+ <span class="text-green-400">"DataPath"</span>: <span class="text-orange-400">"./data/noundry-streams.db"</span>,
+ <span class="text-green-400">"ApiKey"</span>: <span class="text-orange-400">null</span>,
+ <span class="text-green-400">"Defaults"</span>: {
+ <span class="text-green-400">"ChannelCapacity"</span>: <span class="text-orange-400">10000</span>,
+ <span class="text-green-400">"BatchIntervalMs"</span>: <span class="text-orange-400">50</span>,
+ <span class="text-green-400">"BatchMaxSize"</span>: <span class="text-orange-400">500</span>,
+ <span class="text-green-400">"RetentionHours"</span>: <span class="text-orange-400">168</span>,
+ <span class="text-green-400">"RelayWorkerCount"</span>: <span class="text-orange-400">4</span>
+ },
+ <span class="text-green-400">"Sqlite"</span>: {
+ <span class="text-green-400">"CacheSizeMB"</span>: <span class="text-orange-400">256</span>,
+ <span class="text-green-400">"MmapSizeMB"</span>: <span class="text-orange-400">1024</span>,
+ <span class="text-green-400">"WalAutocheckpoint"</span>: <span class="text-orange-400">1000</span>
+ }
+ },
+ <span class="text-green-400">"Kestrel"</span>: {
+ <span class="text-green-400">"Limits"</span>: {
+ <span class="text-green-400">"MaxConcurrentConnections"</span>: <span class="text-orange-400">100000</span>,
+ <span class="text-green-400">"MaxRequestBodySize"</span>: <span class="text-orange-400">10485760</span>
+ }
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Key Components -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Components</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">StreamManager</h3>
+ <p class="text-sm text-zinc-400">Orchestrates stream lifecycle. Creates bounded channels, starts BatchWriter and RelayWorker instances per stream. Thread-safe via ConcurrentDictionary.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">BatchWriter</h3>
+ <p class="text-sm text-zinc-400">Reads from channel, batches messages, writes to SQLite in transactions. Collects until BatchMaxSize OR BatchIntervalMs timeout.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">RelayWorker</h3>
+ <p class="text-sm text-zinc-400">Picks up persisted messages and forwards to configured HTTP endpoints. Supports parallel or sequential relay with retry and dead letter queue.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">RetentionWorker</h3>
+ <p class="text-sm text-zinc-400">Background service that runs hourly to delete expired processed messages based on stream retention policy.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">SequenceGenerator</h3>
+ <p class="text-sm text-zinc-400">Thread-safe monotonic per-stream sequence number generator. Supports atomic batch reservation for high throughput.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">StreamTelemetry</h3>
+ <p class="text-sm text-zinc-400">OpenTelemetry integration for distributed tracing via OTLP/gRPC. Tracks batch writes and relay operations with stream.id tags.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Message Flow -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Message Flow</h2>
+ <div class="bg-indigo-500/10 border border-blue-200 rounded-lg p-6">
+ <div class="space-y-3 text-sm text-blue-800">
+ <div class="flex items-start gap-3">
+ <span class="bg-blue-200 text-blue-900 font-bold rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 text-xs">1</span>
+ <span>HTTP request arrives at <code class="bg-indigo-500/10 px-1 rounded text-xs">/streams/{id}/ingest</code> -- message written to bounded Channel</span>
+ </div>
+ <div class="flex items-start gap-3">
+ <span class="bg-blue-200 text-blue-900 font-bold rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 text-xs">2</span>
+ <span>BatchWriter reads from channel, collects messages until batch is full or timeout elapses</span>
+ </div>
+ <div class="flex items-start gap-3">
+ <span class="bg-blue-200 text-blue-900 font-bold rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 text-xs">3</span>
+ <span>Batch INSERT into SQLite with RETURNING clause, sequence numbers assigned atomically</span>
+ </div>
+ <div class="flex items-start gap-3">
+ <span class="bg-blue-200 text-blue-900 font-bold rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 text-xs">4</span>
+ <span>Persisted messages forwarded to relay Channel for HTTP delivery</span>
+ </div>
+ <div class="flex items-start gap-3">
+ <span class="bg-blue-200 text-blue-900 font-bold rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 text-xs">5</span>
+ <span>RelayWorkers (N parallel) send to configured endpoints with retry logic (attempt * backoff)</span>
+ </div>
+ <div class="flex items-start gap-3">
+ <span class="bg-blue-200 text-blue-900 font-bold rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 text-xs">6</span>
+ <span>Failed messages after all retries are written to the dead letter queue for later inspection</span>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Performance -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Performance</h2>
+ <div class="grid md:grid-cols-3 gap-4 mb-4">
+ <div class="bg-teal-500/10 rounded-lg p-4 text-center">
+ <div class="text-2xl font-bold text-teal-400">50K+</div>
+ <div class="text-sm text-zinc-500">Messages/second</div>
+ </div>
+ <div class="bg-teal-500/10 rounded-lg p-4 text-center">
+ <div class="text-2xl font-bold text-teal-400">&lt;1ms</div>
+ <div class="text-sm text-zinc-500">Ingestion latency</div>
+ </div>
+ <div class="bg-teal-500/10 rounded-lg p-4 text-center">
+ <div class="text-2xl font-bold text-teal-400">WAL</div>
+ <div class="text-sm text-zinc-500">Crash-safe persistence</div>
+ </div>
+ </div>
+ <p class="text-sm text-zinc-400 mb-4">Powered by System.Threading.Channels for lock-free queuing, SQLite WAL mode for concurrent reads/writes, and configurable batch sizes for throughput optimization.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">SQLite Performance Tuning</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">-- Applied at database initialization</span>
+<span class="text-purple-400">PRAGMA</span> journal_mode = WAL; <span class="text-zinc-500">-- Write-ahead logging</span>
+<span class="text-purple-400">PRAGMA</span> synchronous = NORMAL; <span class="text-zinc-500">-- Balanced durability/performance</span>
+<span class="text-purple-400">PRAGMA</span> cache_size = -262144; <span class="text-zinc-500">-- 256MB cache</span>
+<span class="text-purple-400">PRAGMA</span> temp_store = MEMORY; <span class="text-zinc-500">-- In-memory temp tables</span>
+<span class="text-purple-400">PRAGMA</span> mmap_size = 1073741824; <span class="text-zinc-500">-- 1GB memory-mapped I/O</span>
+<span class="text-purple-400">PRAGMA</span> page_size = 8192; <span class="text-zinc-500">-- Larger pages for throughput</span>
+<span class="text-purple-400">PRAGMA</span> wal_autocheckpoint = 1000; <span class="text-zinc-500">-- Checkpoint every 1000 pages</span>
+<span class="text-purple-400">PRAGMA</span> busy_timeout = 5000; <span class="text-zinc-500">-- 5s wait on lock contention</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Metrics -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Stream Metrics</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">public sealed class</span> <span class="text-yellow-400">StreamMetrics</span>
+{
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">long</span> TotalMessagesReceived { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Lifetime ingested</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">long</span> TotalMessagesRelayed { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Lifetime successful relays</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">long</span> TotalMessagesFailed { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// Lifetime failed relays</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">double</span> AvgIngestLatencyMs { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">double</span> AvgRelayLatencyMs { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">double</span> ChannelUtilization { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } <span class="text-zinc-500">// 0.0 - 1.0</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">long</span> DiskUsageBytes { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+ <p class="text-sm text-zinc-400">Prometheus-compatible metrics are also available at the <code class="text-xs bg-white/[0.05] px-1 rounded">GET /metrics</code> endpoint for integration with Grafana and other monitoring tools.</p>
+ </div>
+
+ <!-- Health Endpoints -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Health Checks</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code class="text-xs">GET /health</code></h3>
+ <p class="text-sm text-zinc-400">Basic health check returning status, timestamp, and version.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code class="text-xs">GET /health/ready</code></h3>
+ <p class="text-sm text-zinc-400">Readiness probe. Returns 200 if database is accessible, 503 otherwise.</p>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="tuxedo.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">Tuxedo</h3>
+ <p class="text-sm text-zinc-400">ORM used for Streams data access</p>
+ </a>
+ <a href="connector.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">Connector</h3>
+ <p class="text-sm text-zinc-400">Multi-database connection management</p>
+ </a>
+ <a href="slurp.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">Slurp</h3>
+ <p class="text-sm text-zinc-400">Data import/export between sources</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

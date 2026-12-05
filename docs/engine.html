@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry Engine CLI Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Engine</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry Engine CLI</h1>
+ <p class="text-xl text-zinc-400 mb-6">Docker-first deployment platform for .NET developers. Deploy applications as lightweight Docker containers (~50MB) to any Linux VPS. Local to live URL in 2-3 minutes.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install</span><br>
+ <span class="text-emerald-400">$ dotnet tool install --global Noundry.Engine.Cli</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <p class="text-zinc-400 mb-4">Get a .NET app deployed to a Linux VPS with three commands.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># 1. Initialize server (installs Docker, Nginx, Certbot, UFW)</span>
+<span class="text-emerald-400">$ ndng init</span>
+
+<span class="text-zinc-500"># 2. Add a domain (configures Nginx, SSL, DNS)</span>
+<span class="text-emerald-400">$ ndng add myapp.com --port 5000 --ssl</span>
+
+<span class="text-zinc-500"># 3. Deploy your application</span>
+<span class="text-emerald-400">$ ndng deploy myapp.com</span></code></pre></div>
+
+ <p class="text-zinc-400">Or use a test domain for instant deployment without DNS configuration:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-emerald-400">$ ndng add myapp --test --port 5000</span>
+<span class="text-zinc-500"># Result: https://myapp.noundry.app</span></code></pre></div>
+ </div>
+
+ <!-- Core Features -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Core Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Docker-First Deployment</h3>
+ <p class="text-sm text-zinc-400">Chiseled .NET images produce ~50MB containers. All services (PostgreSQL, Redis, RabbitMQ) run as Docker containers.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Automatic SSL</h3>
+ <p class="text-sm text-zinc-400">Let's Encrypt certificates for custom domains, Cloudflare SSL for *.noundry.app test domains.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Database Containers</h3>
+ <p class="text-sm text-zinc-400">Start PostgreSQL, MySQL, or SQL Server as Docker containers with auto-generated passwords and persistent volumes.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Infrastructure Stacks</h3>
+ <p class="text-sm text-zinc-400">Deploy predefined stacks (app + database + cache) with a single <code>ndng stack create</code> command.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Commands Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Commands Reference</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">ndng init</h3>
+ <p class="text-zinc-400 mb-3">Prepare a fresh Linux server for Docker deployments. Installs Docker Engine, Docker Compose, Nginx, Certbot, and configures UFW firewall.</p>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Option</th>
+ <th class="text-left py-2 pr-4 font-semibold">Default</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--host</code></td><td class="py-2 pr-4">-</td><td class="py-2">Server IP or hostname</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--port</code></td><td class="py-2 pr-4"><code>22</code></td><td class="py-2">SSH port</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--username</code></td><td class="py-2 pr-4"><code>root</code></td><td class="py-2">SSH username</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--key</code></td><td class="py-2 pr-4">-</td><td class="py-2">Path to SSH private key</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--passphrase</code></td><td class="py-2 pr-4">-</td><td class="py-2">SSH private key passphrase</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--email</code></td><td class="py-2 pr-4">-</td><td class="py-2">Email for Let's Encrypt</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--engine-api-key</code></td><td class="py-2 pr-4"><code>""</code></td><td class="py-2">API key for *.noundry.app domains</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--non-interactive</code></td><td class="py-2 pr-4"><code>false</code></td><td class="py-2">Skip prompts for CI/CD usage</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--from-spinup</code></td><td class="py-2 pr-4">-</td><td class="py-2">Import server from Spinup workspace</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6"><pre><code><span class="text-zinc-500"># Interactive mode (prompts for all values)</span>
+<span class="text-emerald-400">$ ndng init</span>
+
+<span class="text-zinc-500"># Non-interactive mode for automation</span>
+<span class="text-emerald-400">$ ndng init \
+ --host 192.168.1.100 \
+ --username root \
+ --key ~/.ssh/id_rsa \
+ --email admin@example.com \
+ --engine-api-key sk_abc123xyz \
+ --non-interactive</span></code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">ndng add &lt;domain&gt;</h3>
+ <p class="text-zinc-400 mb-3">Configure Nginx reverse proxy, SSL certificate, and optionally create a DNS record for a .NET application.</p>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Option</th>
+ <th class="text-left py-2 pr-4 font-semibold">Default</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--port</code></td><td class="py-2 pr-4"><code>5000</code></td><td class="py-2">Application port</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--ssl</code></td><td class="py-2 pr-4"><code>true</code></td><td class="py-2">Enable SSL certificate</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--test</code></td><td class="py-2 pr-4"><code>false</code></td><td class="py-2">Use *.noundry.app test domain</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--type</code></td><td class="py-2 pr-4"><code>webapp</code></td><td class="py-2">Application type: webapp or api</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--email</code></td><td class="py-2 pr-4"><code>""</code></td><td class="py-2">Email for SSL certificates</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6"><pre><code><span class="text-zinc-500"># Production domain (configure DNS manually)</span>
+<span class="text-emerald-400">$ ndng add myapp.com --port 5000 --ssl --email admin@example.com</span>
+
+<span class="text-zinc-500"># Test domain (automatic DNS via Noundry Engine API)</span>
+<span class="text-emerald-400">$ ndng add myapp --test --port 5000</span>
+
+<span class="text-zinc-500"># API deployment (different Nginx config)</span>
+<span class="text-emerald-400">$ ndng add api.myapp.com --type api --port 5001 --ssl</span></code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">ndng database</h3>
+ <p class="text-zinc-400 mb-3">Start database engines as Docker containers with persistent volumes and auto-generated credentials.</p>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Option</th>
+ <th class="text-left py-2 pr-4 font-semibold">Default</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--type</code></td><td class="py-2 pr-4">-</td><td class="py-2">postgres, mysql, or sqlserver</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--name</code></td><td class="py-2 pr-4"><code>app_db</code></td><td class="py-2">Database name</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--user</code></td><td class="py-2 pr-4"><code>app_user</code></td><td class="py-2">Database username</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--password</code></td><td class="py-2 pr-4">(generated)</td><td class="py-2">Database password</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>--port</code></td><td class="py-2 pr-4">(default)</td><td class="py-2">Database port override</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6"><pre><code><span class="text-zinc-500"># PostgreSQL with auto-generated password</span>
+<span class="text-emerald-400">$ ndng database --type postgres --name myapp_db --user myapp_user</span>
+
+<span class="text-zinc-500"># MySQL with custom password</span>
+<span class="text-emerald-400">$ ndng database --type mysql --name myapp_db --password SecurePass123!</span>
+
+<span class="text-zinc-500"># SQL Server</span>
+<span class="text-emerald-400">$ ndng database --type sqlserver --password StrongPassword123!</span></code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Additional Commands</h3>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Command</th>
+ <th class="text-left py-2 font-semibold">Description</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng deploy &lt;domain&gt;</code></td><td class="py-2">Build Docker image and deploy to server via SSH</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng rollback &lt;domain&gt;</code></td><td class="py-2">Rollback to a previous deployment</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng remove &lt;domain&gt;</code></td><td class="py-2">Remove an application (keeps the server)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng up &lt;name&gt;</code></td><td class="py-2">One-command deployment: create VM + init + deploy</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng down &lt;name&gt;</code></td><td class="py-2">Teardown infrastructure and cleanup</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng cache</code></td><td class="py-2">Start Redis Docker container</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng queue</code></td><td class="py-2">Start RabbitMQ Docker container</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng list</code></td><td class="py-2">Show deployed applications and server status</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng log [container]</code></td><td class="py-2">Real-time log tailing for deployed apps</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng config</code></td><td class="py-2">View or modify configuration settings</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng env sync &lt;domain&gt;</code></td><td class="py-2">Sync environment variables to container</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng stack</code></td><td class="py-2">Deploy predefined infrastructure stacks</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng sync</code></td><td class="py-2">Sync server and app records to dashboard</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4"><code>ndng exec &lt;command&gt;</code></td><td class="py-2">Execute a command on the remote server</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Server Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Server Configuration</h2>
+ <p class="text-zinc-400 mb-4">Engine stores configuration in <code>~/.ndng/config.json</code>, tracking server connection details, deployed applications, and installed components.</p>
+
+ <div class="bg-white/[0.03] rounded-lg p-4 mb-4">
+ <h3 class="font-semibold text-white mb-2">What init installs</h3>
+ <ul class="text-sm text-zinc-400 space-y-1">
+ <li><strong>Docker Engine</strong> - From official Docker repository</li>
+ <li><strong>Docker Compose</strong> - Plugin for multi-container apps</li>
+ <li><strong>Nginx</strong> - Reverse proxy for all deployed apps</li>
+ <li><strong>Certbot</strong> - Let's Encrypt SSL certificates</li>
+ <li><strong>UFW Firewall</strong> - Allows SSH, HTTP, HTTPS only</li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Nginx Configuration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Nginx Configuration</h2>
+ <p class="text-zinc-400 mb-4">Engine automatically generates optimized Nginx reverse proxy configs based on domain type and application type.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Test Domain (Cloudflare SSL Termination)</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">server</span> {
+ <span class="text-blue-400">listen</span> <span class="text-orange-400">80</span>;
+ <span class="text-blue-400">server_name</span> myapp.noundry.app;
+
+ <span class="text-purple-400">location</span> / {
+ <span class="text-blue-400">proxy_pass</span> http://localhost:<span class="text-orange-400">5000</span>;
+ <span class="text-blue-400">proxy_http_version</span> <span class="text-orange-400">1.1</span>;
+ <span class="text-blue-400">proxy_set_header</span> Host $host;
+ <span class="text-blue-400">proxy_set_header</span> X-Forwarded-For $proxy_add_x_forwarded_for;
+ <span class="text-blue-400">proxy_set_header</span> X-Forwarded-Proto https;
+ <span class="text-blue-400">proxy_set_header</span> Upgrade $http_upgrade;
+ <span class="text-blue-400">proxy_set_header</span> Connection $connection_upgrade;
+ }
+}</code></pre></div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Custom Domain (Let's Encrypt SSL)</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-purple-400">server</span> {
+ <span class="text-blue-400">listen</span> <span class="text-orange-400">443</span> ssl http2;
+ <span class="text-blue-400">server_name</span> myapp.com;
+
+ <span class="text-blue-400">ssl_certificate</span> /etc/letsencrypt/live/myapp.com/fullchain.pem;
+ <span class="text-blue-400">ssl_certificate_key</span> /etc/letsencrypt/live/myapp.com/privkey.pem;
+ <span class="text-blue-400">ssl_protocols</span> TLSv1.2 TLSv1.3;
+
+ <span class="text-purple-400">location</span> / {
+ <span class="text-blue-400">proxy_pass</span> http://localhost:<span class="text-orange-400">5000</span>;
+ <span class="text-zinc-500">/* ... proxy headers ... */</span>
+ }
+}</code></pre></div>
+ </div>
+
+ <!-- Docker Container Reference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Docker Container Reference</h2>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10">
+ <th class="text-left py-2 pr-4 font-semibold">Service</th>
+ <th class="text-left py-2 pr-4 font-semibold">Image</th>
+ <th class="text-left py-2 pr-4 font-semibold">Default Port</th>
+ <th class="text-left py-2 font-semibold">Volume</th>
+ </tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">PostgreSQL</td><td class="py-2 pr-4"><code>postgres:16-alpine</code></td><td class="py-2 pr-4">5432</td><td class="py-2">postgres_data_{name}</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">MySQL</td><td class="py-2 pr-4"><code>mysql:8</code></td><td class="py-2 pr-4">3306</td><td class="py-2">mysql_data_{name}</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">SQL Server</td><td class="py-2 pr-4"><code>mcr.microsoft.com/mssql/server:2022-latest</code></td><td class="py-2 pr-4">1433</td><td class="py-2">mssql_data_{name}</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Redis</td><td class="py-2 pr-4"><code>redis:7-alpine</code></td><td class="py-2 pr-4">6379</td><td class="py-2">redis_data</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">RabbitMQ</td><td class="py-2 pr-4"><code>rabbitmq:3-management-alpine</code></td><td class="py-2 pr-4">5672/15672</td><td class="py-2">rabbitmq_data</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p class="text-sm text-zinc-500">Database containers use Docker network isolation (not exposed to the host network). Application containers connect via Docker networking. All containers use <code>--restart unless-stopped</code> for persistence across reboots.</p>
+ </div>
+
+ <!-- Deployment Workflow -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Deployment Workflow</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4"><pre><code><span class="text-zinc-500"># Full deployment workflow</span>
+
+<span class="text-zinc-500"># 1. Initialize the server</span>
+<span class="text-emerald-400">$ ndng init --host 203.0.113.10 --key ~/.ssh/id_rsa --email dev@company.com</span>
+
+<span class="text-zinc-500"># 2. Set up PostgreSQL</span>
+<span class="text-emerald-400">$ ndng database --type postgres --name myapp_db --user myapp_user</span>
+
+<span class="text-zinc-500"># 3. Set up Redis cache</span>
+<span class="text-emerald-400">$ ndng cache</span>
+
+<span class="text-zinc-500"># 4. Add the domain</span>
+<span class="text-emerald-400">$ ndng add myapp.com --port 5000 --ssl --email dev@company.com</span>
+
+<span class="text-zinc-500"># 5. Deploy the application</span>
+<span class="text-emerald-400">$ ndng deploy myapp.com</span>
+
+<span class="text-zinc-500"># 6. Check status</span>
+<span class="text-emerald-400">$ ndng list</span>
+
+<span class="text-zinc-500"># 7. View logs</span>
+<span class="text-emerald-400">$ ndng log</span></code></pre></div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="spinup.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.Spinup</h3>
+ <p class="text-sm text-zinc-400">Provision cloud VMs before deploying with Engine.</p>
+ </a>
+ <a href="dotenvx.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.DotEnvX</h3>
+ <p class="text-sm text-zinc-400">Manage environment variables for deployed applications.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

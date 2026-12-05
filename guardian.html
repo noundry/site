@@ -1,751 +1,752 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: false, activeCategory: 'overview' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" :class="{ 'dark': darkMode }">
+<html lang="en" x-data="{ activeCategory: 'overview' }" class="dark">
 <head>
-    <title>Guardian - Defensive Programming Library for .NET</title>
-    <%= head %>
+ <title>Guardian - Defensive Programming Library for .NET</title>
+ <%= head %>
 </head>
-<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
-    <%= header %>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
 
-    <!-- Hero Section -->
-    <section class="pt-20 pb-16 bg-gradient-to-br from-accent-50 via-green-50 to-teal-50 dark:from-gray-900 dark:via-gray-800 dark:to-green-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <div class="inline-flex items-center justify-center w-24 h-24 bg-accent-100 dark:bg-accent-900 rounded-full mb-8">
-                    <svg class="w-12 h-12 text-accent-600 dark:text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
-                </div>
-                <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-                    Guardian
-                </h1>
-                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed max-w-4xl mx-auto">
-                    Lightweight, high-performance library providing guard clauses for validating method parameters and ensuring defensive programming practices in .NET applications.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#quickstart" class="bg-accent-600 hover:bg-accent-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
-                        Quick Start
-                    </a>
-                    <a href="#examples" class="border-2 border-accent-600 text-accent-600 dark:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-900/20 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
-                        View Examples
-                    </a>
-                </div>
-                
-                <!-- Stats -->
-                <div class="mt-16 grid md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-accent-600 dark:text-accent-400">109</div>
-                        <div class="text-gray-600 dark:text-gray-400 text-sm">Unit Tests</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-accent-600 dark:text-accent-400">90%+</div>
-                        <div class="text-gray-600 dark:text-gray-400 text-sm">Code Coverage</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-accent-600 dark:text-accent-400">Zero</div>
-                        <div class="text-gray-600 dark:text-gray-400 text-sm">Dependencies</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-accent-600 dark:text-accent-400">25+</div>
-                        <div class="text-gray-600 dark:text-gray-400 text-sm">Guard Methods</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Hero Section -->
+ <section class="pt-20 pb-16 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <div class="inline-flex items-center justify-center w-24 h-24 bg-accent-100 rounded-full mb-8">
+ <svg class="w-12 h-12 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+ </svg>
+ </div>
+ <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+ Guardian
+ </h1>
+ <p class="text-xl text-zinc-400 mb-8 leading-relaxed max-w-4xl mx-auto">
+ Lightweight, high-performance library providing guard clauses for validating method parameters and ensuring defensive programming practices in .NET applications.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="#quickstart" class="bg-accent-600 hover:bg-accent-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+ Quick Start
+ </a>
+ <a href="#examples" class="border-2 border-accent-600 text-emerald-400 hover:bg-accent-50 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+ View Examples
+ </a>
+ </div>
+ 
+ <!-- Stats -->
+ <div class="mt-16 grid md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+ <div class="text-center">
+ <div class="text-3xl font-bold text-emerald-400">109</div>
+ <div class="text-zinc-500 text-sm">Unit Tests</div>
+ </div>
+ <div class="text-center">
+ <div class="text-3xl font-bold text-emerald-400">90%+</div>
+ <div class="text-zinc-500 text-sm">Code Coverage</div>
+ </div>
+ <div class="text-center">
+ <div class="text-3xl font-bold text-emerald-400">Zero</div>
+ <div class="text-zinc-500 text-sm">Dependencies</div>
+ </div>
+ <div class="text-center">
+ <div class="text-3xl font-bold text-emerald-400">25+</div>
+ <div class="text-zinc-500 text-sm">Guard Methods</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Features Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Why Choose Guardian?</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Built specifically for defensive programming with performance and developer experience in mind.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-3 gap-8">
-                <div class="text-center p-8 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                    <div class="w-16 h-16 bg-accent-100 dark:bg-accent-900 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-accent-600 dark:text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Performance Optimized</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Minimal overhead with inline methods and zero allocations for successful validations. Built for production workloads.</p>
-                </div>
-                
-                <div class="text-center p-8 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Type Safe</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Full support for generics and nullable reference types with compile-time safety and IntelliSense support.</p>
-                </div>
-                
-                <div class="text-center p-8 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14-7l2 2-2 2M5 13l-2-2 2-2"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Modern C# Features</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Uses CallerArgumentExpression for automatic parameter name capture and supports the latest .NET versions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Features Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Why Choose Guardian?</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Built specifically for defensive programming with performance and developer experience in mind.
+ </p>
+ </div>
+ 
+ <div class="grid lg:grid-cols-3 gap-8">
+ <div class="text-center p-8 bg-white/[0.03] rounded-xl">
+ <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Performance Optimized</h3>
+ <p class="text-zinc-400">Minimal overhead with inline methods and zero allocations for successful validations. Built for production workloads.</p>
+ </div>
+ 
+ <div class="text-center p-8 bg-white/[0.03] rounded-xl">
+ <div class="w-16 h-16 bg-indigo-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Type Safe</h3>
+ <p class="text-zinc-400">Full support for generics and nullable reference types with compile-time safety and IntelliSense support.</p>
+ </div>
+ 
+ <div class="text-center p-8 bg-white/[0.03] rounded-xl">
+ <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+ <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14-7l2 2-2 2M5 13l-2-2 2-2"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-4">Modern C# Features</h3>
+ <p class="text-zinc-400">Uses CallerArgumentExpression for automatic parameter name capture and supports the latest .NET versions.</p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Quick Start Section -->
-    <section id="quickstart" class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Get Started in 2 Minutes</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Install Guardian and start writing defensive code immediately.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">1. Installation</h3>
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-4 font-mono text-sm">
-                            <div class="text-accent-500">$ dotnet add package Noundry.Guardian</div>
-                        </div>
-                        <p class="text-gray-600 dark:text-gray-300 text-sm mt-3">Or via Package Manager Console:</p>
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-4 font-mono text-sm mt-2">
-                            <div class="text-accent-500">Install-Package Noundry.Guardian</div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">2. Add Using Statement</h3>
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-4 font-mono text-sm">
-                            <div><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Guardian</span>;</div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">3. Start Using Guards</h3>
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-4 font-mono text-sm">
-                            <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">user</span>);</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-gray-900 dark:bg-gray-800 rounded-xl p-6 shadow-2xl">
-                    <div class="flex items-center mb-4">
-                        <div class="flex space-x-2">
-                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
-                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-                        </div>
-                        <div class="ml-4 text-gray-400 text-sm font-mono">Product.cs</div>
-                    </div>
-                    <div class="font-mono text-sm text-gray-300 overflow-x-auto">
-                        <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Guardian</span>;
+ <!-- Quick Start Section -->
+ <section id="quickstart" class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Get Started in 2 Minutes</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Install Guardian and start writing defensive code immediately.
+ </p>
+ </div>
+ 
+ <div class="grid lg:grid-cols-2 gap-12 items-center">
+ <div class="space-y-6">
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <h3 class="text-xl font-semibold text-white mb-4">1. Installation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <div class="text-accent-500">$ dotnet add package Noundry.Guardian</div>
+ </div>
+ <p class="text-zinc-400 text-sm mt-3">Or via Package Manager Console:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm mt-2">
+ <div class="text-accent-500">Install-Package Noundry.Guardian</div>
+ </div>
+ </div>
+ 
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <h3 class="text-xl font-semibold text-white mb-4">2. Add Using Statement</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <div><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Guardian</span>;</div>
+ </div>
+ </div>
+ 
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <h3 class="text-xl font-semibold text-white mb-4">3. Start Using Guards</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">user</span>);</div>
+ </div>
+ </div>
+ </div>
+ 
+ <div class="bg-zinc-900 rounded-xl p-6 shadow-2xl">
+ <div class="flex items-center mb-4">
+ <div class="flex space-x-2">
+ <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+ <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+ <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+ </div>
+ <div class="ml-4 text-zinc-500 text-sm font-mono">Product.cs</div>
+ </div>
+ <div class="font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Guardian</span>;
 
 <span class="text-purple-400">public</span> <span class="text-purple-400">class</span> <span class="text-yellow-400">Product</span>
 {
-    <span class="text-purple-400">public</span> <span class="text-purple-400">string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; }
-    <span class="text-purple-400">public</span> <span class="text-purple-400">decimal</span> <span class="text-blue-400">Price</span> { <span class="text-purple-400">get</span>; }
-    <span class="text-purple-400">public</span> <span class="text-purple-400">int</span> <span class="text-blue-400">StockQuantity</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-purple-400">string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-purple-400">decimal</span> <span class="text-blue-400">Price</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-purple-400">int</span> <span class="text-blue-400">StockQuantity</span> { <span class="text-purple-400">get</span>; }
 
-    <span class="text-purple-400">public</span> <span class="text-green-400">Product</span>(<span class="text-purple-400">string</span> <span class="text-blue-400">name</span>, <span class="text-purple-400">decimal</span> <span class="text-blue-400">price</span>, <span class="text-purple-400">int</span> <span class="text-blue-400">stockQuantity</span>)
-    {
-        <span class="text-blue-400">Name</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NullOrWhiteSpace</span>(<span class="text-blue-400">name</span>);
-        <span class="text-blue-400">Price</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">price</span>);
-        <span class="text-blue-400">StockQuantity</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Negative</span>(<span class="text-blue-400">stockQuantity</span>);
-    }
+ <span class="text-purple-400">public</span> <span class="text-green-400">Product</span>(<span class="text-purple-400">string</span> <span class="text-blue-400">name</span>, <span class="text-purple-400">decimal</span> <span class="text-blue-400">price</span>, <span class="text-purple-400">int</span> <span class="text-blue-400">stockQuantity</span>)
+ {
+ <span class="text-blue-400">Name</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NullOrWhiteSpace</span>(<span class="text-blue-400">name</span>);
+ <span class="text-blue-400">Price</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">price</span>);
+ <span class="text-blue-400">StockQuantity</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Negative</span>(<span class="text-blue-400">stockQuantity</span>);
+ }
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Guard Clauses Reference -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Available Guard Clauses</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Comprehensive validation methods for all common scenarios and edge cases.
-                </p>
-            </div>
-            
-            <!-- Category Tabs -->
-            <div class="flex justify-center mb-12">
-                <div class="bg-gray-100 dark:bg-gray-800 rounded-lg p-1 flex flex-wrap justify-center gap-1">
-                    <button @click="activeCategory = 'null'" 
-                            :class="activeCategory === 'null' ? 'bg-white dark:bg-gray-700 text-accent-600 dark:text-accent-400' : 'text-gray-600 dark:text-gray-300'"
-                            class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
-                        Null Checks
-                    </button>
-                    <button @click="activeCategory = 'numeric'" 
-                            :class="activeCategory === 'numeric' ? 'bg-white dark:bg-gray-700 text-accent-600 dark:text-accent-400' : 'text-gray-600 dark:text-gray-300'"
-                            class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
-                        Numeric
-                    </button>
-                    <button @click="activeCategory = 'string'" 
-                            :class="activeCategory === 'string' ? 'bg-white dark:bg-gray-700 text-accent-600 dark:text-accent-400' : 'text-gray-600 dark:text-gray-300'"
-                            class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
-                        String
-                    </button>
-                    <button @click="activeCategory = 'collection'" 
-                            :class="activeCategory === 'collection' ? 'bg-white dark:bg-gray-700 text-accent-600 dark:text-accent-400' : 'text-gray-600 dark:text-gray-300'"
-                            class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
-                        Collection
-                    </button>
-                    <button @click="activeCategory = 'custom'" 
-                            :class="activeCategory === 'custom' ? 'bg-white dark:bg-gray-700 text-accent-600 dark:text-accent-400' : 'text-gray-600 dark:text-gray-300'"
-                            class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
-                        Custom
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Null Checks -->
-            <div x-show="activeCategory === 'null'" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.Null()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is null</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.Null(user)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.NullOrEmpty()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if string/collection is null or empty</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.NullOrEmpty(name)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.NullOrWhiteSpace()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if string is null, empty, or whitespace</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.NullOrWhiteSpace(email)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.Default()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value equals default(T)</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.Default(orderId)
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Numeric Checks -->
-            <div x-show="activeCategory === 'numeric'" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.Negative()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is negative</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.Negative(quantity)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.Zero()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is zero</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.Zero(divisor)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.NegativeOrZero()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is negative or zero</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.NegativeOrZero(price)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.OutOfRange()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is outside specified range</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.OutOfRange(age, 1, 120)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.GreaterThan()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value exceeds maximum</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.GreaterThan(score, 100)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.LessThan()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is below minimum</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.LessThan(temperature, 0)
-                    </div>
-                </div>
-            </div>
-            
-            <!-- String Checks -->
-            <div x-show="activeCategory === 'string'" class="grid md:grid-cols-2 gap-6">
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.InvalidFormat()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if string doesn't match regex pattern</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.InvalidFormat(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.InvalidLength()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if string length is outside range</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.InvalidLength(password, 8, 100)
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Collection Checks -->
-            <div x-show="activeCategory === 'collection'" class="grid md:grid-cols-2 gap-6">
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.NullOrEmpty()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if collection is null or empty</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.NullOrEmpty(items)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.NotInEnum()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is not a defined enum value</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.NotInEnum(status)
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Custom Checks -->
-            <div x-show="activeCategory === 'custom'" class="grid md:grid-cols-2 gap-6">
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.Condition()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if custom condition is false</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.Condition(balance >= amount)
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6">
-                    <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Guard.Against.NotOneOf()</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Throws if value is not in allowed list</p>
-                    <div class="font-mono text-sm bg-gray-100 dark:bg-gray-700 p-2 rounded">
-                        Guard.Against.NotOneOf(currency, validCurrencies)
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Guard Clauses Reference -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Available Guard Clauses</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Comprehensive validation methods for all common scenarios and edge cases.
+ </p>
+ </div>
+ 
+ <!-- Category Tabs -->
+ <div class="flex justify-center mb-12">
+ <div class="bg-white/[0.05] rounded-lg p-1 flex flex-wrap justify-center gap-1">
+ <button @click="activeCategory = 'null'" 
+ :class="activeCategory === 'null' ? 'bg-indigo-500/[0.03] text-emerald-400' : 'text-zinc-400'"
+ class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
+ Null Checks
+ </button>
+ <button @click="activeCategory = 'numeric'" 
+ :class="activeCategory === 'numeric' ? 'bg-indigo-500/[0.03] text-emerald-400' : 'text-zinc-400'"
+ class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
+ Numeric
+ </button>
+ <button @click="activeCategory = 'string'" 
+ :class="activeCategory === 'string' ? 'bg-indigo-500/[0.03] text-emerald-400' : 'text-zinc-400'"
+ class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
+ String
+ </button>
+ <button @click="activeCategory = 'collection'" 
+ :class="activeCategory === 'collection' ? 'bg-indigo-500/[0.03] text-emerald-400' : 'text-zinc-400'"
+ class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
+ Collection
+ </button>
+ <button @click="activeCategory = 'custom'" 
+ :class="activeCategory === 'custom' ? 'bg-indigo-500/[0.03] text-emerald-400' : 'text-zinc-400'"
+ class="px-4 py-2 rounded-lg font-medium transition-colors text-sm">
+ Custom
+ </button>
+ </div>
+ </div>
+ 
+ <!-- Null Checks -->
+ <div x-show="activeCategory === 'null'" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.Null()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is null</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.Null(user)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.NullOrEmpty()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if string/collection is null or empty</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.NullOrEmpty(name)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.NullOrWhiteSpace()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if string is null, empty, or whitespace</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.NullOrWhiteSpace(email)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.Default()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value equals default(T)</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.Default(orderId)
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Numeric Checks -->
+ <div x-show="activeCategory === 'numeric'" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.Negative()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is negative</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.Negative(quantity)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.Zero()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is zero</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.Zero(divisor)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.NegativeOrZero()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is negative or zero</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.NegativeOrZero(price)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.OutOfRange()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is outside specified range</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.OutOfRange(age, 1, 120)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.GreaterThan()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value exceeds maximum</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.GreaterThan(score, 100)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.LessThan()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is below minimum</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.LessThan(temperature, 0)
+ </div>
+ </div>
+ </div>
+ 
+ <!-- String Checks -->
+ <div x-show="activeCategory === 'string'" class="grid md:grid-cols-2 gap-6">
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.InvalidFormat()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if string doesn't match regex pattern</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.InvalidFormat(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.InvalidLength()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if string length is outside range</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.InvalidLength(password, 8, 100)
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Collection Checks -->
+ <div x-show="activeCategory === 'collection'" class="grid md:grid-cols-2 gap-6">
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.NullOrEmpty()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if collection is null or empty</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.NullOrEmpty(items)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.NotInEnum()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is not a defined enum value</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.NotInEnum(status)
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Custom Checks -->
+ <div x-show="activeCategory === 'custom'" class="grid md:grid-cols-2 gap-6">
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.Condition()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if custom condition is false</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.Condition(balance >= amount)
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h4 class="font-semibold text-white mb-2">Guard.Against.NotOneOf()</h4>
+ <p class="text-zinc-400 text-sm mb-3">Throws if value is not in allowed list</p>
+ <div class="font-mono text-sm bg-white/[0.05] p-2 rounded">
+ Guard.Against.NotOneOf(currency, validCurrencies)
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Examples Section -->
-    <section id="examples" class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Real-World Examples</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    See Guardian in action with practical examples from common development scenarios.
-                </p>
-            </div>
-            
-            <div class="space-y-12">
-                <!-- Constructor Validation -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="grid lg:grid-cols-2 gap-8">
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Constructor Validation</h3>
-                            <p class="text-gray-600 dark:text-gray-300 mb-6">Validate constructor parameters to ensure objects are created in a valid state from the start.</p>
-                            
-                            <div class="space-y-4">
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Fail fast at object creation</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Clear parameter validation</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Immutable object guarantee</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-6">
-                            <div class="font-mono text-sm text-gray-300 overflow-x-auto">
-                                <pre><code><span class="text-purple-400">public</span> <span class="text-purple-400">class</span> <span class="text-yellow-400">Customer</span>
+ <!-- Examples Section -->
+ <section id="examples" class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Real-World Examples</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ See Guardian in action with practical examples from common development scenarios.
+ </p>
+ </div>
+ 
+ <div class="space-y-12">
+ <!-- Constructor Validation -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <div class="grid lg:grid-cols-2 gap-8">
+ <div>
+ <h3 class="text-2xl font-bold text-white mb-4">Constructor Validation</h3>
+ <p class="text-zinc-400 mb-6">Validate constructor parameters to ensure objects are created in a valid state from the start.</p>
+ 
+ <div class="space-y-4">
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Fail fast at object creation</span>
+ </div>
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Clear parameter validation</span>
+ </div>
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Immutable object guarantee</span>
+ </div>
+ </div>
+ </div>
+ 
+ <div class="bg-zinc-900 rounded-lg p-6">
+ <div class="font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public</span> <span class="text-purple-400">class</span> <span class="text-yellow-400">Customer</span>
 {
-    <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; }
-    <span class="text-purple-400">public</span> <span class="text-purple-400">string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; }
-    <span class="text-purple-400">public</span> <span class="text-purple-400">int</span> <span class="text-blue-400">Age</span> { <span class="text-purple-400">get</span>; }
-    <span class="text-purple-400">public</span> <span class="text-purple-400">string</span> <span class="text-blue-400">Email</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">Guid</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-purple-400">string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-purple-400">int</span> <span class="text-blue-400">Age</span> { <span class="text-purple-400">get</span>; }
+ <span class="text-purple-400">public</span> <span class="text-purple-400">string</span> <span class="text-blue-400">Email</span> { <span class="text-purple-400">get</span>; }
 
-    <span class="text-purple-400">public</span> <span class="text-green-400">Customer</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id</span>, <span class="text-purple-400">string</span> <span class="text-blue-400">name</span>, <span class="text-purple-400">int</span> <span class="text-blue-400">age</span>, <span class="text-purple-400">string</span> <span class="text-blue-400">email</span>)
-    {
-        <span class="text-blue-400">Id</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Default</span>(<span class="text-blue-400">id</span>);
-        <span class="text-blue-400">Name</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">InvalidLength</span>(<span class="text-blue-400">name</span>, <span class="text-orange-400">2</span>, <span class="text-orange-400">100</span>);
-        <span class="text-blue-400">Age</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">age</span>, <span class="text-orange-400">18</span>, <span class="text-orange-400">120</span>);
-        <span class="text-blue-400">Email</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">InvalidFormat</span>(<span class="text-blue-400">email</span>, 
-            <span class="text-orange-400">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span>);
-    }
+ <span class="text-purple-400">public</span> <span class="text-green-400">Customer</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">id</span>, <span class="text-purple-400">string</span> <span class="text-blue-400">name</span>, <span class="text-purple-400">int</span> <span class="text-blue-400">age</span>, <span class="text-purple-400">string</span> <span class="text-blue-400">email</span>)
+ {
+ <span class="text-blue-400">Id</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Default</span>(<span class="text-blue-400">id</span>);
+ <span class="text-blue-400">Name</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">InvalidLength</span>(<span class="text-blue-400">name</span>, <span class="text-orange-400">2</span>, <span class="text-orange-400">100</span>);
+ <span class="text-blue-400">Age</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">age</span>, <span class="text-orange-400">18</span>, <span class="text-orange-400">120</span>);
+ <span class="text-blue-400">Email</span> = <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">InvalidFormat</span>(<span class="text-blue-400">email</span>, 
+ <span class="text-orange-400">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span>);
+ }
 }</code></pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Method Parameter Validation -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="grid lg:grid-cols-2 gap-8">
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Method Parameter Validation</h3>
-                            <p class="text-gray-600 dark:text-gray-300 mb-6">Validate method parameters at the entry point to prevent invalid operations and provide clear error messages.</p>
-                            
-                            <div class="space-y-4">
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Early parameter validation</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Multiple guard combinations</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Business rule validation</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-6">
-                            <div class="font-mono text-sm text-gray-300 overflow-x-auto">
-                                <pre><code><span class="text-purple-400">public</span> <span class="text-purple-400">void</span> <span class="text-green-400">ProcessOrder</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">orderId</span>, <span class="text-purple-400">string</span> <span class="text-blue-400">customerEmail</span>, 
-                         <span class="text-purple-400">decimal</span> <span class="text-blue-400">amount</span>, <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Item</span>&gt; <span class="text-blue-400">items</span>)
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Method Parameter Validation -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <div class="grid lg:grid-cols-2 gap-8">
+ <div>
+ <h3 class="text-2xl font-bold text-white mb-4">Method Parameter Validation</h3>
+ <p class="text-zinc-400 mb-6">Validate method parameters at the entry point to prevent invalid operations and provide clear error messages.</p>
+ 
+ <div class="space-y-4">
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Early parameter validation</span>
+ </div>
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Multiple guard combinations</span>
+ </div>
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Business rule validation</span>
+ </div>
+ </div>
+ </div>
+ 
+ <div class="bg-zinc-900 rounded-lg p-6">
+ <div class="font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public</span> <span class="text-purple-400">void</span> <span class="text-green-400">ProcessOrder</span>(<span class="text-yellow-400">Guid</span> <span class="text-blue-400">orderId</span>, <span class="text-purple-400">string</span> <span class="text-blue-400">customerEmail</span>, 
+ <span class="text-purple-400">decimal</span> <span class="text-blue-400">amount</span>, <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Item</span>&gt; <span class="text-blue-400">items</span>)
 {
-    <span class="text-gray-500">// Basic validation</span>
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Default</span>(<span class="text-blue-400">orderId</span>);
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">InvalidFormat</span>(<span class="text-blue-400">customerEmail</span>, 
-        <span class="text-orange-400">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span>);
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">amount</span>, <span class="text-orange-400">0.01m</span>, <span class="text-orange-400">10000m</span>);
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">items</span>);
-    
-    <span class="text-gray-500">// Business rule validation</span>
-    <span class="text-purple-400">var</span> <span class="text-blue-400">totalItemValue</span> = <span class="text-blue-400">items</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">i</span> => <span class="text-blue-400">i</span>.<span class="text-green-400">Price</span>);
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(<span class="text-blue-400">totalItemValue</span> == <span class="text-blue-400">amount</span>,
-        <span class="text-purple-400">nameof</span>(<span class="text-blue-400">amount</span>), <span class="text-orange-400">"Amount must match total item value"</span>);
-    
-    <span class="text-gray-500">// Process the order...</span>
+ <span class="text-zinc-500">// Basic validation</span>
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Default</span>(<span class="text-blue-400">orderId</span>);
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">InvalidFormat</span>(<span class="text-blue-400">customerEmail</span>, 
+ <span class="text-orange-400">@"^[^@\s]+@[^@\s]+\.[^@\s]+$"</span>);
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">amount</span>, <span class="text-orange-400">0.01m</span>, <span class="text-orange-400">10000m</span>);
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">items</span>);
+ 
+ <span class="text-zinc-500">// Business rule validation</span>
+ <span class="text-purple-400">var</span> <span class="text-blue-400">totalItemValue</span> = <span class="text-blue-400">items</span>.<span class="text-green-400">Sum</span>(<span class="text-blue-400">i</span> => <span class="text-blue-400">i</span>.<span class="text-green-400">Price</span>);
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(<span class="text-blue-400">totalItemValue</span> == <span class="text-blue-400">amount</span>,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">amount</span>), <span class="text-orange-400">"Amount must match total item value"</span>);
+ 
+ <span class="text-zinc-500">// Process the order...</span>
 }</code></pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Business Logic Validation -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="grid lg:grid-cols-2 gap-8">
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Business Logic Validation</h3>
-                            <p class="text-gray-600 dark:text-gray-300 mb-6">Use custom conditions to validate complex business rules and domain-specific constraints.</p>
-                            
-                            <div class="space-y-4">
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Domain-specific validation</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Custom error messages</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span class="text-gray-700 dark:text-gray-300">Complex condition checking</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-6">
-                            <div class="font-mono text-sm text-gray-300 overflow-x-auto">
-                                <pre><code><span class="text-purple-400">public</span> <span class="text-purple-400">void</span> <span class="text-green-400">TransferFunds</span>(<span class="text-purple-400">decimal</span> <span class="text-blue-400">amount</span>, <span class="text-yellow-400">Account</span> <span class="text-blue-400">fromAccount</span>, 
-                        <span class="text-yellow-400">Account</span> <span class="text-blue-400">toAccount</span>)
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Business Logic Validation -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <div class="grid lg:grid-cols-2 gap-8">
+ <div>
+ <h3 class="text-2xl font-bold text-white mb-4">Business Logic Validation</h3>
+ <p class="text-zinc-400 mb-6">Use custom conditions to validate complex business rules and domain-specific constraints.</p>
+ 
+ <div class="space-y-4">
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Domain-specific validation</span>
+ </div>
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Custom error messages</span>
+ </div>
+ <div class="flex items-center">
+ <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <span class="text-zinc-400">Complex condition checking</span>
+ </div>
+ </div>
+ </div>
+ 
+ <div class="bg-zinc-900 rounded-lg p-6">
+ <div class="font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">public</span> <span class="text-purple-400">void</span> <span class="text-green-400">TransferFunds</span>(<span class="text-purple-400">decimal</span> <span class="text-blue-400">amount</span>, <span class="text-yellow-400">Account</span> <span class="text-blue-400">fromAccount</span>, 
+ <span class="text-yellow-400">Account</span> <span class="text-blue-400">toAccount</span>)
 {
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">amount</span>);
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">fromAccount</span>);
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">toAccount</span>);
-    
-    <span class="text-gray-500">// Business rule: Sufficient funds</span>
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(
-        <span class="text-blue-400">fromAccount</span>.<span class="text-green-400">Balance</span> >= <span class="text-blue-400">amount</span>,
-        <span class="text-purple-400">nameof</span>(<span class="text-blue-400">amount</span>),
-        <span class="text-orange-400">$"Insufficient funds. Available: {fromAccount.Balance}, Requested: {amount}"</span>
-    );
-    
-    <span class="text-gray-500">// Business rule: Different accounts</span>
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(
-        <span class="text-blue-400">fromAccount</span>.<span class="text-green-400">Id</span> != <span class="text-blue-400">toAccount</span>.<span class="text-green-400">Id</span>,
-        <span class="text-purple-400">nameof</span>(<span class="text-blue-400">toAccount</span>),
-        <span class="text-orange-400">"Cannot transfer to the same account"</span>
-    );
-    
-    <span class="text-gray-500">// Business rule: Account status</span>
-    <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(
-        <span class="text-blue-400">fromAccount</span>.<span class="text-green-400">Status</span> == <span class="text-yellow-400">AccountStatus</span>.<span class="text-green-400">Active</span> &&
-        <span class="text-blue-400">toAccount</span>.<span class="text-green-400">Status</span> == <span class="text-yellow-400">AccountStatus</span>.<span class="text-green-400">Active</span>,
-        <span class="text-purple-400">nameof</span>(<span class="text-blue-400">fromAccount</span>),
-        <span class="text-orange-400">"Both accounts must be active"</span>
-    );
-    
-    <span class="text-gray-500">// Perform transfer...</span>
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NegativeOrZero</span>(<span class="text-blue-400">amount</span>);
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">fromAccount</span>);
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">toAccount</span>);
+ 
+ <span class="text-zinc-500">// Business rule: Sufficient funds</span>
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">fromAccount</span>.<span class="text-green-400">Balance</span> >= <span class="text-blue-400">amount</span>,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">amount</span>),
+ <span class="text-orange-400">$"Insufficient funds. Available: {fromAccount.Balance}, Requested: {amount}"</span>
+ );
+ 
+ <span class="text-zinc-500">// Business rule: Different accounts</span>
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">fromAccount</span>.<span class="text-green-400">Id</span> != <span class="text-blue-400">toAccount</span>.<span class="text-green-400">Id</span>,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">toAccount</span>),
+ <span class="text-orange-400">"Cannot transfer to the same account"</span>
+ );
+ 
+ <span class="text-zinc-500">// Business rule: Account status</span>
+ <span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Condition</span>(
+ <span class="text-blue-400">fromAccount</span>.<span class="text-green-400">Status</span> == <span class="text-yellow-400">AccountStatus</span>.<span class="text-green-400">Active</span> &&
+ <span class="text-blue-400">toAccount</span>.<span class="text-green-400">Status</span> == <span class="text-yellow-400">AccountStatus</span>.<span class="text-green-400">Active</span>,
+ <span class="text-purple-400">nameof</span>(<span class="text-blue-400">fromAccount</span>),
+ <span class="text-orange-400">"Both accounts must be active"</span>
+ );
+ 
+ <span class="text-zinc-500">// Perform transfer...</span>
 }</code></pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Best Practices Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Best Practices</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Follow these guidelines to get the most out of Guardian in your applications.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-2 gap-8">
-                <!-- Do's -->
-                <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-8">
-                    <h3 class="text-2xl font-bold text-green-800 dark:text-green-400 mb-6 flex items-center">
-                        <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        Do's
-                    </h3>
-                    <div class="space-y-4">
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Use at Method Entry Points</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Place guards at the beginning of methods to fail fast and provide clear error messages.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Be Specific</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Use the most specific guard clause available for better error messages and clearer intent.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Provide Custom Messages</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Add custom error messages for domain-specific validations to help with debugging.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Combine Multiple Guards</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Use multiple guard clauses together for comprehensive parameter validation.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Apply Consistently</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Use guards consistently across your codebase for predictable behavior.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Don'ts -->
-                <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-8">
-                    <h3 class="text-2xl font-bold text-red-800 dark:text-red-400 mb-6 flex items-center">
-                        <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                        </svg>
-                        Don'ts
-                    </h3>
-                    <div class="space-y-4">
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Don't Overuse in Hot Paths</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Avoid excessive guards in performance-critical loops where validation has already occurred.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Don't Replace Domain Logic</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Guards are for parameter validation, not complex business rule enforcement.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Don't Ignore Return Values</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Always use the return value from guard methods as they may modify the input.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Don't Use Generic Exceptions</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Let Guardian throw appropriate exception types rather than catching and re-throwing.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Don't Skip Documentation</h4>
-                                <p class="text-gray-700 dark:text-gray-300 text-sm">Document complex guard conditions to help other developers understand the constraints.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Best Practices Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Best Practices</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Follow these guidelines to get the most out of Guardian in your applications.
+ </p>
+ </div>
+ 
+ <div class="grid lg:grid-cols-2 gap-8">
+ <!-- Do's -->
+ <div class="bg-emerald-500/10 border border-green-200 rounded-xl p-8">
+ <h3 class="text-2xl font-bold text-emerald-400 mb-6 flex items-center">
+ <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ Do's
+ </h3>
+ <div class="space-y-4">
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Use at Method Entry Points</h4>
+ <p class="text-zinc-400 text-sm">Place guards at the beginning of methods to fail fast and provide clear error messages.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Be Specific</h4>
+ <p class="text-zinc-400 text-sm">Use the most specific guard clause available for better error messages and clearer intent.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Provide Custom Messages</h4>
+ <p class="text-zinc-400 text-sm">Add custom error messages for domain-specific validations to help with debugging.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Combine Multiple Guards</h4>
+ <p class="text-zinc-400 text-sm">Use multiple guard clauses together for comprehensive parameter validation.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Apply Consistently</h4>
+ <p class="text-zinc-400 text-sm">Use guards consistently across your codebase for predictable behavior.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Don'ts -->
+ <div class="bg-red-500/10 border border-red-200 rounded-xl p-8">
+ <h3 class="text-2xl font-bold text-red-800 mb-6 flex items-center">
+ <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+ </svg>
+ Don'ts
+ </h3>
+ <div class="space-y-4">
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Don't Overuse in Hot Paths</h4>
+ <p class="text-zinc-400 text-sm">Avoid excessive guards in performance-critical loops where validation has already occurred.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Don't Replace Domain Logic</h4>
+ <p class="text-zinc-400 text-sm">Guards are for parameter validation, not complex business rule enforcement.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Don't Ignore Return Values</h4>
+ <p class="text-zinc-400 text-sm">Always use the return value from guard methods as they may modify the input.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Don't Use Generic Exceptions</h4>
+ <p class="text-zinc-400 text-sm">Let Guardian throw appropriate exception types rather than catching and re-throwing.</p>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <svg class="w-5 h-5 text-red-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ <div>
+ <h4 class="font-semibold text-white mb-1">Don't Skip Documentation</h4>
+ <p class="text-zinc-400 text-sm">Document complex guard conditions to help other developers understand the constraints.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Performance & Framework Support -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-12">
-                <!-- Performance -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
-                        <svg class="w-8 h-8 text-accent-600 dark:text-accent-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                        Performance Optimized
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Guardian is designed for minimal performance impact in production applications.</p>
-                    
-                    <div class="space-y-4">
-                        <div class="border-l-4 border-accent-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">Zero Allocations</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">No memory allocations when validation passes</p>
-                        </div>
-                        <div class="border-l-4 border-accent-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">Inline Optimization</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">Methods optimized for JIT compilation</p>
-                        </div>
-                        <div class="border-l-4 border-accent-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">Generic Constraints</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">Prevents boxing of value types</p>
-                        </div>
-                        <div class="border-l-4 border-accent-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">Success Path Optimized</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">Fast execution when validation succeeds</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Framework Support -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
-                        <svg class="w-8 h-8 text-blue-600 dark:text-blue-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14-7l2 2-2 2M5 13l-2-2 2-2"></path>
-                        </svg>
-                        Framework Support
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Guardian supports all modern .NET platforms and framework versions.</p>
-                    
-                    <div class="space-y-4">
-                        <div class="border-l-4 border-blue-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">.NET 6.0, 7.0, 8.0, 9.0, 10.0</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">Full support for latest .NET versions</p>
-                        </div>
-                        <div class="border-l-4 border-blue-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">.NET Standard 2.0/2.1</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">Compatibility with .NET Framework 4.6.1+</p>
-                        </div>
-                        <div class="border-l-4 border-blue-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">Modern C# Features</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">CallerArgumentExpression and nullable references</p>
-                        </div>
-                        <div class="border-l-4 border-blue-500 pl-4">
-                            <h4 class="font-semibold text-gray-900 dark:text-white">Zero Dependencies</h4>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm">No external package dependencies</p>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                        <div class="text-sm font-mono text-gray-800 dark:text-gray-200">
-                            &lt;PackageReference Include="Noundry.Guardian" Version="1.0.0" /&gt;
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Performance & Framework Support -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="grid lg:grid-cols-2 gap-12">
+ <!-- Performance -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+ <svg class="w-8 h-8 text-emerald-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ Performance Optimized
+ </h3>
+ <p class="text-zinc-400 mb-6">Guardian is designed for minimal performance impact in production applications.</p>
+ 
+ <div class="space-y-4">
+ <div class="border-l-4 border-accent-500 pl-4">
+ <h4 class="font-semibold text-white">Zero Allocations</h4>
+ <p class="text-zinc-400 text-sm">No memory allocations when validation passes</p>
+ </div>
+ <div class="border-l-4 border-accent-500 pl-4">
+ <h4 class="font-semibold text-white">Inline Optimization</h4>
+ <p class="text-zinc-400 text-sm">Methods optimized for JIT compilation</p>
+ </div>
+ <div class="border-l-4 border-accent-500 pl-4">
+ <h4 class="font-semibold text-white">Generic Constraints</h4>
+ <p class="text-zinc-400 text-sm">Prevents boxing of value types</p>
+ </div>
+ <div class="border-l-4 border-accent-500 pl-4">
+ <h4 class="font-semibold text-white">Success Path Optimized</h4>
+ <p class="text-zinc-400 text-sm">Fast execution when validation succeeds</p>
+ </div>
+ </div>
+ </div>
+ 
+ <!-- Framework Support -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+ <svg class="w-8 h-8 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14-7l2 2-2 2M5 13l-2-2 2-2"></path>
+ </svg>
+ Framework Support
+ </h3>
+ <p class="text-zinc-400 mb-6">Guardian supports all modern .NET platforms and framework versions.</p>
+ 
+ <div class="space-y-4">
+ <div class="border-l-4 border-blue-500 pl-4">
+ <h4 class="font-semibold text-white">.NET 6.0, 7.0, 8.0, 9.0, 10.0</h4>
+ <p class="text-zinc-400 text-sm">Full support for latest .NET versions</p>
+ </div>
+ <div class="border-l-4 border-blue-500 pl-4">
+ <h4 class="font-semibold text-white">.NET Standard 2.0/2.1</h4>
+ <p class="text-zinc-400 text-sm">Compatibility with .NET Framework 4.6.1+</p>
+ </div>
+ <div class="border-l-4 border-blue-500 pl-4">
+ <h4 class="font-semibold text-white">Modern C# Features</h4>
+ <p class="text-zinc-400 text-sm">CallerArgumentExpression and nullable references</p>
+ </div>
+ <div class="border-l-4 border-blue-500 pl-4">
+ <h4 class="font-semibold text-white">Zero Dependencies</h4>
+ <p class="text-zinc-400 text-sm">No external package dependencies</p>
+ </div>
+ </div>
+ 
+ <div class="mt-6 p-4 bg-white/[0.03] rounded-lg">
+ <div class="text-sm font-mono text-zinc-200">
+ &lt;PackageReference Include="Noundry.Guardian" Version="1.0.0" /&gt;
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Getting Started CTA -->
-    <section class="py-20 bg-gradient-to-br from-accent-600 to-green-700 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold mb-4">Ready to Write Defensive Code?</h2>
-            <p class="text-xl text-accent-100 mb-8 max-w-3xl mx-auto">
-                Start using Guardian today and make your .NET applications more robust with comprehensive parameter validation.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="getting-started.html" class="bg-white text-accent-600 hover:bg-accent-50 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
-                    Install Guardian
-                </a>
-                <a href="docs.html#guardian" class="border-2 border-white text-white hover:bg-white hover:text-accent-600 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
-                    View Full Documentation
-                </a>
-            </div>
-        </div>
-    </section>
-    <%= footer %>
+ <!-- Getting Started CTA -->
+ <section class="py-20 bg-zinc-950 text-white">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ <h2 class="text-4xl font-bold mb-4">Ready to Write Defensive Code?</h2>
+ <p class="text-xl text-accent-100 mb-8 max-w-3xl mx-auto">
+ Start using Guardian today and make your .NET applications more robust with comprehensive parameter validation.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="getting-started.html" class="bg-white/[0.02] text-emerald-400 hover:bg-accent-50 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+ Install Guardian
+ </a>
+ <a href="docs.html#guardian" class="border-2 border-white text-white hover:bg-white/[0.02] hover:text-emerald-400 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+ View Full Documentation
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
 </body>
 </html>

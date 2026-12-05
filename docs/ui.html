@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.UI Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Noundry.UI</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.UI</h1>
+ <p class="text-xl text-zinc-400 mb-6">A comprehensive ASP.NET Core TagHelper library providing 73 server-side UI components with Alpine.js interactivity and Tailwind CSS styling. Full model binding via <code class="bg-white/[0.05] px-2 py-1 rounded">asp-for</code> support.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="bg-pink-500/10 text-pink-400 px-3 py-1 rounded-full text-sm font-medium">v1.53.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">.NET 8.0 / 9.0 / 10.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">73 Components</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">Alpine.js 3.x</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.UI</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Register Tag Helpers & Services</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+<pre><code><span class="text-zinc-500">// _ViewImports.cshtml</span>
+<span class="text-purple-400">@addTagHelper</span> *, Noundry.UI</code></pre>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">// Program.cs</span>
+builder.Services.<span class="text-green-400">AddNoundryUI</span>();
+<span class="text-zinc-500">// Or with options:</span>
+builder.Services.<span class="text-green-400">AddNoundryUI</span>(options =&gt;
+{
+ options.IncludeAlpineJS = <span class="text-purple-400">true</span>;
+ options.IncludeTailwindCSS = <span class="text-purple-400">true</span>;
+ options.Defaults.ButtonVariant = <span class="text-orange-400">"primary"</span>;
+ options.Defaults.ToastPosition = <span class="text-orange-400">"top-right"</span>;
+});</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Add Dependencies to Layout</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;head&gt;
+ <span class="text-zinc-500">&lt;!-- Tailwind CSS --&gt;</span>
+ &lt;script src=<span class="text-orange-400">"https://cdn.tailwindcss.com"</span>&gt;&lt;/script&gt;
+ <span class="text-zinc-500">&lt;!-- Alpine.js Plugins --&gt;</span>
+ &lt;script defer src=<span class="text-orange-400">"https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"</span>&gt;&lt;/script&gt;
+ &lt;script defer src=<span class="text-orange-400">"https://unpkg.com/@alpinejs/focus@3.x.x/dist/cdn.min.js"</span>&gt;&lt;/script&gt;
+ <span class="text-zinc-500">&lt;!-- Alpine.js Core --&gt;</span>
+ &lt;script defer src=<span class="text-orange-400">"https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"</span>&gt;&lt;/script&gt;
+ &lt;style&gt;[x-cloak] { display: none !important; }&lt;/style&gt;
+&lt;/head&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Form Controls -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Form Controls (17 Components)</h2>
+ <div class="space-y-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-button</h3>
+ <p class="text-sm text-zinc-400 mb-3">Interactive button with loading states and variant styling.</p>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span> <span class="text-blue-400">variant</span>=<span class="text-orange-400">"primary"</span>&gt;Save Changes&lt;/<span class="text-purple-400">noundry-button</span>&gt;
+&lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">loading</span>=<span class="text-orange-400">"true"</span> <span class="text-blue-400">loading-text</span>=<span class="text-orange-400">"Saving..."</span>&gt;Submit&lt;/<span class="text-purple-400">noundry-button</span>&gt;
+&lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">variant</span>=<span class="text-orange-400">"danger"</span> <span class="text-blue-400">size</span>=<span class="text-orange-400">"sm"</span>&gt;Delete&lt;/<span class="text-purple-400">noundry-button</span>&gt;</code></pre>
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-text-input</h3>
+ <p class="text-sm text-zinc-400 mb-3">Text input with label, validation, icons, and help text.</p>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">noundry-text-input</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.Email"</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"email"</span> /&gt;
+&lt;<span class="text-purple-400">noundry-text-input</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.Username"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"Username"</span>
+ <span class="text-blue-400">help-text</span>=<span class="text-orange-400">"Must be 3-20 characters"</span> <span class="text-blue-400">icon</span>=<span class="text-orange-400">"user"</span> /&gt;</code></pre>
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-select / noundry-multi-select</h3>
+ <p class="text-sm text-zinc-400 mb-3">Dropdown select with search, server-side collection binding, and multi-selection with tags display.</p>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">noundry-select</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.Country"</span>
+ <span class="text-blue-400">options-source</span>=<span class="text-orange-400">"Model.Countries"</span>
+ <span class="text-blue-400">options-value-property</span>=<span class="text-orange-400">"Value"</span>
+ <span class="text-blue-400">options-text-property</span>=<span class="text-orange-400">"Text"</span>
+ <span class="text-blue-400">searchable</span>=<span class="text-orange-400">"true"</span> /&gt;</code></pre>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-zinc-400 mt-4">Other form controls: <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-textarea</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-switch</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-checkbox</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-radio-group</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-combobox</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-date-picker</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-date-range-picker</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-range-slider</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-rating</code>.</p>
+ </div>
+
+ <!-- Feedback & Status -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Feedback & Status (9 Components)</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-alert</h3>
+ <p class="text-sm text-zinc-400">Notification messages with dismiss. Types: success, info, warning, error.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-badge</h3>
+ <p class="text-sm text-zinc-400">Status indicators and labels with variant styling and rounded option.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-toast / noundry-toast-container</h3>
+ <p class="text-sm text-zinc-400">Temporary notifications with JS API: <code class="bg-white/[0.06] px-1 rounded text-xs">toast.success('Done!')</code></p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-progress</h3>
+ <p class="text-sm text-zinc-400">Animated progress bar with percentage display, striped, and color options.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-banner</h3>
+ <p class="text-sm text-zinc-400">Fixed top notification banner with delay, dismiss, and icon support.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Layout & Navigation -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Layout & Navigation (16 Components)</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-accordion</h3>
+ <p class="text-sm text-zinc-400">Collapsible content sections with multiple-open support.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-tabs</h3>
+ <p class="text-sm text-zinc-400">Tab-based content switching with default and pills styles.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-dropdown-menu</h3>
+ <p class="text-sm text-zinc-400">Context menus and user menus with avatar support.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-breadcrumbs</h3>
+ <p class="text-sm text-zinc-400">Navigation path components with customizable separators.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-command</h3>
+ <p class="text-sm text-zinc-400">Ctrl+K command palette with searchable groups and shortcuts.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-context-menu</h3>
+ <p class="text-sm text-zinc-400">Right-click context menus with icons and keyboard shortcuts.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Overlays & Modals -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Overlays & Modals (9 Components)</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-modal</h3>
+ <p class="text-sm text-zinc-400">Dialog windows with backdrop, close button, and footer slot.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-slide-over</h3>
+ <p class="text-sm text-zinc-400">Side panel overlays with left/right positioning.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-tooltip</h3>
+ <p class="text-sm text-zinc-400">Hover/click/focus tooltips with position and theme options.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-popover / noundry-hover-card</h3>
+ <p class="text-sm text-zinc-400">Click-activated content overlays and hover-triggered info cards.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Data Display -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Data Display (22 Components)</h2>
+ <div class="space-y-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-data-table</h3>
+ <p class="text-sm text-zinc-400 mb-3">Advanced data table with API endpoint, pagination, sorting, search, expandable rows, and row selection.</p>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">noundry-data-table</span>
+ <span class="text-blue-400">api-url</span>=<span class="text-orange-400">"/api/users"</span>
+ <span class="text-blue-400">columns</span>='[{"field":"name","header":"Name","sortable":true},{"field":"email","header":"Email"}]'
+ <span class="text-blue-400">page-size</span>=<span class="text-orange-400">"10"</span>
+ <span class="text-blue-400">searchable</span>=<span class="text-orange-400">"true"</span>
+ <span class="text-blue-400">striped</span>=<span class="text-orange-400">"true"</span> /&gt;</code></pre>
+ </div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">noundry-chart</h3>
+ <p class="text-sm text-zinc-400 mb-3">Pure SVG charts (bar, line, area, pie, donut, radar) with 3 data loading patterns: API, inline JSON, or server-side collection.</p>
+ <div class="bg-zinc-900 rounded p-3 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">noundry-chart</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"bar"</span> <span class="text-blue-400">api-url</span>=<span class="text-orange-400">"/api/revenue"</span> <span class="text-blue-400">x-axis</span>=<span class="text-orange-400">"month"</span>&gt;
+ &lt;<span class="text-purple-400">noundry-chart-series</span> <span class="text-blue-400">key</span>=<span class="text-orange-400">"revenue"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"Revenue"</span> <span class="text-blue-400">color</span>=<span class="text-orange-400">"indigo"</span> /&gt;
+ &lt;<span class="text-purple-400">noundry-chart-series</span> <span class="text-blue-400">key</span>=<span class="text-orange-400">"expenses"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"Expenses"</span> <span class="text-blue-400">color</span>=<span class="text-orange-400">"red"</span> /&gt;
+&lt;/<span class="text-purple-400">noundry-chart</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- Pie/Donut (no series needed) --&gt;</span>
+&lt;<span class="text-purple-400">noundry-chart</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"donut"</span> <span class="text-blue-400">title</span>=<span class="text-orange-400">"Sales by Region"</span>
+ <span class="text-blue-400">api-url</span>=<span class="text-orange-400">"/api/regions"</span> <span class="text-blue-400">label-key</span>=<span class="text-orange-400">"region"</span> <span class="text-blue-400">value-key</span>=<span class="text-orange-400">"amount"</span> /&gt;</code></pre>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-zinc-400 mt-4">Other data components: <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-card</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-table</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-pagination</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-copy-to-clipboard</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-skeleton</code>, <code class="bg-white/[0.05] px-2 py-1 rounded text-xs">noundry-image-gallery</code>.</p>
+ </div>
+
+ <!-- Common Patterns -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Common Patterns</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Form with Validation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>&lt;<span class="text-purple-400">form</span> <span class="text-blue-400">asp-action</span>=<span class="text-orange-400">"Create"</span> <span class="text-blue-400">method</span>=<span class="text-orange-400">"post"</span> <span class="text-blue-400">class</span>=<span class="text-orange-400">"space-y-4"</span>&gt;
+ &lt;<span class="text-purple-400">noundry-text-input</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.Name"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"Full Name"</span> <span class="text-blue-400">required</span>=<span class="text-orange-400">"true"</span> /&gt;
+ &lt;<span class="text-purple-400">noundry-text-input</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.Email"</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"email"</span> <span class="text-blue-400">required</span>=<span class="text-orange-400">"true"</span> /&gt;
+ &lt;<span class="text-purple-400">noundry-select</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.Country"</span> <span class="text-blue-400">options-source</span>=<span class="text-orange-400">"Model.Countries"</span> /&gt;
+ &lt;<span class="text-purple-400">noundry-switch</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.ReceiveNewsletter"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"Subscribe"</span> /&gt;
+ &lt;<span class="text-purple-400">noundry-checkbox</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"User.AcceptTerms"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"I accept the terms"</span> <span class="text-blue-400">required</span>=<span class="text-orange-400">"true"</span> /&gt;
+ &lt;div class=<span class="text-orange-400">"flex gap-2"</span>&gt;
+ &lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span> <span class="text-blue-400">variant</span>=<span class="text-orange-400">"primary"</span>&gt;Create Account&lt;/<span class="text-purple-400">noundry-button</span>&gt;
+ &lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">variant</span>=<span class="text-orange-400">"secondary"</span> <span class="text-blue-400">href</span>=<span class="text-orange-400">"/"</span>&gt;Cancel&lt;/<span class="text-purple-400">noundry-button</span>&gt;
+ &lt;/div&gt;
+&lt;/<span class="text-purple-400">form</span>&gt;</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Modal Confirmation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>&lt;<span class="text-purple-400">noundry-modal</span> <span class="text-blue-400">title</span>=<span class="text-orange-400">"Delete Item"</span> <span class="text-blue-400">button-text</span>=<span class="text-orange-400">"Delete"</span> <span class="text-blue-400">button-variant</span>=<span class="text-orange-400">"danger"</span>&gt;
+ &lt;p&gt;Are you sure you want to delete this item?&lt;/p&gt;
+ &lt;div class=<span class="text-orange-400">"flex justify-end gap-2 mt-4"</span>&gt;
+ &lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">variant</span>=<span class="text-orange-400">"secondary"</span>&gt;Cancel&lt;/<span class="text-purple-400">noundry-button</span>&gt;
+ &lt;<span class="text-purple-400">noundry-button</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span> <span class="text-blue-400">variant</span>=<span class="text-orange-400">"danger"</span>&gt;Delete&lt;/<span class="text-purple-400">noundry-button</span>&gt;
+ &lt;/div&gt;
+&lt;/<span class="text-purple-400">noundry-modal</span>&gt;</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Toast Notifications</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-zinc-500">&lt;!-- In layout --&gt;</span>
+&lt;<span class="text-purple-400">noundry-toast-container</span> <span class="text-blue-400">position</span>=<span class="text-orange-400">"top-right"</span> /&gt;
+
+<span class="text-zinc-500">&lt;!-- JavaScript API --&gt;</span>
+&lt;script&gt;
+ toast.<span class="text-green-400">success</span>(<span class="text-orange-400">'Operation completed!'</span>);
+ toast.<span class="text-green-400">error</span>(<span class="text-orange-400">'Something went wrong'</span>);
+ toast.<span class="text-green-400">info</span>(<span class="text-orange-400">'Information message'</span>);
+&lt;/script&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Tailbreeze Integration -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Tailbreeze Integration</h2>
+ <p class="text-zinc-400 mb-4">For production, use <a href="tailbreeze.html" class="text-indigo-400 hover:underline">Tailbreeze</a> instead of the Tailwind CDN. It auto-detects Noundry.UI's class safelist.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>builder.Services.<span class="text-green-400">AddNoundryUI</span>();
+builder.Services.<span class="text-green-400">AddTailbreeze</span>(); <span class="text-zinc-500">// Auto-detects Noundry.UI safelist</span>
+app.<span class="text-green-400">UseTailbreeze</span>();</code></pre>
+ </div>
+ <div class="mt-4 overflow-x-auto">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">CDN Approach</th><th class="text-left py-2 text-white">Tailbreeze Approach</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">~300KB CSS loaded</td><td class="py-2">~50KB optimized CSS</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4">Requires internet</td><td class="py-2">Works offline</td></tr>
+ <tr><td class="py-2 pr-4">Dev only</td><td class="py-2">Production ready</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="tailbreeze.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Tailbreeze</h3>
+ <p class="text-sm text-zinc-400">Tailwind CSS integration for production builds.</p>
+ </a>
+ <a href="taghelpers.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">TagHelpers</h3>
+ <p class="text-sm text-zinc-400">Conditional rendering and form group tag helpers.</p>
+ </a>
+ <a href="authnz.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Authnz</h3>
+ <p class="text-sm text-zinc-400">OAuth authentication with login tag helpers.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

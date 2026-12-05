@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.TagHelpers Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Noundry.TagHelpers</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.TagHelpers</h1>
+ <p class="text-xl text-zinc-400 mb-6">A collection of ASP.NET Core Razor tag helpers for conditional rendering, authorization-based visibility, form groups, alerts, auto-hide animations, and data display -- all styled with Tailwind CSS.</p>
+ <div class="flex flex-wrap gap-3 mb-6">
+ <span class="bg-indigo-500/10 text-indigo-400 px-3 py-1 rounded-full text-sm font-medium">v1.1.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">.NET 8.0 / 9.0 / 10.0</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+ <span class="bg-white/[0.05] text-zinc-400 px-3 py-1 rounded-full text-sm">25 Tests Passing</span>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <span class="text-zinc-500"># Install via NuGet</span><br>
+ <span class="text-emerald-400">$ dotnet add package Noundry.TagHelpers</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <h3 class="text-lg font-semibold text-white mb-3">1. Register Tag Helpers</h3>
+ <p class="text-zinc-400 mb-2">Add to <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">_ViewImports.cshtml</code>:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-purple-400">@addTagHelper</span> *, Noundry.TagHelpers</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Optional: Register Services</h3>
+ <p class="text-zinc-400 mb-2">Required for form-group, validation-message, display, and editor helpers:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>builder.Services.<span class="text-green-400">AddNoundryTagHelpers</span>();</code></pre>
+ </div>
+ </div>
+
+ <!-- Conditional Rendering -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Conditional Rendering</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">asp-if / asp-unless</h3>
+ <p class="text-zinc-400 mb-4">Conditionally render any HTML element based on boolean expressions.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">&lt;!-- Render when condition is true --&gt;</span>
+&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-if</span>=<span class="text-orange-400">"Model.IsVisible"</span>&gt;Content shown when true&lt;/<span class="text-purple-400">div</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- Render when condition is false --&gt;</span>
+&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-unless</span>=<span class="text-orange-400">"Model.IsHidden"</span>&gt;Content shown when false&lt;/<span class="text-purple-400">div</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- With expressions --&gt;</span>
+&lt;<span class="text-purple-400">span</span> <span class="text-blue-400">asp-if</span>=<span class="text-orange-400">"@(Model.Count > 0)"</span>&gt;Has items&lt;/<span class="text-purple-400">span</span>&gt;</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">asp-authz</h3>
+ <p class="text-zinc-400 mb-4">Authorization-based conditional rendering with policy support.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code><span class="text-zinc-500">&lt;!-- Authenticated users only --&gt;</span>
+&lt;<span class="text-purple-400">nav</span> <span class="text-blue-400">asp-authz</span>=<span class="text-orange-400">"true"</span>&gt;Dashboard&lt;/<span class="text-purple-400">nav</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- Unauthenticated users only --&gt;</span>
+&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-authz</span>=<span class="text-orange-400">"false"</span>&gt;Please log in&lt;/<span class="text-purple-400">div</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- ALL policies required (AND logic) --&gt;</span>
+&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-authz-policy</span>=<span class="text-orange-400">"AdminPolicy,SuperUserPolicy"</span>&gt;Admin content&lt;/<span class="text-purple-400">div</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- ANY policy required (OR logic) --&gt;</span>
+&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-authz-policy-any</span>=<span class="text-orange-400">"AdminPolicy,ModeratorPolicy"</span>&gt;Staff content&lt;/<span class="text-purple-400">div</span>&gt;</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">asp-enabled</h3>
+ <p class="text-zinc-400 mb-4">Enable or disable form elements based on conditions.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">button</span> <span class="text-blue-400">asp-enabled</span>=<span class="text-orange-400">"Model.CanSubmit"</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span>&gt;Submit&lt;/<span class="text-purple-400">button</span>&gt;
+&lt;<span class="text-purple-400">input</span> <span class="text-blue-400">asp-enabled</span>=<span class="text-orange-400">"@(!Model.IsReadOnly)"</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"text"</span> /&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- UI Components -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">UI Components</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">form-group</h3>
+ <p class="text-zinc-400 mb-4">Generate complete Tailwind CSS form groups with label, input, help text, and validation message.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+<pre><code>&lt;<span class="text-purple-400">form</span> <span class="text-blue-400">method</span>=<span class="text-orange-400">"post"</span>&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"FirstName"</span> <span class="text-blue-400">label</span>=<span class="text-orange-400">"First Name"</span> <span class="text-blue-400">required</span>=<span class="text-orange-400">"true"</span> /&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"Email"</span> <span class="text-blue-400">input-type</span>=<span class="text-orange-400">"email"</span> <span class="text-blue-400">help-text</span>=<span class="text-orange-400">"We'll never share your email"</span> /&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"Password"</span> <span class="text-blue-400">input-type</span>=<span class="text-orange-400">"password"</span> <span class="text-blue-400">placeholder</span>=<span class="text-orange-400">"8+ characters"</span> /&gt;
+ &lt;<span class="text-purple-400">button</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span>&gt;Submit&lt;/<span class="text-purple-400">button</span>&gt;
+&lt;/<span class="text-purple-400">form</span>&gt;</code></pre>
+ </div>
+ <div class="overflow-x-auto mb-6">
+ <table class="w-full text-sm">
+ <thead><tr class="border-b border-white/10"><th class="text-left py-2 pr-4 text-white">Attribute</th><th class="text-left py-2 pr-4 text-white">Default</th><th class="text-left py-2 text-white">Description</th></tr></thead>
+ <tbody class="text-zinc-400">
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">asp-for</td><td class="py-2 pr-4">-</td><td class="py-2">Model property binding (required)</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">label</td><td class="py-2 pr-4">DisplayName</td><td class="py-2">Custom label text</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">help-text</td><td class="py-2 pr-4">null</td><td class="py-2">Help text below input</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">input-type</td><td class="py-2 pr-4">auto</td><td class="py-2">HTML input type override</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">placeholder</td><td class="py-2 pr-4">null</td><td class="py-2">Input placeholder text</td></tr>
+ <tr class="border-b border-white/5"><td class="py-2 pr-4 font-mono text-xs">required</td><td class="py-2 pr-4">auto</td><td class="py-2">Override required state</td></tr>
+ <tr><td class="py-2 pr-4 font-mono text-xs">show-validation</td><td class="py-2 pr-4">true</td><td class="py-2">Show validation messages</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">alert</h3>
+ <p class="text-zinc-400 mb-4">Tailwind CSS alert components with dismiss, auto-dismiss, and icon support.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+<pre><code>&lt;<span class="text-purple-400">alert</span> <span class="text-blue-400">alert-type</span>=<span class="text-orange-400">"success"</span>&gt;Operation completed!&lt;/<span class="text-purple-400">alert</span>&gt;
+&lt;<span class="text-purple-400">alert</span> <span class="text-blue-400">alert-type</span>=<span class="text-orange-400">"error"</span>&gt;An error occurred.&lt;/<span class="text-purple-400">alert</span>&gt;
+&lt;<span class="text-purple-400">alert</span> <span class="text-blue-400">alert-type</span>=<span class="text-orange-400">"warning"</span> <span class="text-blue-400">dismissible</span>=<span class="text-orange-400">"true"</span>&gt;Please review your input.&lt;/<span class="text-purple-400">alert</span>&gt;
+&lt;<span class="text-purple-400">alert</span> <span class="text-blue-400">alert-type</span>=<span class="text-orange-400">"info"</span> <span class="text-blue-400">auto-dismiss</span>=<span class="text-orange-400">"5000"</span>&gt;Disappears in 5 seconds.&lt;/<span class="text-purple-400">alert</span>&gt;</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">asp-auto-hide</h3>
+ <p class="text-zinc-400 mb-4">Automatically hide elements after a delay with fade, slide-up, or scale animations.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code>&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-auto-hide</span>=<span class="text-orange-400">"true"</span>
+ <span class="text-blue-400">asp-auto-hide-delay</span>=<span class="text-orange-400">"3"</span>
+ <span class="text-blue-400">asp-auto-hide-effect</span>=<span class="text-orange-400">"slide-up"</span>
+ <span class="text-blue-400">class</span>=<span class="text-orange-400">"fixed top-4 right-4 bg-green-500 text-white p-4 rounded-lg"</span>&gt;
+ File uploaded successfully!
+&lt;/<span class="text-purple-400">div</span>&gt;</code></pre>
+ </div>
+ </div>
+
+ <!-- Data Display Helpers -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Data Display Helpers</h2>
+ <div class="grid md:grid-cols-2 gap-4 mb-6">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">&lt;display&gt;</h3>
+ <p class="text-sm text-zinc-400 mb-2">Render display templates for model properties.</p>
+ <code class="text-xs bg-white/[0.06] px-2 py-1 rounded">&lt;display for="CreatedDate" /&gt;</code>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">&lt;display-name&gt;</h3>
+ <p class="text-sm text-zinc-400 mb-2">Render display name from model metadata.</p>
+ <code class="text-xs bg-white/[0.06] px-2 py-1 rounded">&lt;display-name for="Email" /&gt;</code>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">&lt;editor&gt;</h3>
+ <p class="text-sm text-zinc-400 mb-2">Render editor templates for model properties.</p>
+ <code class="text-xs bg-white/[0.06] px-2 py-1 rounded">&lt;editor for="Email" /&gt;</code>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">asp-description-for</h3>
+ <p class="text-sm text-zinc-400 mb-2">Render description from [Description] attribute.</p>
+ <code class="text-xs bg-white/[0.06] px-2 py-1 rounded">&lt;p asp-description-for="Email"&gt;&lt;/p&gt;</code>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">validation-message</h3>
+ <p class="text-sm text-zinc-400 mb-2">Styled validation messages with list support.</p>
+ <code class="text-xs bg-white/[0.06] px-2 py-1 rounded">&lt;validation-message asp-validation-for="Email" /&gt;</code>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">asp-display-for</h3>
+ <p class="text-sm text-zinc-400 mb-2">Append display template output to any element.</p>
+ <code class="text-xs bg-white/[0.06] px-2 py-1 rounded">&lt;span asp-display-for="Name"&gt;&lt;/span&gt;</code>
+ </div>
+ </div>
+ </div>
+
+ <!-- Content Helpers -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Content Helpers</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">asp-markdown</h3>
+ <p class="text-sm text-zinc-400">Render Markdown content to HTML. Uses Markdig with sanitization via HtmlSanitizer for safe output.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">asp-truncate</h3>
+ <p class="text-sm text-zinc-400">Truncate text to a specified character length with an optional suffix (default: "...").</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">asp-time-ago</h3>
+ <p class="text-sm text-zinc-400">Display dates as relative time strings like "5 minutes ago" or "2 days ago".</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">asp-highlight</h3>
+ <p class="text-sm text-zinc-400">Highlight search terms within text content with customizable highlighting styles.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Complete Example -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Complete Example</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+<pre><code><span class="text-zinc-500">&lt;!-- Registration form with all tag helpers --&gt;</span>
+&lt;<span class="text-purple-400">alert</span> <span class="text-blue-400">asp-if</span>=<span class="text-orange-400">"TempData[\"Success\"] != null"</span>
+ <span class="text-blue-400">alert-type</span>=<span class="text-orange-400">"success"</span>
+ <span class="text-blue-400">dismissible</span>=<span class="text-orange-400">"true"</span>
+ <span class="text-blue-400">asp-auto-hide</span>=<span class="text-orange-400">"true"</span>
+ <span class="text-blue-400">asp-auto-hide-delay</span>=<span class="text-orange-400">"6"</span>&gt;
+ <span class="text-purple-400">@</span>TempData["Success"]
+&lt;/<span class="text-purple-400">alert</span>&gt;
+
+&lt;<span class="text-purple-400">form</span> <span class="text-blue-400">method</span>=<span class="text-orange-400">"post"</span>&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"FirstName"</span> <span class="text-blue-400">required</span>=<span class="text-orange-400">"true"</span> /&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"LastName"</span> <span class="text-blue-400">required</span>=<span class="text-orange-400">"true"</span> /&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"Email"</span> <span class="text-blue-400">input-type</span>=<span class="text-orange-400">"email"</span> /&gt;
+ &lt;<span class="text-purple-400">form-group</span> <span class="text-blue-400">asp-for</span>=<span class="text-orange-400">"Password"</span> <span class="text-blue-400">input-type</span>=<span class="text-orange-400">"password"</span> <span class="text-blue-400">help-text</span>=<span class="text-orange-400">"8+ characters"</span> /&gt;
+ &lt;<span class="text-purple-400">button</span> <span class="text-blue-400">asp-enabled</span>=<span class="text-orange-400">"Model.CanSubmit"</span> <span class="text-blue-400">type</span>=<span class="text-orange-400">"submit"</span>
+ <span class="text-blue-400">class</span>=<span class="text-orange-400">"bg-blue-600 text-white px-4 py-2 rounded"</span>&gt;Register&lt;/<span class="text-purple-400">button</span>&gt;
+&lt;/<span class="text-purple-400">form</span>&gt;
+
+<span class="text-zinc-500">&lt;!-- Admin-only section --&gt;</span>
+&lt;<span class="text-purple-400">div</span> <span class="text-blue-400">asp-authz-policy</span>=<span class="text-orange-400">"AdminPolicy"</span>&gt;
+ &lt;<span class="text-purple-400">h2</span>&gt;Admin Panel&lt;/<span class="text-purple-400">h2</span>&gt;
+ &lt;<span class="text-purple-400">p</span>&gt;Created: &lt;<span class="text-purple-400">span</span> <span class="text-blue-400">asp-time-ago</span>=<span class="text-orange-400">"Model.CreatedDate"</span>&gt;&lt;/<span class="text-purple-400">span</span>&gt;&lt;/<span class="text-purple-400">p</span>&gt;
+&lt;/<span class="text-purple-400">div</span>&gt;</code></pre>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="ui.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Noundry.UI</h3>
+ <p class="text-sm text-zinc-400">73 full UI components with Alpine.js interactivity.</p>
+ </a>
+ <a href="tailbreeze.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Tailbreeze</h3>
+ <p class="text-sm text-zinc-400">Tailwind CSS integration without Node.js.</p>
+ </a>
+ <a href="authnz.html" class="block bg-zinc-950 rounded-lg p-4 hover:shadow-md transition-shadow">
+ <h3 class="font-semibold text-white mb-1">Authnz</h3>
+ <p class="text-sm text-zinc-400">OAuth authentication with built-in tag helpers.</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

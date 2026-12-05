@@ -1,462 +1,469 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: false, activeTab: 'authnznet' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" :class="{ 'dark': darkMode }">
+<html lang="en" x-data="{ activeTab: 'authnznet' }" class="dark">
 <head>
-    <title>Noundry Auth - Local OAuth Development Made Simple</title>
-    <%= head %>
+ <title>Noundry Auth - Local OAuth Development Made Simple</title>
+ <%= head %>
 </head>
-<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
-    <%= header %>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
 
-    <!-- Hero Section -->
-    <section class="pt-20 pb-16 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 dark:from-gray-900 dark:via-gray-800 dark:to-green-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <div class="inline-flex items-center px-4 py-2 bg-green-100 dark:bg-green-900 rounded-full text-green-700 dark:text-green-300 text-sm font-medium mb-6">
-                    Two Products, One Goal: OAuth Made Simple
-                </div>
-                <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-                    Noundry <span class="text-green-600 dark:text-green-400">Auth Suite</span>
-                </h1>
-                <p class="text-2xl text-gray-700 dark:text-gray-200 mb-4 font-medium">
-                    Stop wrestling with Identity Server. Ship OAuth in minutes.
-                </p>
-                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed max-w-4xl mx-auto">
-                    Two complementary tools: <strong>AuthnzNet</strong> (local OAuth server) + <strong>Noundry.Authnz</strong> (client library).
-                    Test locally, deploy anywhere.
-                </p>
-            </div>
+ <!-- Hero Section -->
+ <section class="pt-20 pb-16 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <div class="inline-flex items-center px-4 py-2 bg-emerald-500/10 rounded-full text-emerald-400 text-sm font-medium mb-6">
+ Two Products, One Goal: OAuth Made Simple
+ </div>
+ <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+ Noundry <span class="text-emerald-400">Auth Suite</span>
+ </h1>
+ <p class="text-2xl text-zinc-300 mb-4 font-medium">
+ Stop wrestling with Identity Server. Ship OAuth in minutes.
+ </p>
+ <p class="text-xl text-zinc-400 mb-8 leading-relaxed max-w-4xl mx-auto">
+ Two complementary tools: <strong>AuthnzNet</strong> (local OAuth server) + <strong>Noundry.Authnz</strong> (client library).
+ Test locally, deploy anywhere.
+ </p>
+ </div>
 
-            <!-- Two Products Overview -->
-            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg border-2 border-green-500">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">AuthnzNet</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Local OAuth Server + CLI</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">
-                        A full OAuth 2.0 / OpenID Connect <strong>server</strong> you run locally. Identity Server replacement for dev.
-                    </p>
-                    <div class="bg-gray-900 rounded-lg p-3 font-mono text-sm text-green-400 mb-4">
-                        <div>$ ndaz quickstart</div>
-                        <div>$ ndaz serve</div>
-                    </div>
-                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                        <li>- No external dependencies</li>
-                        <li>- No API keys needed</li>
-                        <li>- Works offline</li>
-                        <li>- Multi-tenant support</li>
-                    </ul>
-                </div>
+ <!-- Two Products Overview -->
+ <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+ <div class="bg-white/[0.02] rounded-xl p-8 shadow-lg border-2 border-green-500">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+ </svg>
+ </div>
+ <div>
+ <h3 class="text-xl font-bold text-white">AuthnzNet</h3>
+ <p class="text-sm text-zinc-500">Local OAuth Server + CLI</p>
+ </div>
+ </div>
+ <p class="text-zinc-400 mb-4">
+ The developer-first <strong>IdentityServer alternative</strong>. A full OAuth 2.0 + OIDC server delivered as a .NET CLI tool. Free forever.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-3 font-mono text-sm text-green-400 mb-4">
+ <div>$ ndaz quickstart</div>
+ <div>$ ndaz serve</div>
+ </div>
+ <ul class="text-sm text-zinc-500 space-y-1">
+ <li>- RS256 JWT + PKCE support</li>
+ <li>- OIDC compliant</li>
+ <li>- Multi-tenant architecture</li>
+ <li>- Built-in Login & Consent UI</li>
+ </ul>
+ </div>
 
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg border-2 border-blue-500">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Authnz</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">NuGet Client Library</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">
-                        A NuGet package that <strong>connects your app</strong> to any OAuth IdP - AuthnzNet locally, or Google/GitHub in prod.
-                    </p>
-                    <div class="bg-gray-900 rounded-lg p-3 font-mono text-sm text-blue-400 mb-4">
-                        <div>$ dotnet add package Noundry.Authnz</div>
-                    </div>
-                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                        <li>- Works with ANY IdP</li>
-                        <li>- Pre-configured providers</li>
-                        <li>- OnOAuthSuccess hooks</li>
-                        <li>- Beautiful TagHelpers</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+ <div class="bg-white/[0.02] rounded-xl p-8 shadow-lg border-2 border-blue-500">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <div>
+ <h3 class="text-xl font-bold text-white">Noundry.Authnz</h3>
+ <p class="text-sm text-zinc-500">NuGet Client Library</p>
+ </div>
+ </div>
+ <p class="text-zinc-400 mb-4">
+ A NuGet package that <strong>connects your app</strong> to any OAuth IdP - AuthnzNet locally, or Google/GitHub in prod.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-3 font-mono text-sm text-blue-400 mb-4">
+ <div>$ dotnet add package Noundry.Authnz</div>
+ </div>
+ <ul class="text-sm text-zinc-500 space-y-1">
+ <li>- Works with ANY IdP</li>
+ <li>- Pre-configured providers</li>
+ <li>- OnOAuthSuccess hooks</li>
+ <li>- Beautiful TagHelpers</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- How They Work Together -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">How They Work Together</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Use both for local dev, then swap AuthnzNet for real providers in production. Your app code stays the same.
-                </p>
-            </div>
+ <!-- How They Work Together -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">How They Work Together</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Use both for local dev, then swap AuthnzNet for real providers in production. Your app code stays the same.
+ </p>
+ </div>
 
-            <!-- Flow Diagram -->
-            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 mb-12">
-                <div class="grid md:grid-cols-3 gap-8 items-center">
-                    <!-- Development -->
-                    <div class="text-center">
-                        <div class="bg-green-100 dark:bg-green-900 rounded-lg p-6 mb-4">
-                            <h4 class="font-bold text-green-700 dark:text-green-300 mb-2">Development</h4>
-                            <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
-                                <div class="bg-white dark:bg-gray-700 rounded p-2">Your App</div>
-                                <div class="text-green-600">uses</div>
-                                <div class="bg-white dark:bg-gray-700 rounded p-2">Noundry.Authnz</div>
-                                <div class="text-green-600">connects to</div>
-                                <div class="bg-green-200 dark:bg-green-800 rounded p-2 font-semibold">AuthnzNet (local)</div>
-                            </div>
-                        </div>
-                        <p class="text-sm text-gray-500">No API keys, works offline</p>
-                    </div>
+ <!-- Flow Diagram -->
+ <div class="bg-white/[0.03] rounded-xl p-8 mb-12">
+ <div class="grid md:grid-cols-3 gap-8 items-center">
+ <!-- Development -->
+ <div class="text-center">
+ <div class="bg-emerald-500/10 rounded-lg p-6 mb-4">
+ <h4 class="font-bold text-emerald-400 mb-2">Development</h4>
+ <div class="text-sm text-zinc-500 space-y-2">
+ <div class="bg-white/[0.03] rounded p-2">Your App</div>
+ <div class="text-emerald-400">uses</div>
+ <div class="bg-white/[0.03] rounded p-2">Noundry.Authnz</div>
+ <div class="text-emerald-400">connects to</div>
+ <div class="bg-green-200 rounded p-2 font-semibold">AuthnzNet (local)</div>
+ </div>
+ </div>
+ <p class="text-sm text-zinc-500">No API keys, works offline</p>
+ </div>
 
-                    <!-- Arrow -->
-                    <div class="hidden md:flex justify-center items-center">
-                        <div class="text-center">
-                            <svg class="w-16 h-16 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                            <p class="text-sm text-gray-500 mt-2">Change config</p>
-                        </div>
-                    </div>
+ <!-- Arrow -->
+ <div class="hidden md:flex justify-center items-center">
+ <div class="text-center">
+ <svg class="w-16 h-16 text-zinc-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+ </svg>
+ <p class="text-sm text-zinc-500 mt-2">Change config</p>
+ </div>
+ </div>
 
-                    <!-- Production -->
-                    <div class="text-center">
-                        <div class="bg-blue-100 dark:bg-blue-900 rounded-lg p-6 mb-4">
-                            <h4 class="font-bold text-blue-700 dark:text-blue-300 mb-2">Production</h4>
-                            <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
-                                <div class="bg-white dark:bg-gray-700 rounded p-2">Your App</div>
-                                <div class="text-blue-600">uses</div>
-                                <div class="bg-white dark:bg-gray-700 rounded p-2">Noundry.Authnz</div>
-                                <div class="text-blue-600">connects to</div>
-                                <div class="bg-blue-200 dark:bg-blue-800 rounded p-2 font-semibold">Google / GitHub / Azure</div>
-                            </div>
-                        </div>
-                        <p class="text-sm text-gray-500">Same code, real IdPs</p>
-                    </div>
-                </div>
-            </div>
+ <!-- Production -->
+ <div class="text-center">
+ <div class="bg-indigo-500/10 rounded-lg p-6 mb-4">
+ <h4 class="font-bold text-indigo-400 mb-2">Production</h4>
+ <div class="text-sm text-zinc-500 space-y-2">
+ <div class="bg-white/[0.03] rounded p-2">Your App</div>
+ <div class="text-indigo-400">uses</div>
+ <div class="bg-white/[0.03] rounded p-2">Noundry.Authnz</div>
+ <div class="text-indigo-400">connects to</div>
+ <div class="bg-blue-200 rounded p-2 font-semibold">Google / GitHub / Azure</div>
+ </div>
+ </div>
+ <p class="text-sm text-zinc-500">Same code, real IdPs</p>
+ </div>
+ </div>
+ </div>
 
-            <!-- Code Example -->
-            <div class="bg-gray-900 rounded-xl p-8 shadow-lg">
-                <h3 class="text-xl font-semibold text-white mb-4">One Config Change, That's It</h3>
-                <div class="grid md:grid-cols-2 gap-8 font-mono text-sm">
-                    <div>
-                        <p class="text-green-400 mb-2">// appsettings.Development.json</p>
-                        <pre class="text-gray-300"><code>{
-  "OAuth": {
-    "Providers": {
-      "<span class="text-green-400">authnznet</span>": {
-        "ClientId": "client_xxx",
-        "ClientSecret": "secret_yyy",
-        "Authority": "<span class="text-green-400">https://localhost:5000</span>"
-      }
-    }
-  }
+ <!-- Code Example -->
+ <div class="bg-zinc-900 rounded-xl p-8 shadow-lg">
+ <h3 class="text-xl font-semibold text-white mb-4">One Config Change, That's It</h3>
+ <div class="grid md:grid-cols-2 gap-8 font-mono text-sm">
+ <div>
+ <p class="text-green-400 mb-2">// appsettings.Development.json</p>
+ <pre class="text-zinc-400"><code>{
+ "OAuth": {
+ "Providers": {
+ "<span class="text-green-400">authnznet</span>": {
+ "ClientId": "client_xxx",
+ "ClientSecret": "secret_yyy",
+ "Authority": "<span class="text-green-400">https://localhost:5000</span>"
+ }
+ }
+ }
 }</code></pre>
-                    </div>
-                    <div>
-                        <p class="text-blue-400 mb-2">// appsettings.Production.json</p>
-                        <pre class="text-gray-300"><code>{
-  "OAuth": {
-    "Providers": {
-      "<span class="text-blue-400">google</span>": {
-        "ClientId": "xxx.apps.googleusercontent.com",
-        "ClientSecret": "your-secret"
-      }
-    }
-  }
+ </div>
+ <div>
+ <p class="text-blue-400 mb-2">// appsettings.Production.json</p>
+ <pre class="text-zinc-400"><code>{
+ "OAuth": {
+ "Providers": {
+ "<span class="text-blue-400">google</span>": {
+ "ClientId": "xxx.apps.googleusercontent.com",
+ "ClientSecret": "your-secret"
+ }
+ }
+ }
 }</code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- Product Tabs -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Tab Buttons -->
-            <div class="flex justify-center mb-12">
-                <div class="bg-white dark:bg-gray-900 rounded-lg p-1 shadow-lg inline-flex">
-                    <button
-                        @click="activeTab = 'authnznet'"
-                        :class="activeTab === 'authnznet' ? 'bg-green-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'"
-                        class="px-6 py-3 rounded-lg font-semibold transition-colors">
-                        AuthnzNet (Server)
-                    </button>
-                    <button
-                        @click="activeTab = 'authnz'"
-                        :class="activeTab === 'authnz' ? 'bg-blue-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'"
-                        class="px-6 py-3 rounded-lg font-semibold transition-colors">
-                        Noundry.Authnz (Library)
-                    </button>
-                </div>
-            </div>
+ <!-- Product Tabs -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <!-- Tab Buttons -->
+ <div class="flex justify-center mb-12">
+ <div class="bg-zinc-950 rounded-lg p-1 shadow-lg inline-flex">
+ <button
+ @click="activeTab = 'authnznet'"
+ :class="activeTab === 'authnznet' ? 'bg-green-600 text-white' : 'text-zinc-400 hover:bg-white/[0.06]'"
+ class="px-6 py-3 rounded-lg font-semibold transition-colors">
+ AuthnzNet (Server)
+ </button>
+ <button
+ @click="activeTab = 'authnz'"
+ :class="activeTab === 'authnz' ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-white/[0.06]'"
+ class="px-6 py-3 rounded-lg font-semibold transition-colors">
+ Noundry.Authnz (Library)
+ </button>
+ </div>
+ </div>
 
-            <!-- AuthnzNet Tab Content -->
-            <div x-show="activeTab === 'authnznet'" x-transition>
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">AuthnzNet</h2>
-                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                        A local OAuth 2.0 server you control. Identity Server replacement for development.
-                    </p>
-                </div>
+ <!-- AuthnzNet Tab Content -->
+ <div x-show="activeTab === 'authnznet'" x-transition>
+ <div class="text-center mb-12">
+ <h2 class="text-4xl font-bold text-white mb-4">
+ AuthnzNet
+ </h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ OAuth 2.0 + OIDC server in three commands. The developer-first IdentityServer alternative — free forever.
+ </p>
+ </div>
 
-                <!-- Quick Start -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">60-Second Setup</h3>
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="space-y-4">
-                            <div class="flex items-start">
-                                <span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</span>
-                                <div>
-                                    <p class="font-semibold text-gray-900 dark:text-white">Install the CLI</p>
-                                    <code class="text-sm text-green-600 dark:text-green-400">dotnet tool install -g Noundry.AuthnzNet.CLI</code>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</span>
-                                <div>
-                                    <p class="font-semibold text-gray-900 dark:text-white">Create tenant, client, user</p>
-                                    <code class="text-sm text-green-600 dark:text-green-400">ndaz quickstart</code>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</span>
-                                <div>
-                                    <p class="font-semibold text-gray-900 dark:text-white">Start the server</p>
-                                    <code class="text-sm text-green-600 dark:text-green-400">ndaz serve</code>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bg-gray-900 rounded-lg p-4 font-mono text-sm text-gray-300">
-                            <p class="text-gray-500 mb-2"># Output from ndaz quickstart:</p>
-                            <pre>OAuth Configuration
+ <!-- Quick Start -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg mb-8">
+ <h3 class="text-2xl font-bold text-white mb-6">60-Second Setup</h3>
+ <div class="grid md:grid-cols-2 gap-8">
+ <div class="space-y-4">
+ <div class="flex items-start">
+ <span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</span>
+ <div>
+ <p class="font-semibold text-white">Install the CLI</p>
+ <code class="text-sm text-emerald-400">dotnet tool install -g Noundry.AuthnzNet.CLI</code>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</span>
+ <div>
+ <p class="font-semibold text-white">Create tenant, client, user</p>
+ <code class="text-sm text-emerald-400">ndaz quickstart</code>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</span>
+ <div>
+ <p class="font-semibold text-white">Start the server</p>
+ <code class="text-sm text-emerald-400">ndaz serve</code>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400">
+ <p class="text-zinc-500 mb-2"># Output from ndaz quickstart:</p>
+ <pre>OAuth Configuration
 +---------------+------------------------------+
-| Authority     | https://localhost:5000       |
-| Client ID     | client_4d47e486494d4ab68     |
-| Client Secret | 1IHI0Wvw1cQQuEJAnsNciWR1     |
+| Authority | https://localhost:5000 |
+| Client ID | client_4d47e486494d4ab68 |
+| Client Secret | 1IHI0Wvw1cQQuEJAnsNciWR1 |
 +---------------+------------------------------+
 
 Test User
 +----------+---------------+
-| Email    | dev@localhost |
-| Password | Password123!  |
+| Email | dev@localhost |
+| Password | Password123! |
 +----------+---------------+</pre>
-                        </div>
-                    </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
-                <!-- Features Grid -->
-                <div class="grid md:grid-cols-3 gap-6 mb-8">
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 text-center">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-2">All OAuth Flows</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Authorization Code, Client Credentials, Password, Refresh Token</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 text-center">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                        </div>
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Multi-Tenant</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Multiple organizations, users, and clients with full isolation</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-6 text-center">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Dashboard + CLI</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Web UI at localhost:5000/dashboard or use the ndaz CLI</p>
-                    </div>
-                </div>
+ <!-- Features Grid -->
+ <div class="grid md:grid-cols-3 gap-6 mb-8">
+ <div class="bg-zinc-950 rounded-xl p-6 text-center">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h4 class="font-semibold text-white mb-2">RS256 JWT + PKCE</h4>
+ <p class="text-sm text-zinc-500">RSA-2048 asymmetric signing with automatic key generation and S256 PKCE for secure public clients</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-6 text-center">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+ </svg>
+ </div>
+ <h4 class="font-semibold text-white mb-2">Multi-Tenant</h4>
+ <p class="text-sm text-zinc-500">Multiple organizations, users, and clients with full isolation</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-6 text-center">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <h4 class="font-semibold text-white mb-2">OIDC Compliant</h4>
+ <p class="text-sm text-zinc-500">Full OpenID Connect with discovery endpoints, JWKS, built-in login & consent UI. .NET 10 compatible.</p>
+ </div>
+ </div>
 
-                <!-- Endpoints -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Standard OAuth Endpoints</h3>
-                    <div class="grid md:grid-cols-2 gap-4 font-mono text-sm">
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3">
-                            <span class="text-green-600">GET</span> /.well-known/openid-configuration
-                        </div>
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3">
-                            <span class="text-green-600">POST</span> /oauth/authorize
-                        </div>
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3">
-                            <span class="text-green-600">POST</span> /oauth/token
-                        </div>
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3">
-                            <span class="text-green-600">GET</span> /api/profile (userinfo)
-                        </div>
-                    </div>
-                </div>
-            </div>
+ <!-- Endpoints -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <h3 class="text-xl font-semibold text-white mb-4">Standard OAuth Endpoints</h3>
+ <div class="grid md:grid-cols-2 gap-4 font-mono text-sm">
+ <div class="bg-white/[0.03] rounded p-3">
+ <span class="text-emerald-400">GET</span> /.well-known/openid-configuration
+ </div>
+ <div class="bg-white/[0.03] rounded p-3">
+ <span class="text-emerald-400">POST</span> /oauth/authorize
+ </div>
+ <div class="bg-white/[0.03] rounded p-3">
+ <span class="text-emerald-400">POST</span> /oauth/token
+ </div>
+ <div class="bg-white/[0.03] rounded p-3">
+ <span class="text-emerald-400">GET</span> /api/profile (userinfo)
+ </div>
+ </div>
+ </div>
+ </div>
 
-            <!-- Noundry.Authnz Tab Content -->
-            <div x-show="activeTab === 'authnz'" x-transition>
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Noundry.Authnz</h2>
-                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                        NuGet package to integrate ANY OAuth IdP into your .NET app. Works with AuthnzNet locally or real providers in production.
-                    </p>
-                </div>
+ <!-- Noundry.Authnz Tab Content -->
+ <div x-show="activeTab === 'authnz'" x-transition>
+ <div class="text-center mb-12">
+ <h2 class="text-4xl font-bold text-white mb-4">Noundry.Authnz</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ NuGet package to integrate ANY OAuth IdP into your .NET app. Works with AuthnzNet locally or real providers in production.
+ </p>
+ </div>
 
-                <!-- Quick Start -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg mb-8">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">5-Minute Integration</h3>
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <div class="space-y-4">
-                            <div class="flex items-start">
-                                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</span>
-                                <div>
-                                    <p class="font-semibold text-gray-900 dark:text-white">Install Package</p>
-                                    <code class="text-sm text-blue-600 dark:text-blue-400">dotnet add package Noundry.Authnz</code>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</span>
-                                <div>
-                                    <p class="font-semibold text-gray-900 dark:text-white">Add Services</p>
-                                    <code class="text-sm text-blue-600 dark:text-blue-400">builder.Services.AddNoundryOAuth(config)</code>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</span>
-                                <div>
-                                    <p class="font-semibold text-gray-900 dark:text-white">Use Middleware</p>
-                                    <code class="text-sm text-blue-600 dark:text-blue-400">app.UseNoundryOAuth()</code>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bg-gray-900 rounded-lg p-4 font-mono text-sm text-gray-300 overflow-x-auto">
-                            <pre><code><span class="text-purple-400">using</span> Noundry.Authnz.Extensions;
+ <!-- Quick Start -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg mb-8">
+ <h3 class="text-2xl font-bold text-white mb-6">5-Minute Integration</h3>
+ <div class="grid md:grid-cols-2 gap-8">
+ <div class="space-y-4">
+ <div class="flex items-start">
+ <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</span>
+ <div>
+ <p class="font-semibold text-white">Install Package</p>
+ <code class="text-sm text-indigo-400">dotnet add package Noundry.Authnz</code>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</span>
+ <div>
+ <p class="font-semibold text-white">Add Services</p>
+ <code class="text-sm text-indigo-400">builder.Services.AddNoundryOAuth(config)</code>
+ </div>
+ </div>
+ <div class="flex items-start">
+ <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</span>
+ <div>
+ <p class="font-semibold text-white">Use Middleware</p>
+ <code class="text-sm text-indigo-400">app.UseNoundryOAuth()</code>
+ </div>
+ </div>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> Noundry.Authnz.Extensions;
 
 builder.Services.<span class="text-blue-400">AddNoundryOAuth</span>(config, <span class="text-blue-400">options</span> =>
 {
-    options.<span class="text-green-400">OnOAuthSuccess</span> = <span class="text-purple-400">async</span> ctx =>
-    {
-        <span class="text-gray-500">// Create local user account</span>
-        <span class="text-purple-400">return</span> OAuthSuccessResult.WithClaims(
-            <span class="text-purple-400">new</span> Claim(<span class="text-orange-400">"user_id"</span>, user.Id)
-        );
-    };
+ options.<span class="text-green-400">OnOAuthSuccess</span> = <span class="text-purple-400">async</span> ctx =>
+ {
+ <span class="text-zinc-500">// Create local user account</span>
+ <span class="text-purple-400">return new</span> OAuthSuccessResult
+ {
+ AdditionalClaims = <span class="text-purple-400">new</span> List&lt;Claim&gt;
+ {
+ <span class="text-purple-400">new</span>(<span class="text-orange-400">"app_user_id"</span>, user.Id.ToString())
+ }
+ };
+ };
 });
 
 app.<span class="text-blue-400">UseNoundryOAuth</span>();</code></pre>
-                        </div>
-                    </div>
-                </div>
+ </div>
+ </div>
+ </div>
 
-                <!-- Providers Grid -->
-                <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
-                        <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"></path>
-                            </svg>
-                        </div>
-                        <p class="text-sm font-semibold text-gray-900 dark:text-white">AuthnzNet</p>
-                        <p class="text-xs text-gray-500">Local</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
-                        <div class="w-10 h-10 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg>
-                        </div>
-                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Google</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
-                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0h11.5v11.5H0V0zm12.5 0H24v11.5H12.5V0zM0 12.5h11.5V24H0V12.5zm12.5 0H24V24H12.5V12.5z"/></svg>
-                        </div>
-                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Microsoft</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
-                        <div class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-gray-700 dark:text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        </div>
-                        <p class="text-sm font-semibold text-gray-900 dark:text-white">GitHub</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
-                        <div class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-gray-700 dark:text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/></svg>
-                        </div>
-                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Apple</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-900 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
-                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
-                        </div>
-                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Custom</p>
-                    </div>
-                </div>
+ <!-- Providers Grid -->
+ <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+ <div class="bg-zinc-950 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
+ <div class="w-10 h-10 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-2">
+ <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"></path>
+ </svg>
+ </div>
+ <p class="text-sm font-semibold text-white">AuthnzNet</p>
+ <p class="text-xs text-zinc-500">Local</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
+ <div class="w-10 h-10 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-2">
+ <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg>
+ </div>
+ <p class="text-sm font-semibold text-white">Google</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
+ <div class="w-10 h-10 bg-indigo-500/10 rounded-full flex items-center justify-center mx-auto mb-2">
+ <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0h11.5v11.5H0V0zm12.5 0H24v11.5H12.5V0zM0 12.5h11.5V24H0V12.5zm12.5 0H24V24H12.5V12.5z"/></svg>
+ </div>
+ <p class="text-sm font-semibold text-white">Microsoft</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
+ <div class="w-10 h-10 bg-white/[0.05] rounded-full flex items-center justify-center mx-auto mb-2">
+ <svg class="w-5 h-5 text-zinc-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+ </div>
+ <p class="text-sm font-semibold text-white">GitHub</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
+ <div class="w-10 h-10 bg-white/[0.05] rounded-full flex items-center justify-center mx-auto mb-2">
+ <svg class="w-5 h-5 text-zinc-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09z"/></svg>
+ </div>
+ <p class="text-sm font-semibold text-white">Apple</p>
+ </div>
+ <div class="bg-zinc-950 rounded-xl p-4 text-center hover:shadow-lg transition-shadow">
+ <div class="w-10 h-10 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-2">
+ <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+ </div>
+ <p class="text-sm font-semibold text-white">Custom</p>
+ </div>
+ </div>
 
-                <!-- OAuth Success Handling -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="flex items-center mb-4">
-                        <span class="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-xs font-semibold px-2 py-1 rounded mr-3">v1.2.0</span>
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">OAuth Success Handling</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">
-                        Create local user accounts after OAuth success. No boilerplate "OAuthSuccess" catch pages.
-                    </p>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                            <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">OnOAuthSuccess delegate</p>
-                            <p class="text-xs text-gray-500">Simple inline handler in Program.cs</p>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                            <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">IOAuthSuccessHandler interface</p>
-                            <p class="text-xs text-gray-500">Full DI support for complex scenarios</p>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                            <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">New/Returning User Detection</p>
-                            <p class="text-xs text-gray-500">Different handlers for onboarding vs login</p>
-                        </div>
-                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                            <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Custom Claims Injection</p>
-                            <p class="text-xs text-gray-500">Add user_id, roles, permissions to cookie</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- OAuth Success Handling -->
+ <div class="bg-zinc-950 rounded-xl p-8 shadow-lg">
+ <div class="flex items-center mb-4">
+ <span class="bg-indigo-500/10 text-indigo-400 text-xs font-semibold px-2 py-1 rounded mr-3">v1.3.0</span>
+ <h3 class="text-xl font-semibold text-white">OAuth Success Handling</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">
+ Create local user accounts after OAuth success. No boilerplate "OAuthSuccess" catch pages.
+ </p>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <p class="text-sm font-semibold text-zinc-400 mb-2">OnOAuthSuccess delegate</p>
+ <p class="text-xs text-zinc-500">Simple inline handler in Program.cs</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <p class="text-sm font-semibold text-zinc-400 mb-2">IOAuthSuccessHandler interface</p>
+ <p class="text-xs text-zinc-500">Full DI support for complex scenarios</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <p class="text-sm font-semibold text-zinc-400 mb-2">New/Returning User Detection</p>
+ <p class="text-xs text-zinc-500">Different handlers for onboarding vs login</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <p class="text-sm font-semibold text-zinc-400 mb-2">Custom Claims Injection</p>
+ <p class="text-xs text-zinc-500">Add user_id, roles, permissions to cookie</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-    <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-br from-green-600 to-emerald-700 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold mb-4">Ready to Simplify OAuth?</h2>
-            <p class="text-xl text-green-100 mb-8 max-w-3xl mx-auto">
-                Stop fighting with Identity Server. Test OAuth locally in 60 seconds.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                <a href="#" class="bg-white text-green-600 hover:bg-green-50 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
-                    Get AuthnzNet (Server)
-                </a>
-                <a href="#" class="border-2 border-white text-white hover:bg-white hover:text-green-600 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
-                    Get Noundry.Authnz (Library)
-                </a>
-            </div>
+ <!-- CTA Section -->
+ <section class="py-20 bg-zinc-950 text-white">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ <h2 class="text-4xl font-bold mb-4">Setting Up OAuth Shouldn't Take Days</h2>
+ <p class="text-xl text-green-100 mb-8 max-w-3xl mx-auto">
+ Install a dotnet tool, run quickstart, and you have a complete OAuth server. Free forever — no license fees, no usage limits.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+ <a href="https://authnz.net" class="bg-white/[0.02] text-emerald-400 hover:bg-emerald-500/10 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+ Visit authnz.net
+ </a>
+ <a href="docs/authnz.html" class="border-2 border-white text-white hover:bg-white/[0.02] hover:text-emerald-400 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+ View Documentation
+ </a>
+ </div>
 
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <div class="bg-black/20 rounded-lg p-4 font-mono text-sm">
-                    <span class="text-green-300">$</span> dotnet tool install -g Noundry.AuthnzNet.CLI
-                </div>
-                <div class="bg-black/20 rounded-lg p-4 font-mono text-sm">
-                    <span class="text-blue-300">$</span> dotnet add package Noundry.Authnz
-                </div>
-            </div>
-        </div>
-    </section>
-    <%= footer %>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <div class="bg-black/20 rounded-lg p-4 font-mono text-sm">
+ <span class="text-green-300">$</span> dotnet tool install -g Noundry.AuthnzNet.CLI
+ </div>
+ <div class="bg-black/20 rounded-lg p-4 font-mono text-sm">
+ <span class="text-blue-300">$</span> dotnet add package Noundry.Authnz
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
 </body>
 </html>

@@ -1,1405 +1,1321 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: false }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" :class="{ 'dark': darkMode }">
+<html lang="en" class="dark">
 <head>
-    <title>Noundry Libraries - Modern .NET Development Platform</title>
-    <%= head %>
+ <title>Noundry Libraries - Modern .NET Development Platform</title>
+ <%= head %>
 </head>
-<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
-    <%= header %>
-
-    <!-- Hero Section -->
-    <section class="pt-20 pb-16 bg-gradient-to-br from-primary-50 to-white dark:from-gray-900 dark:to-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-                    Noundry <span class="text-primary-600 dark:text-primary-400">Libraries</span>
-                </h1>
-                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed max-w-3xl mx-auto">
-                    Comprehensive collection of modern .NET libraries designed to accelerate development with clean architecture, performance, and developer experience in mind.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="getting-started.html" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
-                        Quick Start Guide
-                    </a>
-                    <a href="docs.html" class="border-2 border-primary-600 text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
-                        View Documentation
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Libraries Section -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Core Libraries</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Zero-dependency foundation libraries for essential functionality.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-2 gap-8 mb-16">
-                <!-- Noundry.Assertive -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Noundry.Assertive</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Fluent assertion library that makes your tests readable, intuitive, and expressive with zero runtime dependencies.</p>
-                    
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Key Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Fluent and readable assertions
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Zero runtime dependencies
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Comprehensive type support
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-primary-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Clear error messages
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="mb-6 bg-gray-900 dark:bg-gray-700 rounded-lg p-4">
-                        <div class="text-sm font-mono text-gray-300">
-                            <div class="text-accent-500 mb-2">$ dotnet add package Noundry.Assertive</div>
-                            <div class="text-gray-500">// Usage example</div>
-                            <div class="text-orange-400">"Hello, World!"</div>
-                            <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="text-green-400">Assert</span>()</div>
-                            <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="text-green-400">IsNotNull</span>()</div>
-                            <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="text-green-400">IsEqualTo</span>(<span class="text-orange-400">"Hello, World!"</span>);</div>
-                        </div>
-                    </div>
-                    
-                    <a href="assertive.html" class="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold hover:text-primary-700 dark:hover:text-primary-300">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Guardian -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-accent-100 dark:bg-accent-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-accent-600 dark:text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Noundry.Guardian</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Lightweight guard clauses for validating method parameters and ensuring defensive programming practices.</p>
-                    
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Key Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Comprehensive validation
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Performance optimized
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Type-safe generics
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                CallerArgumentExpression support
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="mb-6 bg-gray-900 dark:bg-gray-700 rounded-lg p-4">
-                        <div class="text-sm font-mono text-gray-300">
-                            <div class="text-accent-500 mb-2">$ dotnet add package Noundry.Guardian</div>
-                            <div class="text-gray-500">// Usage example</div>
-                            <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">user</span>);</div>
-                            <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">email</span>);</div>
-                            <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">age</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">120</span>);</div>
-                        </div>
-                    </div>
-                    
-                    <a href="guardian.html" class="inline-flex items-center text-accent-600 dark:text-accent-400 font-semibold hover:text-accent-700 dark:hover:text-accent-300">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Engine -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Noundry.Engine</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Modern CLI deployment platform with GitHub integration. Deploy applications with zero-downtime, real-time logs, and complete resource management, self-hosted or on a VM on any cloud.</p>
-
-                    <div class="mb-6 flex items-start space-x-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-                        <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <div class="text-sm">
-                            <p class="text-blue-800 dark:text-blue-300"><strong>CLI Tool:</strong> Free & Open Source</p>
-                            <p class="text-blue-700 dark:text-blue-400"><strong>Platform (API + Web):</strong> Free tier available, paid plans for production</p>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Key Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                GitHub integration & webhooks
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Zero-downtime deployments
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-tenant architecture
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Real-time logs & monitoring
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mb-6 bg-gray-900 dark:bg-gray-700 rounded-lg p-4">
-                        <div class="text-sm font-mono text-gray-300">
-                            <div class="text-gray-500 mb-2"># Install CLI (Free & OSS)</div>
-                            <div class="text-red-500 mb-2">$ dotnet tool install --global Noundry.Engine.Cli</div>
-                            <div class="text-gray-500 mt-3"># Deploy your app</div>
-                            <div class="text-red-500">$ engine deploy</div>
-                        </div>
-                    </div>
-
-                    <a href="engine.html" class="inline-flex items-center text-red-600 dark:text-red-400 font-semibold hover:text-red-700 dark:hover:text-red-300">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Sentinel -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Noundry.Sentinel</h3>
-                        <span class="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">NEW</span>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Self-hosted APM platform with runtime metrics, exception tracking, log aggregation, and multi-tenant support. Add monitoring with just 2 lines of code.</p>
-
-                    <div class="mb-6 flex items-start space-x-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-                        <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <div class="text-sm">
-                            <p class="text-blue-800 dark:text-blue-300"><strong>Client SDK:</strong> NuGet package for .NET apps</p>
-                            <p class="text-blue-700 dark:text-blue-400"><strong>Dashboard:</strong> Self-hosted or managed service available</p>
-                        </div>
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Key Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Runtime metrics (CPU, memory, GC)
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Exception tracking with stack traces
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                HTTP request monitoring
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Log aggregation (replaces Logably)
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-tenant architecture
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mb-6 bg-gray-900 dark:bg-gray-700 rounded-lg p-4">
-                        <div class="text-sm font-mono text-gray-300">
-                            <div class="text-gray-500 mb-2"># Install Sentinel Client</div>
-                            <div class="text-blue-400 mb-2">$ dotnet add package Noundry.Sentinel.Client</div>
-                            <div class="text-gray-500 mt-3"># Optional: Serilog Integration</div>
-                            <div class="text-blue-400">$ dotnet add package Noundry.Sentinel.Serilog</div>
-                        </div>
-                    </div>
-
-                    <a href="sentinel.html" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-700 dark:hover:text-blue-300">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Web Development Libraries -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Web Development</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Modern web application building blocks with UI components and authentication.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Noundry.UI -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.UI</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Complete UI component library with Alpine.js integration and Tailwind CSS styling.</p>
-                    
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.UI
-                    </div>
-                    
-                    <a href="ui-components.html" class="inline-flex items-center text-purple-600 dark:text-purple-400 font-semibold">
-                        View Components
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.TagHelpers -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.TagHelpers</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">ASP.NET Core TagHelpers optimized for Tailwind CSS with built-in accessibility.</p>
-                    
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.TagHelpers
-                    </div>
-                    
-                    <a href="taghelpers.html" class="inline-flex items-center text-orange-600 dark:text-orange-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Blazor - Hidden for pre-launch -->
-                <div class="hidden bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Blazor</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">60+ Blazor components built on Tailwind CSS for Blazor WebAssembly and Server applications.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Blazor
-                    </div>
-
-                    <a href="blazor-ui.html" class="inline-flex items-center text-purple-600 dark:text-purple-400 font-semibold">
-                        View Components
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Tailbreeze -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Tailbreeze</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Zero-config Tailwind CSS integration for ASP.NET Core. Auto-installs CLI, watches for changes, and builds optimized CSS. No Node.js required.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Tailbreeze
-                    </div>
-
-                    <a href="tailbreeze.html" class="inline-flex items-center text-cyan-600 dark:text-cyan-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Authnz -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Authnz</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Sessionless OAuth 2.0 authentication for multiple providers with JWT token management.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Authnz
-                    </div>
-
-                    <a href="authnz.html" class="inline-flex items-center text-green-600 dark:text-green-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Sanquhar -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Sanquhar</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Modern .NET 9 mailing library with Razor template engine and multi-provider support (SMTP, SendGrid, Mailgun).</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Sanquhar
-                    </div>
-
-                    <a href="sanquhar.html" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.AuthnzNet -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-lime-100 dark:bg-lime-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-lime-600 dark:text-lime-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">AuthnzNet</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Complete OAuth 2.0 and OpenID Connect platform with full OIDC compliance (RS256, PKCE, ID tokens). Three-tier workflow: local dev, managed cloud staging at auth.authnz.net, then production IdPs. Multi-tenant, CLI-driven. Available at <a href="https://authnz.net" class="text-lime-600 dark:text-lime-400 underline font-semibold">authnz.net</a> with free and premium tiers.</p>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Key Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                All OAuth 2.0 grant types
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-tenant architecture
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Cloud service at auth.authnz.net
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Full OIDC compliance (RS256, PKCE)
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        <div class="text-gray-500 mb-2"># Sign up and use the API</div>
-                        <div class="text-lime-600">POST https://api.authnz.net/oauth/token</div>
-                        <div class="text-gray-500 mt-2"># Or use the CLI</div>
-                        <div class="text-lime-600">$ dotnet tool install --global Noundry.AuthnzNet.CLI</div>
-                    </div>
-
-                    <div class="bg-lime-50 dark:bg-lime-900/20 rounded-lg p-4 mb-4">
-                        <div class="text-sm text-lime-800 dark:text-lime-200">
-                            <strong>Free Tier:</strong> API access, CLI tools, 10K requests/month<br/>
-                            <strong>Premium:</strong> Unlimited requests, SLA, dedicated support
-                        </div>
-                    </div>
-
-                    <div class="flex gap-2">
-                        <a href="https://authnz.net" class="inline-flex items-center text-lime-600 dark:text-lime-400 font-semibold">
-                            Visit authnz.net
-                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                            </svg>
-                        </a>
-                        <span class="text-gray-400">|</span>
-                        <a href="authnznet.html" class="inline-flex items-center text-lime-600 dark:text-lime-400 font-semibold">
-                            Documentation
-                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Noundry Elements -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry Elements</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Lightweight form validation library with Web Component architecture, Alpine.js integration, and comprehensive validation support.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        npm install @noundryfx/noundry-elements
-                    </div>
-
-                    <a href="elements.html" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Security & Authentication -->
-    <section id="security" class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Security & Authentication</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Enterprise-grade authentication and security solutions for modern .NET applications.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <!-- Noundry.Authnz -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Authnz</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Sessionless OAuth 2.0 authentication library for ASP.NET Core supporting multiple providers with JWT token management.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Authnz
-                    </div>
-
-                    <a href="authnz.html" class="inline-flex items-center text-green-600 dark:text-green-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- AuthnzNet Platform -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-lime-100 dark:bg-lime-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-lime-600 dark:text-lime-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">authnz.net Platform</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Complete OAuth 2.0 and OpenID Connect platform with full OIDC compliance (RS256, PKCE, ID tokens). Three-tier workflow: local dev, managed cloud staging at auth.authnz.net, then production IdPs. Multi-tenant, CLI-driven. Available at <a href="https://authnz.net" class="text-lime-600 dark:text-lime-400 underline font-semibold">authnz.net</a> with free and premium tiers.</p>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Key Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                All OAuth 2.0 grant types
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-tenant architecture
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Cloud service at auth.authnz.net
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Full OIDC compliance (RS256, PKCE)
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        <div class="text-gray-500 mb-2"># Sign up and use the API</div>
-                        <div class="text-lime-600">POST https://api.authnz.net/oauth/token</div>
-                        <div class="text-gray-500 mt-2"># Or use the CLI</div>
-                        <div class="text-lime-600">$ dotnet tool install --global Noundry.AuthnzNet.CLI</div>
-                    </div>
-
-                    <div class="bg-lime-50 dark:bg-lime-900/20 rounded-lg p-4 mb-4">
-                        <div class="text-sm text-lime-800 dark:text-lime-200">
-                            <strong>Free Tier:</strong> API access, CLI tools, 10K requests/month<br/>
-                            <strong>Premium:</strong> Unlimited requests, SLA, dedicated support
-                        </div>
-                    </div>
-
-                    <div class="flex gap-2">
-                        <a href="https://authnz.net" class="inline-flex items-center text-lime-600 dark:text-lime-400 font-semibold">
-                            Visit authnz.net
-                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                            </svg>
-                        </a>
-                        <span class="text-gray-400">|</span>
-                        <a href="authnznet.html" class="inline-flex items-center text-lime-600 dark:text-lime-400 font-semibold">
-                            Documentation
-                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Data Access Libraries -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Data Access</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    High-performance data access and management with modern ORM and migration tools.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Noundry.Tuxedo -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Tuxedo</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Modern ORM combining the power of Dapper with additional functionality for rapid data access.</p>
-                    
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                High-performance queries
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-database support
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Built-in CRUD operations
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Tuxedo
-                    </div>
-                    
-                    <a href="tuxedo.html" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Tuxedo.Bowtie -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Tuxedo.Bowtie</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Database schema synchronization tool that keeps your database in sync with POCO model classes using attributes for tables, indexes, and constraints.</p>
-                    
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                POCO model-driven schema
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Automatic schema synchronization
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Attribute-driven configuration
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Tuxedo.Bowtie
-                    </div>
-                    
-                    <a href="bowtie.html" class="inline-flex items-center text-indigo-600 dark:text-indigo-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Tuxedo.Cufflink -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-rose-100 dark:bg-rose-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Tuxedo.Cufflink</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Fake data generation library and CLI for Tuxedo ORM. Generate realistic test data with automatic FK/PK relationship detection.</p>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-rose-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Intelligent fake data generation
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-rose-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Automatic FK/PK relationships
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-rose-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                JSON/JSONB column support
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Tuxedo.Cufflink
-                    </div>
-
-                    <a href="cufflink.html" class="inline-flex items-center text-rose-600 dark:text-rose-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Connector -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-teal-100 dark:bg-teal-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Connector</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Powerful, type-safe HTTP client library built on Refit with automatic authentication, LINQ querying, and enterprise-grade features.</p>
-                    
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-teal-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Strongly-typed API models
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-teal-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Automatic OAuth 2.0 auth
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-teal-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Advanced LINQ querying
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Connector
-                    </div>
-                    
-                    <a href="connector.html" class="inline-flex items-center text-teal-600 dark:text-teal-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Slurp -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Slurp</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">High-performance CSV to database ingestion tool capable of processing millions of rows in seconds with zero-allocation parsing.</p>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                100,000+ rows/second performance
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Smart schema inference
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-database support
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Slurp
-                    </div>
-
-                    <a href="slurp.html" class="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Streams -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-sky-100 dark:bg-sky-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Streams</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">High-performance event stream ingestion and relay service with 50K+ msg/sec throughput and sub-millisecond latency.</p>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-sky-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                50K+ messages/second
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-sky-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Durable SQLite persistence
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-sky-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Built-in relay with retry
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet tool install --global Noundry.Streams
-                    </div>
-
-                    <a href="streams.html" class="inline-flex items-center text-sky-600 dark:text-sky-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI/ML Libraries -->
-     <!--
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">AI & Machine Learning</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Unified AI infrastructure and tools for integrating multiple AI providers into your .NET applications.
-                </p>
-            </div>
-
-          
-        </div>
-    </section>
-    -->
-
-    <!-- Development Tools -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Development Tools</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Powerful tools to enhance your development workflow and deployment process.
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Noundry.DotEnvX -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Noundry.DotEnvX</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Enhanced .env file support with encryption, validation, and environment-specific configurations.</p>
-                    
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.DotEnvX
-                    </div>
-                    
-                    <a href="dotenvx.html" class="inline-flex items-center text-yellow-600 dark:text-yellow-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Sod -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-violet-100 dark:bg-violet-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-violet-600 dark:text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Noundry.Sod</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">Zod-inspired schema validation for .NET with fluent API, type-safe validation, and comprehensive error messages.</p>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Fluent, chainable API
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Type-safe with IntelliSense
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Transforms & refinements
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Sod
-                    </div>
-
-                    <a href="sod.html" class="inline-flex items-center text-violet-600 dark:text-violet-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- NoundryMCP -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">NoundryMCP</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Hosted Model Context Protocol (MCP) server that provides Noundry documentation directly to Claude with full-text search capabilities.</p>
-
-                    <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                        <p class="text-sm text-blue-800 dark:text-blue-300 mb-2">
-                            <strong>Hosted Service:</strong> The Noundry MCP server is hosted at <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded text-xs">https://mcp.noundry.ai/mcp</code>
-                        </p>
-                        <p class="text-sm text-blue-700 dark:text-blue-400">
-                            Users access it through Claude - no installation required.
-                        </p>
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Real-time Noundry documentation access
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Full-text search with ranking
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Seamless integration with Claude
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mb-4">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Add to Claude</h4>
-                        <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-3">
-                            <div class="text-gray-500 mb-1"># In Claude, add the MCP server:</div>
-                            <div class="text-indigo-600 dark:text-indigo-400">/mcp add https://mcp.noundry.ai/mcp</div>
-                        </div>
-                    </div>
-
-                    <a href="docs.html#noundry-mcp" class="inline-flex items-center text-indigo-600 dark:text-indigo-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- DotNetMCP -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">DotNetMCP</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">AI-powered MCP server delivering expert .NET knowledge to AI assistants. Curated documentation, migration guides, anti-pattern detection, and code analysis for .NET 8-10 and C# 12-14.</p>
-
-                    <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                        <p class="text-sm text-blue-800 dark:text-blue-300 mb-2">
-                            <strong>Hosted Service:</strong> Available at <code class="bg-blue-100 dark:bg-blue-800 px-2 py-1 rounded text-xs">https://dotnetmcp.com</code>
-                        </p>
-                        <p class="text-sm text-blue-700 dark:text-blue-400">
-                            Works with Claude Code, Cursor, Windsurf, and any MCP-compatible agent.
-                        </p>
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                50+ expert .NET guides with code examples
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Anti-pattern detection across 24+ patterns
-                            </li>
-                            <li class="flex items-center">
-                                <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Migration planning with risk assessments
-                            </li>
-                        </ul>
-                    </div>
-
-                    <a href="https://dotnetmcp.com" target="_blank" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold">
-                        Visit DotNetMCP.com
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.AIG (AI Gateway) -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.AIG</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Unified AI Gateway for .NET - Access OpenAI, Anthropic, Google Gemini, and more through a single, consistent API.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.AIG.Client
-                    </div>
-
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-900 dark:text-white mb-3">Features</h4>
-                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Multi-provider support (OpenAI, Anthropic, Google)
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Automatic failover and provider ordering
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Streaming responses & PromptBuilder API
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                ChainPromptBuilder for multi-step AI workflows
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Thread-safe, production-ready client
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Built-in analytics and logging with Tuxedo
-                            </li>
-                        </ul>
-                    </div>
-
-                    <a href="ai-gateway.html" class="inline-flex items-center text-indigo-600 dark:text-indigo-400 font-semibold">
-                        View Documentation
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>            
-            </div>
-        </div>
-    </section>
-
-    <!-- Automation & Scheduling Libraries -->
-    <section class="py-20 bg-white dark:bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Automation & Scheduling</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Job scheduling and automation tools for creating and managing scheduled tasks across platforms.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Noundry.Jobs -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Jobs</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Job scheduling library with database, file, HTTP/API, and email operations for automated tasks.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet add package Noundry.Jobs
-                    </div>
-
-                    <a href="jobs.html" class="inline-flex items-center text-orange-600 dark:text-orange-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Noundry.Jobs.Tool -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Noundry.Jobs.Tool (njobs CLI)</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Cross-platform CLI for creating and managing scheduled jobs using Task Scheduler or crontab.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet tool install --global Noundry.Jobs.Tool
-                    </div>
-
-                    <a href="jobs.html" class="inline-flex items-center text-orange-600 dark:text-orange-400 font-semibold">
-                        Learn More
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Templates Section -->
-    <section class="py-20 bg-gray-50 dark:bg-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Project Templates</h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                    Ready-to-use starter templates for rapid application development with pre-configured best practices.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- API Template -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">API Template</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Production-ready ASP.NET Core Web API template with authentication, swagger, logging, and best practices configured.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet new noundry-api -n MyApi
-                    </div>
-
-                    <a href="docs.html#templates" class="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-semibold">
-                        View Template
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- Web App Template -->
-                <div class="bg-white dark:bg-gray-900 rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-sky-100 dark:bg-sky-900 rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Web App Template</h3>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Full-stack web application template with Razor Pages, Tailwind CSS, Alpine.js, and Noundry.UI components.</p>
-
-                    <div class="text-sm font-mono bg-gray-100 dark:bg-gray-800 rounded p-2 mb-4">
-                        dotnet new noundry-app -n MyApp
-                    </div>
-
-                    <a href="docs.html#templates" class="inline-flex items-center text-sky-600 dark:text-sky-400 font-semibold">
-                        View Template
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold mb-4">Ready to Get Started?</h2>
-            <p class="text-xl text-primary-100 mb-8 max-w-3xl mx-auto">
-                Choose your libraries and start building amazing .NET applications with Noundry platform.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="getting-started.html" class="bg-white text-primary-600 hover:bg-primary-50 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
-                    Quick Start Guide
-                </a>
-                <a href="docs.html" class="border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
-                    View All Documentation
-                </a>
-            </div>
-        </div>
-    </section>
-    <%= footer %>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Hero Section -->
+ <section class="pt-20 pb-16 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+ Noundry <span class="text-indigo-400">Libraries</span>
+ </h1>
+ <p class="text-xl text-zinc-400 mb-8 leading-relaxed max-w-3xl mx-auto">
+ Comprehensive collection of modern .NET libraries designed to accelerate development with clean architecture, performance, and developer experience in mind.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="getting-started.html" class="bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+ Quick Start Guide
+ </a>
+ <a href="docs.html" class="border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+ View Documentation
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Core ORM Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Core ORM</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ High-performance data access with modern ORM, schema management, and audit logging.
+ </p>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-8 mb-16">
+ <!-- Noundry.Tuxedo -->
+ <div class="bg-white/[0.03] rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Tuxedo</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Modern ORM combining the power of Dapper with additional functionality for rapid data access.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ High-performance queries
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-database support
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Built-in CRUD operations
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Tuxedo
+ </div>
+
+ <a href="tuxedo.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Tuxedo.Bowtie -->
+ <div class="bg-white/[0.03] rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Tuxedo.Bowtie</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Database schema synchronization tool that keeps your database in sync with POCO model classes using attributes for tables, indexes, and constraints.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ POCO model-driven schema
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Automatic schema synchronization
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Attribute-driven configuration
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Tuxedo.Bowtie
+ </div>
+
+ <a href="bowtie.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Tuxedo.Exceptions -->
+ <div class="bg-white/[0.03] rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Tuxedo.Exceptions</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Strongly-typed database exception translation with async operation support across SQL Server, PostgreSQL, MySQL, and SQLite.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Tuxedo.Exceptions
+ </div>
+
+ <a href="tuxedo.html#exceptions" class="inline-flex items-center text-red-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Tuxedo.Auditor -->
+ <div class="bg-white/[0.03] rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Tuxedo.Auditor</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Automatic CRUD audit logging with database-specific JSON storage, soft delete detection, and configurable user providers.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Tuxedo.Auditor
+ </div>
+
+ <a href="tuxedo.html#auditor" class="inline-flex items-center text-amber-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Data & Integration Section -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Data & Integration</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Data ingestion, API integration, event streaming, and test data generation.
+ </p>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-8 mb-16">
+ <!-- Noundry.Connector -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-teal-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Connector</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Powerful, type-safe HTTP client library built on Refit with automatic authentication, LINQ querying, and enterprise-grade features.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-teal-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Strongly-typed API models
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-teal-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Automatic OAuth 2.0 auth
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-teal-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Rate Limiting & Caching
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Connector
+ </div>
+
+ <a href="connector.html" class="inline-flex items-center text-teal-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Slurp -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Slurp</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">High-performance CSV to database ingestion tool capable of processing millions of rows in seconds with zero-allocation parsing.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ 100,000+ rows/second performance
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Smart schema inference
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-emerald-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-database support
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Slurp
+ </div>
+
+ <a href="slurp.html" class="inline-flex items-center text-emerald-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Streams -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Streams</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">High-performance event stream ingestion and relay service with 50K+ msg/sec throughput and sub-millisecond latency.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-sky-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ 50K+ messages/second
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-sky-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Durable SQLite persistence
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-sky-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Built-in relay with retry
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet tool install --global Noundry.Streams.Service
+ </div>
+
+ <a href="streams.html" class="inline-flex items-center text-sky-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Tuxedo.Cufflink -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-rose-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Tuxedo.Cufflink</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Fake data generation library and CLI for Tuxedo ORM. Generate realistic test data with automatic FK/PK relationship detection.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-rose-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Intelligent fake data generation
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-rose-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Automatic FK/PK relationships
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-rose-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ JSON/JSONB column support
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Tuxedo.Cufflink
+ </div>
+
+ <a href="cufflink.html" class="inline-flex items-center text-rose-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Web & UI Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Web & UI</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Modern web application building blocks with UI components and Tailwind CSS integration.
+ </p>
+ </div>
+
+ <div class="grid lg:grid-cols-3 gap-8">
+ <!-- Noundry.UI -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.UI</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Complete UI component library with Alpine.js integration and Tailwind CSS styling.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.UI
+ </div>
+
+ <a href="ui-components.html" class="inline-flex items-center text-purple-400 font-semibold">
+ View Components
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.TagHelpers -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.TagHelpers</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">ASP.NET Core TagHelpers optimized for Tailwind CSS with built-in accessibility.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.TagHelpers
+ </div>
+
+ <a href="taghelpers.html" class="inline-flex items-center text-orange-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Blazor - Hidden for pre-launch -->
+ <div class="hidden bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Blazor</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">60+ Blazor components built on Tailwind CSS for Blazor WebAssembly and Server applications.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Blazor
+ </div>
+
+ <a href="blazor-ui.html" class="inline-flex items-center text-purple-400 font-semibold">
+ View Components
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Tailbreeze -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Tailbreeze</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Zero-config Tailwind CSS integration for ASP.NET Core. Auto-installs CLI, watches for changes, and builds optimized CSS. No Node.js required.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Tailbreeze
+ </div>
+
+ <a href="tailbreeze.html" class="inline-flex items-center text-cyan-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.RazorHelpers -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.RazorHelpers</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Fluent HTML builder for ASP.NET Core minimal APIs. Render Razor components as HTML strings or IResult responses with TableBuilder and SelectBuilder for typed collections.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.RazorHelpers
+ </div>
+
+ <a href="razorhelpers.html" class="inline-flex items-center text-purple-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Utilities Section -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Utilities</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Essential utility libraries for testing, validation, and configuration.
+ </p>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-8 mb-16">
+ <!-- Noundry.Assertive -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">Noundry.Assertive</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Fluent assertion library that makes your tests readable, intuitive, and expressive with zero runtime dependencies.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Key Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Fluent and readable assertions
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Zero runtime dependencies
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Comprehensive type support
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Clear error messages
+ </li>
+ </ul>
+ </div>
+
+ <div class="mb-6 bg-zinc-900 rounded-lg p-4">
+ <div class="text-sm font-mono text-zinc-400">
+ <div class="text-accent-500 mb-2">$ dotnet add package Noundry.Assertive</div>
+ <div class="text-zinc-500">// Usage example</div>
+ <div class="text-orange-400">"Hello, World!"</div>
+ <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="text-green-400">Assert</span>()</div>
+ <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="text-green-400">IsNotNull</span>()</div>
+ <div>&nbsp;&nbsp;&nbsp;&nbsp;.<span class="text-green-400">IsEqualTo</span>(<span class="text-orange-400">"Hello, World!"</span>);</div>
+ </div>
+ </div>
+
+ <a href="assertive.html" class="inline-flex items-center text-indigo-400 font-semibold hover:text-indigo-500">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Guardian -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">Noundry.Guardian</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Lightweight guard clauses for validating method parameters and ensuring defensive programming practices.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Key Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Comprehensive validation
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Performance optimized
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Type-safe generics
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-accent-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ CallerArgumentExpression support
+ </li>
+ </ul>
+ </div>
+
+ <div class="mb-6 bg-zinc-900 rounded-lg p-4">
+ <div class="text-sm font-mono text-zinc-400">
+ <div class="text-accent-500 mb-2">$ dotnet add package Noundry.Guardian</div>
+ <div class="text-zinc-500">// Usage example</div>
+ <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">Null</span>(<span class="text-blue-400">user</span>);</div>
+ <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">NullOrEmpty</span>(<span class="text-blue-400">email</span>);</div>
+ <div><span class="text-yellow-400">Guard</span>.<span class="text-green-400">Against</span>.<span class="text-green-400">OutOfRange</span>(<span class="text-blue-400">age</span>, <span class="text-orange-400">1</span>, <span class="text-orange-400">120</span>);</div>
+ </div>
+ </div>
+
+ <a href="guardian.html" class="inline-flex items-center text-emerald-400 font-semibold hover:text-emerald-500">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Sod -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-violet-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">Noundry.Sod</h3>
+ </div>
+ <p class="text-zinc-400 mb-6">Zod-inspired schema validation for .NET with fluent API, type-safe validation, and comprehensive error messages.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Fluent, chainable API
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Type-safe with IntelliSense
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-violet-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Transforms & refinements
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Sod
+ </div>
+
+ <a href="sod.html" class="inline-flex items-center text-violet-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.DotEnvX -->
+ <div class="bg-zinc-950 rounded-xl p-8 hover:shadow-lg transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.DotEnvX</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Enhanced .env file support with encryption, validation, and environment-specific configurations.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.DotEnvX
+ </div>
+
+ <a href="dotenvx.html" class="inline-flex items-center text-yellow-600 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Platform & AI Section -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Platform & AI</h2>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto">
+ Authentication, AI services, email, monitoring, job scheduling, and deployment platforms.
+ </p>
+ </div>
+
+ <div class="grid lg:grid-cols-3 gap-8">
+ <!-- Noundry.Authnz -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Authnz</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Sessionless OAuth 2.0 authentication library for ASP.NET Core supporting multiple providers with JWT token management.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Authnz
+ </div>
+
+ <a href="authnz.html" class="inline-flex items-center text-emerald-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- AuthnzNet Platform -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-lime-100 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">authnz.net Platform</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">The developer-first IdentityServer alternative. OAuth 2.0 + OIDC server delivered as a .NET CLI tool with RS256 JWT signing, PKCE support, and built-in login & consent UI. Multi-tenant, CLI-driven, free forever. Available at <a href="https://authnz.net" class="text-lime-600 underline font-semibold">authnz.net</a>.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Key Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ All OAuth 2.0 grant types
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-tenant architecture
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Built-in Login & Consent UI
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-lime-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Full OIDC compliance (RS256, PKCE)
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ <div class="text-zinc-500 mb-2"># Install and run in under 30 seconds</div>
+ <div class="text-lime-600">$ dotnet tool install --global Noundry.AuthnzNet.CLI</div>
+ <div class="text-lime-600">$ ndaz quickstart</div>
+ <div class="text-lime-600">$ ndaz serve</div>
+ </div>
+
+ <div class="bg-lime-50 rounded-lg p-4 mb-4">
+ <div class="text-sm text-lime-800">
+ <strong>Free forever</strong> — no license fees, no usage limits. One dotnet tool, nothing else to install.
+ </div>
+ </div>
+
+ <div class="flex gap-2">
+ <a href="https://authnz.net" class="inline-flex items-center text-lime-600 font-semibold">
+ Visit authnz.net
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ <span class="text-zinc-500">|</span>
+ <a href="https://authnz.net/docs" class="inline-flex items-center text-lime-600 font-semibold">
+ Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+
+ <!-- Noundry.Sanquhar -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Sanquhar</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Modern .NET 8-10 mailing library with Razor template engine and multi-provider support (SMTP, SendGrid, Mailgun).</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Sanquhar
+ </div>
+
+ <a href="sanquhar.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Engine -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">Noundry.Engine</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Modern CLI deployment platform with GitHub integration. Deploy applications with zero-downtime, real-time logs, and complete resource management, self-hosted or on a VM on any cloud.</p>
+
+ <div class="mb-6 flex items-start space-x-2 bg-indigo-500/10 border border-blue-200 rounded-lg p-3">
+ <svg class="w-5 h-5 text-indigo-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ <div class="text-sm">
+ <p class="text-blue-800"><strong>CLI Tool:</strong> Free & Open Source</p>
+ <p class="text-indigo-400"><strong>Platform (API + Web):</strong> Free — sign up to get started</p>
+ </div>
+ </div>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Key Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ GitHub integration & webhooks
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Zero-downtime deployments
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-tenant architecture
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Real-time logs & monitoring
+ </li>
+ </ul>
+ </div>
+
+ <div class="mb-6 bg-zinc-900 rounded-lg p-4">
+ <div class="text-sm font-mono text-zinc-400">
+ <div class="text-zinc-500 mb-2"># Install CLI (Free & OSS)</div>
+ <div class="text-red-500 mb-2">$ dotnet tool install --global Noundry.Engine.Cli</div>
+ <div class="text-zinc-500 mt-3"># Deploy your app</div>
+ <div class="text-red-500">$ engine deploy</div>
+ </div>
+ </div>
+
+ <a href="engine.html" class="inline-flex items-center text-red-400 font-semibold hover:text-red-700">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+
+
+ <!-- Noundry.AIGW -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.AIGW</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Unified AI Gateway for C# with multi-provider support (OpenAI, Anthropic, Google, Nebius). Features PromptBuilder, ChainPromptBuilder, streaming, and TOON serialization for ~40% token savings.</p>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Key Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-purple-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-provider fallback & streaming
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-purple-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ PromptBuilder & ChainPromptBuilder
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-purple-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ TOON serialization (~40% token savings)
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-purple-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Hosted API at api.noundry.ai (BYOK)
+ </li>
+ </ul>
+ </div>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.AIGW
+ </div>
+
+ <a href="ai-gateway.html" class="inline-flex items-center text-purple-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.AIG (AI Gateway) -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.AIG</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Unified AI Gateway for .NET - Access OpenAI, Anthropic, Google Gemini, and more through a single, consistent API.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.AIG.Client
+ </div>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-sm text-zinc-500">
+ <li class="flex items-start">
+ <svg class="w-5 h-5 text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-provider support (OpenAI, Anthropic, Google)
+ </li>
+ <li class="flex items-start">
+ <svg class="w-5 h-5 text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Automatic failover and provider ordering
+ </li>
+ <li class="flex items-start">
+ <svg class="w-5 h-5 text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Streaming responses & PromptBuilder API
+ </li>
+ <li class="flex items-start">
+ <svg class="w-5 h-5 text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ ChainPromptBuilder for multi-step AI workflows
+ </li>
+ <li class="flex items-start">
+ <svg class="w-5 h-5 text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Thread-safe, production-ready client
+ </li>
+ <li class="flex items-start">
+ <svg class="w-5 h-5 text-indigo-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Built-in analytics and logging with Tuxedo
+ </li>
+ </ul>
+ </div>
+
+ <a href="ai-gateway.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ View Documentation
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Jobs -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Jobs</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Job scheduling library with database, file, HTTP/API, and email operations for automated tasks.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet add package Noundry.Jobs
+ </div>
+
+ <a href="jobs.html" class="inline-flex items-center text-orange-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.Jobs.Tool -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.Jobs.Tool (njobs CLI)</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Cross-platform CLI for creating and managing scheduled jobs using Task Scheduler or crontab.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet tool install --global Noundry.Jobs.Tool
+ </div>
+
+ <a href="jobs.html" class="inline-flex items-center text-orange-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- Noundry.AuthnzNet.CLI -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-lime-100 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-bold text-white">Noundry.AuthnzNet.CLI (ndaz)</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">OAuth 2.0 + OIDC server as a CLI tool — install, quickstart, serve. The developer-first IdentityServer alternative.</p>
+
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-2 mb-4">
+ dotnet tool install --global Noundry.AuthnzNet.CLI
+ </div>
+
+ <a href="https://authnz.net" class="inline-flex items-center text-lime-600 font-semibold">
+ Visit authnz.net
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- NoundryMCP -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">NoundryMCP</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Hosted Model Context Protocol (MCP) server that provides Noundry documentation directly to Claude with full-text search capabilities.</p>
+
+ <div class="mb-6 p-4 bg-indigo-500/10 border border-blue-200 rounded-lg">
+ <p class="text-sm text-blue-800 mb-2">
+ <strong>Hosted Service:</strong> The Noundry MCP server is hosted at <code class="bg-indigo-500/10 px-2 py-1 rounded text-xs">https://mcp.noundry.ai/mcp</code>
+ </p>
+ <p class="text-sm text-indigo-400">
+ Users access it through Claude - no installation required.
+ </p>
+ </div>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Real-time Noundry documentation access
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Full-text search with ranking
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Seamless integration with Claude
+ </li>
+ </ul>
+ </div>
+
+ <div class="mb-4">
+ <h4 class="font-semibold text-white mb-2">Add to Claude</h4>
+ <div class="text-sm font-mono bg-white/[0.05] rounded p-3">
+ <div class="text-zinc-500 mb-1"># In Claude, add the MCP server:</div>
+ <div class="text-indigo-400">/mcp add https://mcp.noundry.ai/mcp</div>
+ </div>
+ </div>
+
+ <a href="docs/mcp.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ Learn More
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- AI Gateway -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">Noundry.AIG</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">Unified AI Gateway for .NET — access OpenAI, Anthropic, Google Gemini, and more through a single, consistent API with built-in failover and load balancing.</p>
+
+ <div class="mb-6 p-4 bg-indigo-500/10 border border-indigo-200 rounded-lg">
+ <p class="text-sm text-indigo-800 mb-2">
+ <strong>Gateway:</strong> Available at <code class="bg-indigo-500/10 px-2 py-1 rounded text-xs">https://api.noundry.ai</code>
+ </p>
+ <p class="text-sm text-indigo-400">
+ Use the hosted gateway or self-host with the NuGet package.
+ </p>
+ </div>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Multi-provider support (OpenAI, Anthropic, Gemini)
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Automatic failover and load balancing
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-indigo-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Single consistent API for all providers
+ </li>
+ </ul>
+ </div>
+
+ <a href="ai-gateway.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ View AI Gateway
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+
+ <!-- DotNetMCP -->
+ <div class="bg-white/[0.03] rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+ <div class="flex items-center mb-6">
+ <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mr-4">
+ <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <h3 class="text-2xl font-bold text-white">DotNetMCP</h3>
+ </div>
+ <p class="text-zinc-400 mb-4">MCP server delivering expert .NET knowledge to AI assistants. Curated documentation, migration guides, anti-pattern detection, and code analysis for .NET 8-10 and C# 12-14.</p>
+
+ <div class="mb-6 p-4 bg-indigo-500/10 border border-blue-200 rounded-lg">
+ <p class="text-sm text-blue-800 mb-2">
+ <strong>Hosted Service:</strong> Available at <code class="bg-indigo-500/10 px-2 py-1 rounded text-xs">https://dotnetmcp.com</code>
+ </p>
+ <p class="text-sm text-indigo-400">
+ Works with Claude Code, Cursor, Windsurf, and any MCP-compatible agent.
+ </p>
+ </div>
+
+ <div class="mb-6">
+ <h4 class="font-semibold text-white mb-3">Features</h4>
+ <ul class="space-y-2 text-zinc-400">
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ 50+ expert .NET guides with code examples
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Anti-pattern detection across 24+ patterns
+ </li>
+ <li class="flex items-center">
+ <svg class="w-4 h-4 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ Migration planning with risk assessments
+ </li>
+ </ul>
+ </div>
+
+ <a href="dotnetmcp.html" class="inline-flex items-center text-indigo-400 font-semibold">
+ View DotNetMCP
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- CTA Section -->
+ <section class="py-20 bg-zinc-950 text-white">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ <h2 class="text-4xl font-bold mb-4">Ready to Get Started?</h2>
+ <p class="text-xl text-indigo-200 mb-8 max-w-3xl mx-auto">
+ Choose your libraries and start building amazing .NET applications with Noundry platform.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="getting-started.html" class="bg-white/[0.02] text-indigo-400 hover:bg-indigo-500/10 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+ Quick Start Guide
+ </a>
+ <a href="docs.html" class="border-2 border-white text-white hover:bg-white/[0.02] hover:text-indigo-400 px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+ View All Documentation
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
 </body>
 </html>

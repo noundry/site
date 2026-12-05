@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>DotNetMCP - Expert .NET Knowledge for AI Assistants | Sponsored by Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Hero Section -->
+ <section class="pt-32 pb-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <div class="inline-flex items-center bg-indigo-500/10 text-indigo-400 text-sm font-medium px-4 py-2 rounded-full mb-6">
+ Sponsored by Noundry &mdash; Free for all .NET developers
+ </div>
+ <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6">DotNetMCP</h1>
+ <p class="text-xl text-zinc-400 max-w-3xl mx-auto mb-4">
+ Expert .NET knowledge delivered directly to your AI assistant via the Model Context Protocol.
+ </p>
+ <p class="text-lg text-zinc-500 max-w-2xl mx-auto mb-8">
+ 50+ curated guides, anti-pattern detection, migration planning, and code analysis for .NET 8&ndash;10 and C# 12&ndash;14. No API key required.
+ </p>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="#setup" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center">
+ <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ Get Started Free
+ </a>
+ <a href="https://dotnetmcp.com" target="_blank" class="bg-white/[0.02] text-white border border-white/10 px-8 py-3 rounded-lg font-semibold hover:bg-white/[0.04] transition-colors inline-flex items-center">
+ Visit dotnetmcp.com
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ </div>
+ </div>
+
+ <!-- Quick Setup -->
+ <div class="max-w-3xl mx-auto">
+ <div class="bg-zinc-900 rounded-xl p-6 shadow-2xl">
+ <div class="flex items-center mb-4">
+ <div class="flex space-x-2">
+ <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+ <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+ <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+ </div>
+ <div class="ml-4 text-zinc-500 text-sm font-mono">Add to any MCP-compatible agent</div>
+ </div>
+ <div class="font-mono text-sm space-y-2">
+ <div class="text-zinc-500"># Claude Code</div>
+ <div class="text-blue-400">$ claude mcp add dotnetmcp https://dotnetmcp.com/sse</div>
+ <div class="text-zinc-500 mt-4"># Or add to any MCP config (Cursor, Windsurf, Claude Desktop)</div>
+ <div class="text-zinc-400">{</div>
+ <div class="text-zinc-400 pl-4">"mcpServers": {</div>
+ <div class="text-zinc-400 pl-8">"dotnetmcp": {</div>
+ <div class="text-zinc-400 pl-12">"url": <span class="text-green-400">"https://dotnetmcp.com/sse"</span></div>
+ <div class="text-zinc-400 pl-8">}</div>
+ <div class="text-zinc-400 pl-4">}</div>
+ <div class="text-zinc-400">}</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Stats -->
+ <div class="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-12">
+ <div class="bg-white/60 backdrop-blur-sm rounded-xl p-4 text-center">
+ <div class="text-3xl font-bold text-indigo-400">50+</div>
+ <div class="text-sm text-zinc-500">Expert Guides</div>
+ </div>
+ <div class="bg-white/60 backdrop-blur-sm rounded-xl p-4 text-center">
+ <div class="text-3xl font-bold text-indigo-400">24+</div>
+ <div class="text-sm text-zinc-500">Anti-Patterns</div>
+ </div>
+ <div class="bg-white/60 backdrop-blur-sm rounded-xl p-4 text-center">
+ <div class="text-3xl font-bold text-indigo-400">Free</div>
+ <div class="text-sm text-zinc-500">No API Key</div>
+ </div>
+ <div class="bg-white/60 backdrop-blur-sm rounded-xl p-4 text-center">
+ <div class="text-3xl font-bold text-indigo-400">.NET 10</div>
+ <div class="text-sm text-zinc-500">Latest Coverage</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- What is DotNetMCP -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="grid lg:grid-cols-2 gap-12 items-center">
+ <div>
+ <h2 class="text-4xl font-bold text-white mb-6">Your AI assistant&rsquo;s .NET expert</h2>
+ <p class="text-xl text-zinc-400 mb-6">
+ DotNetMCP gives every AI coding assistant deep .NET expertise through the Model Context Protocol. It works with Claude Code, Cursor, Windsurf, and any MCP-compatible tool.
+ </p>
+ <p class="text-zinc-400 mb-8">
+ Instead of relying on the AI&rsquo;s training data alone (which may be outdated or incomplete), DotNetMCP feeds your assistant curated, up-to-date .NET knowledge in real time &mdash; covering modern patterns, performance optimization, security best practices, and migration strategies.
+ </p>
+ <div class="bg-indigo-500/10 border border-blue-200 rounded-lg p-6">
+ <p class="text-blue-800 font-medium mb-2">Built for the community</p>
+ <p class="text-indigo-400 text-sm">
+ DotNetMCP is sponsored by Noundry and free for all .NET developers. No signup, no API keys, no rate limits. Just connect and go.
+ </p>
+ </div>
+ </div>
+ <div>
+ <div class="bg-zinc-900 rounded-xl p-6 shadow-2xl">
+ <div class="flex items-center mb-4">
+ <div class="flex space-x-2">
+ <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+ <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+ <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+ </div>
+ <div class="ml-4 text-zinc-500 text-sm font-mono">AI Assistant with DotNetMCP</div>
+ </div>
+ <div class="font-mono text-sm space-y-3">
+ <div class="text-blue-400">&gt; How should I structure my .NET 10 minimal API?</div>
+ <div class="text-zinc-500 mt-2">
+ <span class="text-cyan-400">[dotnetmcp]</span> Searching guides...
+ </div>
+ <div class="text-zinc-400 mt-2">
+ Based on current .NET 10 best practices:
+ </div>
+ <div class="text-green-400 mt-1 pl-4">
+ 1. Use endpoint groups with MapGroup()<br>
+ 2. Typed results with TypedResults<br>
+ 3. [FromServices] for DI parameters<br>
+ 4. Vertical slice per feature folder<br>
+ 5. Global exception handling middleware
+ </div>
+ <div class="text-zinc-500 mt-3 text-xs">Source: dotnetmcp &bull; minimal-api-patterns</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- MCP Tools -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Available MCP Tools</h2>
+ <p class="text-xl text-zinc-400">Your AI assistant gains these capabilities automatically</p>
+ </div>
+
+ <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-4">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-2">search_guides</h3>
+ <p class="text-zinc-400 text-sm">Search 50+ expert guides covering EF Core, minimal APIs, authentication, performance, testing, and more.</p>
+ </div>
+
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center mb-4">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-2">detect_antipatterns</h3>
+ <p class="text-zinc-400 text-sm">Identify 24+ common .NET anti-patterns including N+1 queries, sync-over-async, service locator abuse, and more.</p>
+ </div>
+
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mb-4">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-2">check_security</h3>
+ <p class="text-zinc-400 text-sm">Review code for OWASP vulnerabilities, insecure configurations, and .NET-specific security issues.</p>
+ </div>
+
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mb-4">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-2">plan_migration</h3>
+ <p class="text-zinc-400 text-sm">Generate migration plans with risk assessments for upgrading from .NET 6/7/8 to .NET 9/10.</p>
+ </div>
+
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <div class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center mb-4">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-2">optimize_performance</h3>
+ <p class="text-zinc-400 text-sm">Analyze code for performance issues. Covers Span&lt;T&gt;, pooling, caching strategies, and async patterns.</p>
+ </div>
+
+ <div class="bg-zinc-950 rounded-xl p-6 shadow-lg">
+ <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-4">
+ <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white mb-2">review_code</h3>
+ <p class="text-zinc-400 text-sm">Expert code review for .NET conventions, design patterns, SOLID principles, and C# 12&ndash;14 features.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Knowledge Coverage -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Comprehensive .NET Coverage</h2>
+ <p class="text-xl text-zinc-400">Curated expert knowledge across the entire .NET ecosystem</p>
+ </div>
+
+ <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h3 class="text-lg font-semibold text-white mb-4">Web &amp; APIs</h3>
+ <ul class="space-y-2 text-sm text-zinc-400">
+ <li>Minimal APIs</li>
+ <li>ASP.NET Core MVC</li>
+ <li>Blazor (Server &amp; WASM)</li>
+ <li>gRPC Services</li>
+ <li>SignalR Real-time</li>
+ <li>API Versioning</li>
+ </ul>
+ </div>
+
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h3 class="text-lg font-semibold text-white mb-4">Data &amp; ORM</h3>
+ <ul class="space-y-2 text-sm text-zinc-400">
+ <li>Entity Framework Core</li>
+ <li>Dapper &amp; Micro-ORMs</li>
+ <li>Database Migrations</li>
+ <li>Query Optimization</li>
+ <li>Connection Pooling</li>
+ <li>Multi-tenancy</li>
+ </ul>
+ </div>
+
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h3 class="text-lg font-semibold text-white mb-4">Architecture</h3>
+ <ul class="space-y-2 text-sm text-zinc-400">
+ <li>Clean Architecture</li>
+ <li>CQRS &amp; MediatR</li>
+ <li>Microservices</li>
+ <li>Domain-Driven Design</li>
+ <li>Event Sourcing</li>
+ <li>Vertical Slices</li>
+ </ul>
+ </div>
+
+ <div class="bg-white/[0.03] rounded-xl p-6">
+ <h3 class="text-lg font-semibold text-white mb-4">DevOps &amp; Cloud</h3>
+ <ul class="space-y-2 text-sm text-zinc-400">
+ <li>Docker &amp; Containers</li>
+ <li>CI/CD Pipelines</li>
+ <li>Azure &amp; AWS</li>
+ <li>Health Checks</li>
+ <li>Observability</li>
+ <li>Configuration</li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Anti-patterns -->
+ <div class="mt-16 bg-red-500/10 border border-red-200 rounded-xl p-8">
+ <h3 class="text-2xl font-bold text-white mb-6">Anti-Pattern Detection</h3>
+ <p class="text-zinc-400 mb-6">DotNetMCP helps your AI assistant catch these common mistakes before they ship:</p>
+ <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">N+1</span>
+ <span class="text-zinc-400 ml-2">Query Problems</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">sync</span>
+ <span class="text-zinc-400 ml-2">Over Async</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">DI</span>
+ <span class="text-zinc-400 ml-2">Captive Dependencies</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">GC</span>
+ <span class="text-zinc-400 ml-2">Allocation Pressure</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">EF</span>
+ <span class="text-zinc-400 ml-2">Tracking Misuse</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">HTTP</span>
+ <span class="text-zinc-400 ml-2">Client Leaks</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">SL</span>
+ <span class="text-zinc-400 ml-2">Service Locator</span>
+ </div>
+ <div class="bg-white/[0.02] rounded-lg p-3 text-sm">
+ <span class="text-red-500 font-mono">+20</span>
+ <span class="text-zinc-400 ml-2">More Patterns</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Setup Section -->
+ <section id="setup" class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Setup in 30 Seconds</h2>
+ <p class="text-xl text-zinc-400">Works with every major AI coding tool</p>
+ </div>
+
+ <div class="grid lg:grid-cols-3 gap-8">
+ <!-- Claude Code -->
+ <div class="bg-zinc-950 rounded-xl p-6 border-2 border-purple-200">
+ <div class="flex items-center mb-4">
+ <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+ <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <div>
+ <h3 class="text-xl font-semibold text-white">Claude Code</h3>
+ <span class="text-xs bg-purple-200 text-purple-800 px-2 py-1 rounded">One command</span>
+ </div>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-purple-400 mb-4">
+ $ claude mcp add dotnetmcp<br>https://dotnetmcp.com/sse
+ </div>
+ <p class="text-zinc-400 text-sm">Add the MCP server with one command. Works immediately.</p>
+ </div>
+
+ <!-- Cursor / Windsurf -->
+ <div class="bg-zinc-950 rounded-xl p-6 border border-white/10">
+ <div class="flex items-center mb-4">
+ <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+ <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white">Cursor &amp; Windsurf</h3>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-xs text-zinc-400 mb-4">
+ <div>// .cursor/mcp.json</div>
+ <div class="mt-1">{</div>
+ <div class="pl-2">"mcpServers": {</div>
+ <div class="pl-4">"dotnetmcp": {</div>
+ <div class="pl-6">"url": <span class="text-green-400">"https://dotnetmcp.com/sse"</span></div>
+ <div class="pl-4">}</div>
+ <div class="pl-2">}</div>
+ <div>}</div>
+ </div>
+ <p class="text-zinc-400 text-sm">Add to your MCP configuration file. Restart the IDE.</p>
+ </div>
+
+ <!-- Claude Desktop -->
+ <div class="bg-zinc-950 rounded-xl p-6 border border-white/10">
+ <div class="flex items-center mb-4">
+ <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-3">
+ <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-white">Claude Desktop</h3>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-xs text-zinc-400 mb-4">
+ <div>// claude_desktop_config.json</div>
+ <div class="mt-1">{</div>
+ <div class="pl-2">"mcpServers": {</div>
+ <div class="pl-4">"dotnetmcp": {</div>
+ <div class="pl-6">"url": <span class="text-green-400">"https://dotnetmcp.com/sse"</span></div>
+ <div class="pl-4">}</div>
+ <div class="pl-2">}</div>
+ <div>}</div>
+ </div>
+ <p class="text-zinc-400 text-sm">Add to your Claude Desktop config. Restart the app.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Use Cases -->
+ <section class="py-20 bg-zinc-950">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">Real-World Use Cases</h2>
+ <p class="text-xl text-zinc-400">See how DotNetMCP improves your AI-assisted development</p>
+ </div>
+
+ <div class="max-w-4xl mx-auto space-y-8">
+ <div class="bg-white/[0.03] rounded-xl p-6 border-l-4 border-blue-500">
+ <h3 class="text-lg font-semibold text-white mb-3">Upgrading a .NET 6 project to .NET 10</h3>
+ <p class="text-zinc-400 mb-3">
+ Ask your AI assistant to help with the migration. DotNetMCP provides a step-by-step plan with breaking change alerts, deprecated API replacements, and new feature recommendations.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <div class="text-blue-400">&gt; Help me migrate this project from .NET 6 to .NET 10</div>
+ <div class="text-cyan-400 mt-2">[dotnetmcp:plan_migration]</div>
+ <div class="text-zinc-400 mt-1">Migration plan generated: 12 steps, 3 high-risk changes, 2 deprecated APIs to replace...</div>
+ </div>
+ </div>
+
+ <div class="bg-white/[0.03] rounded-xl p-6 border-l-4 border-red-500">
+ <h3 class="text-lg font-semibold text-white mb-3">Catching performance issues before PR review</h3>
+ <p class="text-zinc-400 mb-3">
+ DotNetMCP detects anti-patterns like N+1 queries, sync-over-async calls, and allocation-heavy code that would otherwise slip through code review.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <div class="text-blue-400">&gt; Review this EF Core repository for performance issues</div>
+ <div class="text-cyan-400 mt-2">[dotnetmcp:detect_antipatterns]</div>
+ <div class="text-red-400 mt-1">Found: N+1 query in GetOrdersWithItems(), missing AsNoTracking() on read-only queries...</div>
+ </div>
+ </div>
+
+ <div class="bg-white/[0.03] rounded-xl p-6 border-l-4 border-green-500">
+ <h3 class="text-lg font-semibold text-white mb-3">Learning modern C# patterns</h3>
+ <p class="text-zinc-400 mb-3">
+ Ask about any .NET topic and get accurate, up-to-date guidance with code examples that follow current best practices.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm">
+ <div class="text-blue-400">&gt; What&rsquo;s the modern way to handle options validation in .NET?</div>
+ <div class="text-cyan-400 mt-2">[dotnetmcp:search_guides]</div>
+ <div class="text-zinc-400 mt-1">Use ValidateDataAnnotations() + ValidateOnStart() for fail-fast configuration...</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Comparison: With vs Without -->
+ <section class="py-20 bg-white/[0.03]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16">
+ <h2 class="text-4xl font-bold text-white mb-4">AI + DotNetMCP vs AI Alone</h2>
+ <p class="text-xl text-zinc-400">Better answers, fewer hallucinations, current best practices</p>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+ <!-- Without -->
+ <div class="bg-zinc-950 rounded-xl p-6 border-2 border-white/10">
+ <div class="flex items-center mb-4">
+ <div class="w-8 h-8 bg-zinc-600 rounded-full flex items-center justify-center mr-3">
+ <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-zinc-500">AI Alone</h3>
+ </div>
+ <ul class="space-y-3 text-sm text-zinc-500">
+ <li class="flex items-start">
+ <span class="text-zinc-500 mr-2 mt-0.5">&#x2717;</span>
+ May suggest deprecated APIs from training data
+ </li>
+ <li class="flex items-start">
+ <span class="text-zinc-500 mr-2 mt-0.5">&#x2717;</span>
+ Missing knowledge about .NET 10 features
+ </li>
+ <li class="flex items-start">
+ <span class="text-zinc-500 mr-2 mt-0.5">&#x2717;</span>
+ Inconsistent pattern recommendations
+ </li>
+ <li class="flex items-start">
+ <span class="text-zinc-500 mr-2 mt-0.5">&#x2717;</span>
+ No anti-pattern awareness for .NET-specific issues
+ </li>
+ <li class="flex items-start">
+ <span class="text-zinc-500 mr-2 mt-0.5">&#x2717;</span>
+ Generic migration advice without risk assessment
+ </li>
+ </ul>
+ </div>
+
+ <!-- With DotNetMCP -->
+ <div class="bg-zinc-950 rounded-xl p-6 border-2 border-blue-500">
+ <div class="flex items-center mb-4">
+ <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+ <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+ </svg>
+ </div>
+ <h3 class="text-xl font-semibold text-indigo-400">AI + DotNetMCP</h3>
+ </div>
+ <ul class="space-y-3 text-sm text-zinc-400">
+ <li class="flex items-start">
+ <span class="text-blue-500 mr-2 mt-0.5">&#x2713;</span>
+ Curated, current APIs verified against latest .NET
+ </li>
+ <li class="flex items-start">
+ <span class="text-blue-500 mr-2 mt-0.5">&#x2713;</span>
+ Full .NET 8&ndash;10 and C# 12&ndash;14 coverage
+ </li>
+ <li class="flex items-start">
+ <span class="text-blue-500 mr-2 mt-0.5">&#x2713;</span>
+ Consistent, opinionated best-practice patterns
+ </li>
+ <li class="flex items-start">
+ <span class="text-blue-500 mr-2 mt-0.5">&#x2713;</span>
+ 24+ .NET anti-patterns automatically flagged
+ </li>
+ <li class="flex items-start">
+ <span class="text-blue-500 mr-2 mt-0.5">&#x2713;</span>
+ Step-by-step migration with risk scores
+ </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- CTA Section -->
+ <section class="py-20 bg-zinc-950 text-white">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+ <h2 class="text-4xl font-bold mb-6">Give Your AI Assistant .NET Superpowers</h2>
+ <p class="text-xl mb-4 text-blue-100">Free for all .NET developers. Sponsored by Noundry.</p>
+ <p class="text-lg mb-8 text-blue-200">No signup. No API key. Just connect and start coding better.</p>
+ <div class="bg-zinc-900 rounded-lg px-8 py-4 inline-block font-mono text-lg text-zinc-400 mb-8">
+ claude mcp add dotnetmcp https://dotnetmcp.com/sse
+ </div>
+ <div class="flex flex-col sm:flex-row gap-4 justify-center">
+ <a href="https://dotnetmcp.com" target="_blank" class="bg-white/[0.02] text-indigo-400 px-8 py-4 rounded-lg font-semibold hover:bg-white/[0.05] transition-colors inline-flex items-center justify-center">
+ Visit dotnetmcp.com
+ <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+ </svg>
+ </a>
+ <a href="docs.html" class="bg-blue-700 text-white border-2 border-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors">
+ View Documentation
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

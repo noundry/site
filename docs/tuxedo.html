@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Tuxedo ORM Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Tuxedo</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero Section -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-violet-500/10 rounded-lg flex items-center justify-center text-violet-400 mr-4">
+ <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+ </div>
+ <div>
+ <h1 class="text-4xl font-bold text-white">Noundry.Tuxedo</h1>
+ <p class="text-lg text-zinc-400">Modern .NET ORM - A performant drop-in replacement for Dapper</p>
+ </div>
+ </div>
+ <p class="text-zinc-500 mb-6 max-w-3xl">
+ Noundry.Tuxedo unifies Dapper and Dapper.Contrib into a single, modern package for .NET 8, 9, and 10. It provides high-performance ADO.NET mapping, CRUD helpers, a fluent query builder, bulk operations, audit logging, resiliency, and more -- all working seamlessly with SQL Server, PostgreSQL, MySQL, and SQLite.
+ </p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 inline-block">
+ <pre><code>dotnet add package Noundry.Tuxedo</code></pre>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Why Tuxedo -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Why Tuxedo?</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-4 py-3">Feature</th>
+ <th class="px-4 py-3">Dapper</th>
+ <th class="px-4 py-3">EF Core</th>
+ <th class="px-4 py-3 text-indigo-400">Tuxedo</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2">Performance</td><td class="px-4 py-2">Excellent</td><td class="px-4 py-2">Good</td><td class="px-4 py-2 font-semibold">Excellent</td></tr>
+ <tr><td class="px-4 py-2">Learning Curve</td><td class="px-4 py-2">Low</td><td class="px-4 py-2">High</td><td class="px-4 py-2 font-semibold">Low</td></tr>
+ <tr><td class="px-4 py-2">CRUD Helpers</td><td class="px-4 py-2">Contrib (separate)</td><td class="px-4 py-2">Built-in</td><td class="px-4 py-2 font-semibold">Built-in</td></tr>
+ <tr><td class="px-4 py-2">Migrations</td><td class="px-4 py-2">None</td><td class="px-4 py-2">Built-in</td><td class="px-4 py-2 font-semibold">Bowtie</td></tr>
+ <tr><td class="px-4 py-2">Query Builder</td><td class="px-4 py-2">None</td><td class="px-4 py-2">LINQ</td><td class="px-4 py-2 font-semibold">Fluent API</td></tr>
+ <tr><td class="px-4 py-2">Bulk Operations</td><td class="px-4 py-2">None</td><td class="px-4 py-2">EF.BulkExtensions</td><td class="px-4 py-2 font-semibold">Built-in</td></tr>
+ <tr><td class="px-4 py-2">Audit Logging</td><td class="px-4 py-2">None</td><td class="px-4 py-2">Interceptors</td><td class="px-4 py-2 font-semibold">Auditor</td></tr>
+ <tr><td class="px-4 py-2">Test Data Gen</td><td class="px-4 py-2">None</td><td class="px-4 py-2">None</td><td class="px-4 py-2 font-semibold">Cufflink</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Feature Grid -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Dapper-Compatible API</h3>
+ <p class="text-sm text-zinc-400">Drop-in replacement: Query, Execute, QueryMultiple, and all Contrib CRUD methods work identically.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Fluent Query Builder</h3>
+ <p class="text-sm text-zinc-400">Build type-safe queries with Where, Join, OrderBy, GroupBy, and pagination support.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Bulk Operations</h3>
+ <p class="text-sm text-zinc-400">High-performance BulkInsert, BulkUpdate, BulkDelete, and BulkMerge with batching.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Resiliency (Polly)</h3>
+ <p class="text-sm text-zinc-400">Built-in retry policies and circuit breakers with automatic transient error detection.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Exception Translation</h3>
+ <p class="text-sm text-zinc-400">Strongly-typed exceptions: UniqueConstraint, ReferenceConstraint, CannotInsertNull, and more.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Multi-Database Support</h3>
+ <p class="text-sm text-zinc-400">SQL Server, PostgreSQL, MySQL, and SQLite with dialect-aware SQL generation.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">1. Install Packages</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code>dotnet add package Noundry.Tuxedo
+dotnet add package Microsoft.Data.SqlClient <span class="text-zinc-500">// or Npgsql, MySqlConnector, Microsoft.Data.Sqlite</span></code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">2. Define Your Model</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Contrib</span>;
+
+[<span class="text-yellow-400">Table</span>(<span class="text-orange-400">"Products"</span>)]
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">Product</span>
+{
+ [<span class="text-yellow-400">Key</span>] <span class="text-zinc-500">// Auto-increment primary key</span>
+ <span class="text-purple-400">public int</span> <span class="text-blue-400">Id</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ <span class="text-purple-400">public string</span> <span class="text-blue-400">Name</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; } = <span class="text-purple-400">string</span>.Empty;
+
+ [<span class="text-yellow-400">Column</span>(<span class="text-orange-400">"unit_price"</span>)] <span class="text-zinc-500">// Map to different column name</span>
+ <span class="text-purple-400">public decimal</span> <span class="text-blue-400">Price</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+
+ [<span class="text-yellow-400">Computed</span>] <span class="text-zinc-500">// Excluded from INSERT/UPDATE</span>
+ <span class="text-purple-400">public</span> <span class="text-yellow-400">DateTime</span> <span class="text-blue-400">CreatedAt</span> { <span class="text-purple-400">get</span>; <span class="text-purple-400">set</span>; }
+}</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">3. Register with DI</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.DependencyInjection</span>;
+
+<span class="text-zinc-500">// SQL Server</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTuxedoSqlServer</span>(<span class="text-orange-400">"Server=.;Database=MyDb;Integrated Security=true;"</span>);
+
+<span class="text-zinc-500">// PostgreSQL</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTuxedoPostgres</span>(<span class="text-orange-400">"Host=localhost;Database=mydb;Username=user;Password=pass;"</span>);
+
+<span class="text-zinc-500">// MySQL</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTuxedoMySql</span>(<span class="text-orange-400">"Server=localhost;Database=mydb;Uid=user;Pwd=pass;"</span>);
+
+<span class="text-zinc-500">// SQLite</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTuxedoSqlite</span>(<span class="text-orange-400">"mydb.sqlite"</span>);
+
+<span class="text-zinc-500">// SQLite in-memory (for tests)</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTuxedoSqliteInMemory</span>(<span class="text-orange-400">"TestDb"</span>);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">4. Use CRUD Operations</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Contrib</span>;
+
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">ProductService</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IDbConnection</span> <span class="text-blue-400">_db</span>;
+ <span class="text-purple-400">public</span> <span class="text-green-400">ProductService</span>(<span class="text-yellow-400">IDbConnection</span> <span class="text-blue-400">db</span>) => <span class="text-blue-400">_db</span> = <span class="text-blue-400">db</span>;
+
+ <span class="text-purple-400">public async</span> Task&lt;<span class="text-yellow-400">Product</span>?&gt; <span class="text-green-400">GetByIdAsync</span>(<span class="text-purple-400">int</span> <span class="text-blue-400">id</span>)
+ => <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">GetAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;(<span class="text-blue-400">id</span>);
+
+ <span class="text-purple-400">public async</span> Task&lt;<span class="text-yellow-400">IEnumerable</span>&lt;<span class="text-yellow-400">Product</span>&gt;&gt; <span class="text-green-400">GetAllAsync</span>()
+ => <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">GetAllAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;();
+
+ <span class="text-purple-400">public async</span> Task&lt;<span class="text-purple-400">int</span>&gt; <span class="text-green-400">CreateAsync</span>(<span class="text-yellow-400">Product</span> <span class="text-blue-400">product</span>)
+ => <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">InsertAsync</span>(<span class="text-blue-400">product</span>);
+
+ <span class="text-purple-400">public async</span> Task&lt;<span class="text-purple-400">bool</span>&gt; <span class="text-green-400">UpdateAsync</span>(<span class="text-yellow-400">Product</span> <span class="text-blue-400">product</span>)
+ => <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">UpdateAsync</span>(<span class="text-blue-400">product</span>);
+
+ <span class="text-purple-400">public async</span> Task&lt;<span class="text-purple-400">bool</span>&gt; <span class="text-green-400">DeleteAsync</span>(<span class="text-yellow-400">Product</span> <span class="text-blue-400">product</span>)
+ => <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">DeleteAsync</span>(<span class="text-blue-400">product</span>);
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Model Attributes -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Model Attributes</h2>
+ <div class="space-y-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Table("name")]</code></h3>
+ <p class="text-sm text-zinc-400">Maps a class to a specific database table name.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Key]</code></h3>
+ <p class="text-sm text-zinc-400">Auto-increment primary key. The database generates the value on INSERT.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[ExplicitKey]</code></h3>
+ <p class="text-sm text-zinc-400">Non-auto-increment primary key. You provide the value (GUIDs, strings, etc.).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Column("name")]</code></h3>
+ <p class="text-sm text-zinc-400">Maps a property to a different column name. Supports MaxLength, Precision, Scale, IsNullable, and TypeName options. Works consistently across SELECT, INSERT, and UPDATE (v0.7.0+).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Computed]</code></h3>
+ <p class="text-sm text-zinc-400">Excluded from INSERT and UPDATE operations. Use for database-generated columns like timestamps or calculated fields.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-1"><code>[Write(false)]</code></h3>
+ <p class="text-sm text-zinc-400">Never written to the database. Use for display-only computed properties.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Raw Queries -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Raw Queries (Dapper-Compatible)</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo</span>;
+
+<span class="text-zinc-500">// Query multiple rows</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">products</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">QueryAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;(
+ <span class="text-orange-400">"SELECT * FROM Products WHERE Price > @MinPrice"</span>,
+ <span class="text-purple-400">new</span> { MinPrice = <span class="text-orange-400">10.00m</span> });
+
+<span class="text-zinc-500">// Query single or default</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">product</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">QuerySingleOrDefaultAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;(
+ <span class="text-orange-400">"SELECT * FROM Products WHERE Id = @Id"</span>,
+ <span class="text-purple-400">new</span> { Id = <span class="text-orange-400">1</span> });
+
+<span class="text-zinc-500">// Execute non-query</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">rows</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">ExecuteAsync</span>(
+ <span class="text-orange-400">"UPDATE Products SET Price = @Price WHERE Id = @Id"</span>,
+ <span class="text-purple-400">new</span> { Price = <span class="text-orange-400">19.99m</span>, Id = <span class="text-orange-400">1</span> });
+
+<span class="text-zinc-500">// Execute scalar</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">count</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">ExecuteScalarAsync</span>&lt;<span class="text-purple-400">int</span>&gt;(
+ <span class="text-orange-400">"SELECT COUNT(*) FROM Products WHERE Price > @MinPrice"</span>,
+ <span class="text-purple-400">new</span> { MinPrice = <span class="text-orange-400">10.00m</span> });</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Multi-Mapping (Joins)</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">order</span> = <span class="text-blue-400">_db</span>.<span class="text-green-400">Query</span>&lt;<span class="text-yellow-400">Order</span>, <span class="text-yellow-400">Customer</span>, <span class="text-yellow-400">Order</span>&gt;(
+ <span class="text-orange-400">@"SELECT o.*, c.* FROM Orders o
+ INNER JOIN Customers c ON o.CustomerId = c.Id
+ WHERE o.Id = @OrderId"</span>,
+ (<span class="text-blue-400">order</span>, <span class="text-blue-400">customer</span>) => { <span class="text-blue-400">order</span>.Customer = <span class="text-blue-400">customer</span>; <span class="text-purple-400">return</span> <span class="text-blue-400">order</span>; },
+ <span class="text-purple-400">new</span> { OrderId = <span class="text-orange-400">1</span> },
+ splitOn: <span class="text-orange-400">"Id"</span>).<span class="text-green-400">FirstOrDefault</span>();</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Multiple Result Sets</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">multi</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">QueryMultipleAsync</span>(<span class="text-orange-400">@"
+ SELECT * FROM Products WHERE CategoryId = @CatId;
+ SELECT * FROM Categories WHERE Id = @CatId;"</span>,
+ <span class="text-purple-400">new</span> { CatId = <span class="text-orange-400">1</span> }))
+{
+ <span class="text-purple-400">var</span> <span class="text-blue-400">products</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">multi</span>.<span class="text-green-400">ReadAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;();
+ <span class="text-purple-400">var</span> <span class="text-blue-400">category</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">multi</span>.<span class="text-green-400">ReadSingleAsync</span>&lt;<span class="text-yellow-400">Category</span>&gt;();
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Query Builder -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Fluent Query Builder</h2>
+ <p class="text-zinc-500 mb-4">Build type-safe queries with expressions. Each QueryBuilder instance is single-use and not thread-safe -- create a new one per query.</p>
+
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.QueryBuilder</span>;
+
+<span class="text-zinc-500">// Basic query with filtering and ordering</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">products</span> = <span class="text-purple-400">await new</span> <span class="text-yellow-400">QueryBuilder</span>&lt;<span class="text-yellow-400">Product</span>&gt;(<span class="text-yellow-400">TuxedoDialect</span>.SqlServer)
+ .<span class="text-green-400">SelectAll</span>()
+ .<span class="text-green-400">Where</span>(p => p.Price > <span class="text-orange-400">10</span> && p.IsActive)
+ .<span class="text-green-400">OrderBy</span>(p => p.Name)
+ .<span class="text-green-400">ToListAsync</span>(<span class="text-blue-400">connection</span>);
+
+<span class="text-zinc-500">// Advanced filtering</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">query</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">QueryBuilder</span>&lt;<span class="text-yellow-400">Product</span>&gt;()
+ .<span class="text-green-400">SelectAll</span>()
+ .<span class="text-green-400">Where</span>(p => p.Price > <span class="text-orange-400">10</span>)
+ .<span class="text-green-400">And</span>(p => p.IsActive == <span class="text-purple-400">true</span>)
+ .<span class="text-green-400">WhereIn</span>(p => p.CategoryId, <span class="text-purple-400">new</span>[] { <span class="text-orange-400">1</span>, <span class="text-orange-400">2</span>, <span class="text-orange-400">3</span> })
+ .<span class="text-green-400">WhereBetween</span>(p => p.Price, <span class="text-orange-400">10.00m</span>, <span class="text-orange-400">50.00m</span>)
+ .<span class="text-green-400">WhereNull</span>(p => p.DeletedAt);
+
+<span class="text-zinc-500">// Joins</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">orders</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">QueryBuilder</span>&lt;<span class="text-yellow-400">Order</span>&gt;()
+ .<span class="text-green-400">SelectAll</span>()
+ .<span class="text-green-400">InnerJoin</span>&lt;<span class="text-yellow-400">Customer</span>&gt;((o, c) => o.CustomerId == c.Id)
+ .<span class="text-green-400">LeftJoin</span>&lt;<span class="text-yellow-400">OrderItem</span>&gt;((o, oi) => o.Id == oi.OrderId);
+
+<span class="text-zinc-500">// Pagination</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">page</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">QueryBuilder</span>&lt;<span class="text-yellow-400">Product</span>&gt;()
+ .<span class="text-green-400">SelectAll</span>()
+ .<span class="text-green-400">OrderBy</span>(p => p.Name)
+ .<span class="text-green-400">Page</span>(pageIndex: <span class="text-orange-400">2</span>, pageSize: <span class="text-orange-400">10</span>);
+
+<span class="text-zinc-500">// Aggregations</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">total</span> = <span class="text-purple-400">await new</span> <span class="text-yellow-400">QueryBuilder</span>&lt;<span class="text-yellow-400">Product</span>&gt;()
+ .<span class="text-green-400">Count</span>()
+ .<span class="text-green-400">Where</span>(p => p.IsActive)
+ .<span class="text-green-400">CountAsync</span>(<span class="text-blue-400">connection</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Pagination -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Pagination</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Pagination</span>;
+
+<span class="text-yellow-400">PagedResult</span>&lt;<span class="text-yellow-400">Product</span>&gt; <span class="text-blue-400">result</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">_db</span>.<span class="text-green-400">QueryPagedAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;(
+ <span class="text-orange-400">"SELECT * FROM Products WHERE IsActive = 1 ORDER BY Name"</span>,
+ pageIndex: <span class="text-orange-400">0</span>, <span class="text-zinc-500">// Zero-based page index</span>
+ pageSize: <span class="text-orange-400">20</span>, <span class="text-zinc-500">// Max 1,000 per page</span>
+ <span class="text-purple-400">new</span> { IsActive = <span class="text-purple-400">true</span> });
+
+<span class="text-zinc-500">// Access results</span>
+<span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">Product</span>&gt; <span class="text-blue-400">items</span> = <span class="text-blue-400">result</span>.Items;
+<span class="text-purple-400">int</span> <span class="text-blue-400">totalCount</span> = <span class="text-blue-400">result</span>.TotalCount;
+<span class="text-purple-400">int</span> <span class="text-blue-400">totalPages</span> = <span class="text-blue-400">result</span>.TotalPages;
+<span class="text-purple-400">bool</span> <span class="text-blue-400">hasNext</span> = <span class="text-blue-400">result</span>.HasNextPage;
+<span class="text-purple-400">bool</span> <span class="text-blue-400">hasPrev</span> = <span class="text-blue-400">result</span>.HasPreviousPage;</code></pre>
+ </div>
+ </div>
+
+ <!-- Bulk Operations -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Bulk Operations</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.BulkOperations</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">bulkOps</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">BulkOperations</span>(<span class="text-yellow-400">TuxedoDialect</span>.SqlServer);
+
+<span class="text-zinc-500">// Bulk Insert</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">inserted</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">bulkOps</span>.<span class="text-green-400">BulkInsertAsync</span>(<span class="text-blue-400">connection</span>, <span class="text-blue-400">products</span>, batchSize: <span class="text-orange-400">1000</span>);
+
+<span class="text-zinc-500">// Bulk Update</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">updated</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">bulkOps</span>.<span class="text-green-400">BulkUpdateAsync</span>(<span class="text-blue-400">connection</span>, <span class="text-blue-400">products</span>);
+
+<span class="text-zinc-500">// Bulk Merge (Upsert)</span>
+<span class="text-purple-400">int</span> <span class="text-blue-400">merged</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">bulkOps</span>.<span class="text-green-400">BulkMergeAsync</span>(<span class="text-blue-400">connection</span>, <span class="text-blue-400">products</span>);
+<span class="text-zinc-500">// SQL Server: MERGE, PostgreSQL: ON CONFLICT DO UPDATE, MySQL: ON DUPLICATE KEY UPDATE</span></code></pre>
+ </div>
+ </div>
+
+ <!-- Repository & Unit of Work -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Repository & Unit of Work Patterns</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Patterns</span>;
+
+<span class="text-purple-400">public class</span> <span class="text-yellow-400">OrderService</span>
+{
+ <span class="text-purple-400">private readonly</span> <span class="text-yellow-400">IDbConnection</span> <span class="text-blue-400">_connection</span>;
+
+ <span class="text-purple-400">public async</span> Task <span class="text-green-400">CreateOrderAsync</span>(<span class="text-yellow-400">Order</span> <span class="text-blue-400">order</span>, <span class="text-yellow-400">List</span>&lt;<span class="text-yellow-400">OrderItem</span>&gt; <span class="text-blue-400">items</span>)
+ {
+ <span class="text-purple-400">using var</span> <span class="text-blue-400">uow</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">UnitOfWork</span>(<span class="text-blue-400">_connection</span>);
+ <span class="text-purple-400">await</span> <span class="text-blue-400">uow</span>.<span class="text-green-400">BeginTransactionAsync</span>();
+
+ <span class="text-purple-400">try</span>
+ {
+ <span class="text-purple-400">var</span> <span class="text-blue-400">orderRepo</span> = <span class="text-blue-400">uow</span>.<span class="text-green-400">Repository</span>&lt;<span class="text-yellow-400">Order</span>&gt;();
+ <span class="text-purple-400">var</span> <span class="text-blue-400">itemRepo</span> = <span class="text-blue-400">uow</span>.<span class="text-green-400">Repository</span>&lt;<span class="text-yellow-400">OrderItem</span>&gt;();
+
+ <span class="text-purple-400">var</span> <span class="text-blue-400">created</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">orderRepo</span>.<span class="text-green-400">AddAsync</span>(<span class="text-blue-400">order</span>);
+ <span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">item</span> <span class="text-purple-400">in</span> <span class="text-blue-400">items</span>)
+ {
+ <span class="text-blue-400">item</span>.OrderId = <span class="text-blue-400">created</span>.Id;
+ <span class="text-purple-400">await</span> <span class="text-blue-400">itemRepo</span>.<span class="text-green-400">AddAsync</span>(<span class="text-blue-400">item</span>);
+ }
+
+ <span class="text-purple-400">await</span> <span class="text-blue-400">uow</span>.<span class="text-green-400">CommitAsync</span>();
+ }
+ <span class="text-purple-400">catch</span>
+ {
+ <span class="text-purple-400">await</span> <span class="text-blue-400">uow</span>.<span class="text-green-400">RollbackAsync</span>();
+ <span class="text-purple-400">throw</span>;
+ }
+ }
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Exception Handling -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Exception Translation</h2>
+ <p class="text-zinc-500 mb-4">Wrap your connection with <code>.WithExceptionTranslation()</code> to get strongly-typed database exceptions.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Exceptions</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">db</span> = <span class="text-blue-400">connection</span>.<span class="text-green-400">WithExceptionTranslation</span>();
+
+<span class="text-purple-400">try</span>
+{
+ <span class="text-purple-400">await</span> <span class="text-blue-400">db</span>.<span class="text-green-400">InsertAsync</span>(<span class="text-blue-400">product</span>);
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">UniqueConstraintException</span> <span class="text-blue-400">ex</span>)
+{
+ <span class="text-zinc-500">// Duplicate key: ex.ConstraintName, ex.ConstraintProperties</span>
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">ReferenceConstraintException</span> <span class="text-blue-400">ex</span>)
+{
+ <span class="text-zinc-500">// Foreign key violation: ex.ConstraintName</span>
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">CannotInsertNullException</span> <span class="text-blue-400">ex</span>)
+{
+ <span class="text-zinc-500">// NULL not allowed: ex.ColumnName</span>
+}
+<span class="text-purple-400">catch</span> (<span class="text-yellow-400">MaxLengthExceededException</span> <span class="text-blue-400">ex</span>)
+{
+ <span class="text-zinc-500">// String too long: ex.ColumnName, ex.MaxLength</span>
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Audit Logging -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Audit Logging</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Auditor</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">auditedDb</span> = <span class="text-blue-400">connection</span>.<span class="text-green-400">WithAuditing</span>(<span class="text-blue-400">config</span> =>
+{
+ <span class="text-blue-400">config</span>.UserProvider = <span class="text-purple-400">new</span> <span class="text-yellow-400">HttpContextAuditUserProvider</span>(<span class="text-blue-400">httpContextAccessor</span>);
+ <span class="text-blue-400">config</span>.DataProvider = <span class="text-purple-400">new</span> <span class="text-yellow-400">SqlServerAuditDataProvider</span>(<span class="text-blue-400">connection</span>);
+});
+
+<span class="text-zinc-500">// All CRUD operations are now automatically audited</span>
+<span class="text-purple-400">await</span> <span class="text-blue-400">auditedDb</span>.<span class="text-green-400">InsertAsync</span>(<span class="text-blue-400">product</span>); <span class="text-zinc-500">// Logs Insert event</span>
+<span class="text-purple-400">await</span> <span class="text-blue-400">auditedDb</span>.<span class="text-green-400">UpdateAsync</span>(<span class="text-blue-400">product</span>); <span class="text-zinc-500">// Logs Update with old/new values</span>
+<span class="text-purple-400">await</span> <span class="text-blue-400">auditedDb</span>.<span class="text-green-400">DeleteAsync</span>(<span class="text-blue-400">product</span>); <span class="text-zinc-500">// Logs Delete event</span></code></pre>
+ </div>
+ <p class="text-sm text-zinc-500">User providers: <code>StaticAuditUserProvider</code>, <code>DelegateAuditUserProvider</code>, <code>HttpContextAuditUserProvider</code>. Data providers available for SQL Server, PostgreSQL, MySQL, and SQLite.</p>
+ </div>
+
+ <!-- Resiliency -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Resiliency (Polly Integration)</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Resiliency</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">options</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">ResiliencyOptions</span>
+{
+ MaxRetryAttempts = <span class="text-orange-400">3</span>,
+ BaseDelay = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromMilliseconds</span>(<span class="text-orange-400">100</span>),
+ EnableCircuitBreaker = <span class="text-purple-400">true</span>,
+ CircuitBreakerThreshold = <span class="text-orange-400">5</span>,
+ CircuitBreakerTimeout = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromSeconds</span>(<span class="text-orange-400">30</span>)
+};
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">resilient</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">PollyResiliencyProvider</span>(<span class="text-blue-400">options</span>)
+ .<span class="text-green-400">WrapConnection</span>(<span class="text-blue-400">connection</span>);
+
+<span class="text-zinc-500">// All operations now have automatic retry and circuit breaker</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">products</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">resilient</span>.<span class="text-green-400">QueryAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;(<span class="text-orange-400">"SELECT * FROM Products"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Caching -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Query Caching</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Caching</span>;
+
+<span class="text-zinc-500">// Setup</span>
+<span class="text-blue-400">services</span>.<span class="text-green-400">AddTuxedoCaching</span>(<span class="text-blue-400">options</span> =>
+{
+ <span class="text-blue-400">options</span>.UseMemoryCache = <span class="text-purple-400">true</span>;
+ <span class="text-blue-400">options</span>.DefaultExpiration = <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromMinutes</span>(<span class="text-orange-400">5</span>);
+});
+
+<span class="text-zinc-500">// Query with automatic caching</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">products</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">connection</span>.<span class="text-green-400">QueryWithCacheAsync</span>&lt;<span class="text-yellow-400">Product</span>&gt;(
+ <span class="text-orange-400">"SELECT * FROM Products WHERE CategoryId = @CatId"</span>,
+ <span class="text-purple-400">new</span> { CatId = <span class="text-orange-400">5</span> },
+ cacheExpiration: <span class="text-yellow-400">TimeSpan</span>.<span class="text-green-400">FromMinutes</span>(<span class="text-orange-400">10</span>),
+ cacheKey: <span class="text-orange-400">"products_category_5"</span>);
+
+<span class="text-zinc-500">// Invalidate cache</span>
+<span class="text-purple-400">await</span> <span class="text-yellow-400">CachingExtensions</span>.<span class="text-green-400">InvalidateCacheAsync</span>(<span class="text-orange-400">"products_category_5"</span>);</code></pre>
+ </div>
+ </div>
+
+ <!-- Migration from Dapper -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Migrating from Dapper</h2>
+ <p class="text-zinc-500 mb-4">Migration is a simple namespace change. All Dapper and Dapper.Contrib APIs are fully compatible:</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">// Before (Dapper)</span>
+<span class="text-purple-400">using</span> Dapper;
+<span class="text-purple-400">using</span> Dapper.Contrib.Extensions;
+
+<span class="text-zinc-500">// After (Tuxedo) -- same API, one-line change</span>
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Tuxedo.Contrib</span>;
+
+<span class="text-zinc-500">// All these work identically in both:</span>
+<span class="text-blue-400">connection</span>.<span class="text-green-400">Query</span>&lt;T&gt;(sql, parameters)
+<span class="text-blue-400">connection</span>.<span class="text-green-400">Execute</span>(sql, parameters)
+<span class="text-blue-400">connection</span>.<span class="text-green-400">Get</span>&lt;T&gt;(id)
+<span class="text-blue-400">connection</span>.<span class="text-green-400">Insert</span>(entity)
+<span class="text-blue-400">connection</span>.<span class="text-green-400">Update</span>(entity)
+<span class="text-blue-400">connection</span>.<span class="text-green-400">Delete</span>(entity)</code></pre>
+ </div>
+ </div>
+
+ <!-- Ecosystem -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Tuxedo Ecosystem</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-4 py-3">Package</th>
+ <th class="px-4 py-3">Version</th>
+ <th class="px-4 py-3">Purpose</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2 font-mono text-sm">Noundry.Tuxedo</td><td class="px-4 py-2">0.8.0</td><td class="px-4 py-2">Core ORM (Dapper replacement)</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Noundry.Tuxedo.Exceptions</td><td class="px-4 py-2">0.5.0</td><td class="px-4 py-2">Strongly-typed DB exceptions</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Noundry.Tuxedo.Auditor</td><td class="px-4 py-2">0.5.0</td><td class="px-4 py-2">Automatic CRUD audit logging</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Noundry.Tuxedo.Bowtie</td><td class="px-4 py-2">0.5.3</td><td class="px-4 py-2">Database migrations/DDL</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-sm">Noundry.Tuxedo.Cufflink</td><td class="px-4 py-2">0.6.0</td><td class="px-4 py-2">Fake data generation</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Related Packages -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Related Packages</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <a href="bowtie.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Bowtie</h3>
+ <p class="text-sm text-zinc-400">Attribute-based database migrations and schema synchronization.</p>
+ </a>
+ <a href="cufflink.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Cufflink</h3>
+ <p class="text-sm text-zinc-400">Fake data generation with Bogus for testing and seeding.</p>
+ </a>
+ <a href="connector.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Connector</h3>
+ <p class="text-sm text-zinc-400">HTTP API client library with authentication, caching, and rate limiting.</p>
+ </a>
+ <a href="slurp.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Slurp</h3>
+ <p class="text-sm text-zinc-400">High-performance CSV-to-database ingestion tool.</p>
+ </a>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

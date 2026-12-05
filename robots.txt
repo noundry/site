@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /templates/
+Disallow: /html-backup/
+Disallow: /thank-you.html
+
+Sitemap: https://noundry.com/sitemap.xml

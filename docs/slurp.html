@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.Slurp Documentation - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Slurp</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero Section -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center mb-4">
+ <div class="w-12 h-12 bg-sky-500/10 rounded-lg flex items-center justify-center text-sky-400 mr-4">
+ <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+ </div>
+ <div>
+ <h1 class="text-4xl font-bold text-white">Noundry.Slurp</h1>
+ <p class="text-lg text-zinc-400">High-Performance CSV-to-Database Ingestion</p>
+ </div>
+ </div>
+ <p class="text-zinc-500 mb-6 max-w-3xl">
+ A high-performance .NET library and CLI tool for ingesting CSV files into relational databases. Supports SQL Server, PostgreSQL, MySQL, and SQLite with automatic schema inference, intelligent indexing, bulk insert optimizations, and parallel processing capable of 100,000+ rows per second.
+ </p>
+ <div class="flex flex-wrap gap-4">
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400">
+ <pre><code>dotnet tool install --global Noundry.Slurp.Tool</code></pre>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400">
+ <pre><code>dotnet add package Noundry.Slurp</code></pre>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Feature Grid -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Key Features</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Automatic Schema Inference</h3>
+ <p class="text-sm text-zinc-400">Detects column types from CSV data samples: integers, decimals, booleans, dates, GUIDs, and strings with smart length sizing.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Intelligent Indexing</h3>
+ <p class="text-sm text-zinc-400">Automatically creates indexes based on column names (ID, email, date patterns) and data cardinality analysis.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Bulk Insert Optimizations</h3>
+ <p class="text-sm text-zinc-400">Uses provider-specific bulk APIs: PostgreSQL COPY BINARY, SqlBulkCopy, MySqlBulkCopy, and SQLite WAL mode.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Parallel Processing</h3>
+ <p class="text-sm text-zinc-400">Automatic parallelism for files over 10MB. Chunks the file and processes concurrently for maximum throughput.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Column Mapping & Overrides</h3>
+ <p class="text-sm text-zinc-400">Rename columns during import and override inferred types with explicit SQL types.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Progress Tracking</h3>
+ <p class="text-sm text-zinc-400">Real-time progress events with rows processed, percentage complete, and rows-per-second throughput.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- CLI Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CLI Quick Start</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-zinc-500"># Simplest: SQLite</span>
+slurp data.csv -p sqlite -d mydata.db
+
+<span class="text-zinc-500"># PostgreSQL</span>
+slurp orders.csv -p postgres -s localhost -d ecommerce -u admin --password secret
+
+<span class="text-zinc-500"># SQL Server with Windows Auth</span>
+slurp products.csv -p sqlserver -s .\SQLEXPRESS -d ProductDB
+
+<span class="text-zinc-500"># MySQL with custom port</span>
+slurp users.csv -p mysql -s localhost --port 3307 -d userdb -u root --password root
+
+<span class="text-zinc-500"># Custom table name and schema</span>
+slurp data.csv -p postgres -s localhost -d mydb -t imported_data --schema staging
+
+<span class="text-zinc-500"># Drop and recreate table</span>
+slurp fresh_data.csv -p sqlite -d app.db --drop
+
+<span class="text-zinc-500"># Skip indexes for faster initial load</span>
+slurp bulk_import.csv -p sqlserver -d analytics --no-indexes
+
+<span class="text-zinc-500"># Semicolon-delimited European file</span>
+slurp european_data.csv -p postgres -d mydb --delimiter ";"</code></pre>
+ </div>
+ </div>
+
+ <!-- CLI Options -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">CLI Options</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-3 py-2">Option</th>
+ <th class="px-3 py-2">Alias</th>
+ <th class="px-3 py-2">Description</th>
+ <th class="px-3 py-2">Default</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-3 py-2 font-mono text-xs">--provider</td><td class="px-3 py-2 font-mono text-xs">-p</td><td class="px-3 py-2">Database provider</td><td class="px-3 py-2">Required</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--server</td><td class="px-3 py-2 font-mono text-xs">-s</td><td class="px-3 py-2">Server hostname/IP</td><td class="px-3 py-2">localhost</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--database</td><td class="px-3 py-2 font-mono text-xs">-d</td><td class="px-3 py-2">Database name (or file path for SQLite)</td><td class="px-3 py-2">-</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--table</td><td class="px-3 py-2 font-mono text-xs">-t</td><td class="px-3 py-2">Target table name</td><td class="px-3 py-2">CSV filename</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--schema</td><td class="px-3 py-2"></td><td class="px-3 py-2">Database schema</td><td class="px-3 py-2">Provider default</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--username</td><td class="px-3 py-2 font-mono text-xs">-u</td><td class="px-3 py-2">Database username</td><td class="px-3 py-2">-</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--password</td><td class="px-3 py-2"></td><td class="px-3 py-2">Database password</td><td class="px-3 py-2">-</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--batch-size</td><td class="px-3 py-2 font-mono text-xs">-b</td><td class="px-3 py-2">Rows per batch for bulk insert</td><td class="px-3 py-2">10000</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--delimiter</td><td class="px-3 py-2"></td><td class="px-3 py-2">CSV delimiter character</td><td class="px-3 py-2">,</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--drop</td><td class="px-3 py-2"></td><td class="px-3 py-2">Drop table if exists before creating</td><td class="px-3 py-2">false</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--no-indexes</td><td class="px-3 py-2"></td><td class="px-3 py-2">Skip automatic index creation</td><td class="px-3 py-2">false</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--no-parallel</td><td class="px-3 py-2"></td><td class="px-3 py-2">Disable parallel processing</td><td class="px-3 py-2">false</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--config</td><td class="px-3 py-2 font-mono text-xs">-c</td><td class="px-3 py-2">Configuration JSON file path</td><td class="px-3 py-2">-</td></tr>
+ <tr><td class="px-3 py-2 font-mono text-xs">--timeout</td><td class="px-3 py-2"></td><td class="px-3 py-2">Command timeout in seconds</td><td class="px-3 py-2">300</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Library Usage -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Library Usage</h2>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Basic Ingestion</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Slurp</span>;
+<span class="text-purple-400">using</span> <span class="text-yellow-400">Noundry.Slurp.Configuration</span>;
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">config</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">SlurpConfiguration</span>
+{
+ Provider = <span class="text-orange-400">"postgres"</span>,
+ Server = <span class="text-orange-400">"localhost"</span>,
+ Port = <span class="text-orange-400">5432</span>,
+ Database = <span class="text-orange-400">"mydb"</span>,
+ Username = <span class="text-orange-400">"user"</span>,
+ Password = <span class="text-orange-400">"pass"</span>,
+ TableName = <span class="text-orange-400">"imported_data"</span>,
+ BatchSize = <span class="text-orange-400">10000</span>,
+ Parallel = <span class="text-purple-400">true</span>,
+ CreateIndexes = <span class="text-purple-400">true</span>
+};
+
+<span class="text-purple-400">using var</span> <span class="text-blue-400">engine</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">SlurpEngine</span>(<span class="text-blue-400">config</span>);
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">engine</span>.<span class="text-green-400">IngestAsync</span>(<span class="text-orange-400">"data.csv"</span>);
+
+<span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"Inserted {result.RowsInserted:N0} rows in {result.Duration.TotalSeconds:F2}s"</span>);
+<span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"Speed: {result.RowsPerSecond:N0} rows/sec"</span>);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">With Progress Tracking</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-6">
+ <pre><code><span class="text-purple-400">using var</span> <span class="text-blue-400">engine</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">SlurpEngine</span>(<span class="text-blue-400">config</span>);
+
+<span class="text-blue-400">engine</span>.ProgressChanged += (<span class="text-blue-400">sender</span>, <span class="text-blue-400">e</span>) =>
+{
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"Progress: {e.PercentComplete:F1}% - {e.RowsProcessed:N0}/{e.TotalRows:N0}"</span>);
+};
+
+<span class="text-blue-400">engine</span>.StatusChanged += (<span class="text-blue-400">sender</span>, <span class="text-blue-400">message</span>) =>
+{
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"Status: {message}"</span>);
+};
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-purple-400">await</span> <span class="text-blue-400">engine</span>.<span class="text-green-400">IngestAsync</span>(<span class="text-orange-400">"customers.csv"</span>, <span class="text-yellow-400">CancellationToken</span>.None);
+
+<span class="text-purple-400">if</span> (<span class="text-blue-400">result</span>.Success)
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"Table created: {result.TableCreated}, Indexes: {result.IndexesCreated}"</span>);
+<span class="text-purple-400">else</span>
+ <span class="text-yellow-400">Console</span>.<span class="text-green-400">WriteLine</span>($<span class="text-orange-400">"Error: {result.ErrorMessage}"</span>);</code></pre>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3">Column Mappings & Type Overrides</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">config</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">SlurpConfiguration</span>
+{
+ Provider = <span class="text-orange-400">"sqlserver"</span>,
+ Server = <span class="text-orange-400">"localhost"</span>,
+ Database = <span class="text-orange-400">"ImportDB"</span>,
+ TableName = <span class="text-orange-400">"products"</span>,
+
+ <span class="text-zinc-500">// Rename columns during import</span>
+ ColumnMappings = <span class="text-purple-400">new</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-purple-400">string</span>, <span class="text-purple-400">string</span>&gt;
+ {
+ { <span class="text-orange-400">"Product Name"</span>, <span class="text-orange-400">"product_name"</span> },
+ { <span class="text-orange-400">"Unit Price"</span>, <span class="text-orange-400">"unit_price"</span> },
+ { <span class="text-orange-400">"Stock Qty"</span>, <span class="text-orange-400">"stock_quantity"</span> }
+ },
+
+ <span class="text-zinc-500">// Override inferred types</span>
+ ColumnTypes = <span class="text-purple-400">new</span> <span class="text-yellow-400">Dictionary</span>&lt;<span class="text-purple-400">string</span>, <span class="text-purple-400">string</span>&gt;
+ {
+ { <span class="text-orange-400">"product_id"</span>, <span class="text-orange-400">"BIGINT"</span> },
+ { <span class="text-orange-400">"unit_price"</span>, <span class="text-orange-400">"DECIMAL"</span> },
+ { <span class="text-orange-400">"is_active"</span>, <span class="text-orange-400">"BOOLEAN"</span> }
+ }
+};</code></pre>
+ </div>
+ </div>
+
+ <!-- Schema Inference -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Schema Inference</h2>
+ <p class="text-zinc-500 mb-4">Slurp analyzes sample rows and detects column types in priority order:</p>
+ <div class="overflow-x-auto mb-6">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-3 py-2">Priority</th>
+ <th class="px-3 py-2">Type</th>
+ <th class="px-3 py-2">Detection Rule</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-3 py-2">1</td><td class="px-3 py-2 font-mono text-xs">Boolean</td><td class="px-3 py-2">true/false (case-insensitive)</td></tr>
+ <tr><td class="px-3 py-2">2-4</td><td class="px-3 py-2 font-mono text-xs">TinyInt/SmallInt/Int</td><td class="px-3 py-2">Parses as byte/short/int range</td></tr>
+ <tr><td class="px-3 py-2">5</td><td class="px-3 py-2 font-mono text-xs">BigInt</td><td class="px-3 py-2">Parses as long</td></tr>
+ <tr><td class="px-3 py-2">6</td><td class="px-3 py-2 font-mono text-xs">Decimal/Float</td><td class="px-3 py-2">Numeric with decimal places</td></tr>
+ <tr><td class="px-3 py-2">7</td><td class="px-3 py-2 font-mono text-xs">Guid</td><td class="px-3 py-2">UUID format match</td></tr>
+ <tr><td class="px-3 py-2">8</td><td class="px-3 py-2 font-mono text-xs">DateTime/Date</td><td class="px-3 py-2">Parseable date (with/without time component)</td></tr>
+ <tr><td class="px-3 py-2">9</td><td class="px-3 py-2 font-mono text-xs">Time</td><td class="px-3 py-2">Time-only values</td></tr>
+ <tr><td class="px-3 py-2">10</td><td class="px-3 py-2 font-mono text-xs">String</td><td class="px-3 py-2">Default fallback with smart length sizing</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Intelligent Indexing -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Intelligent Indexing</h2>
+ <p class="text-zinc-500 mb-4">Slurp automatically creates indexes based on column analysis:</p>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Primary Key Detection</h3>
+ <p class="text-sm text-zinc-400">Column named "id" with 100% unique values is marked as PRIMARY KEY.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">ID/Key Column Patterns</h3>
+ <p class="text-sm text-zinc-400">Columns ending with _id, _key, _code are automatically indexed.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Semantic Detection</h3>
+ <p class="text-sm text-zinc-400">Columns containing "email", "phone", "date", "created", "updated" get indexed.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Cardinality Analysis</h3>
+ <p class="text-sm text-zinc-400">High cardinality (>95% unique) columns get unique constraints. Low cardinality (&lt;10%) columns get filter indexes.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Configuration File -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Configuration File</h2>
+ <p class="text-zinc-500 mb-4">Create a JSON configuration file for reusable settings. Command-line arguments override file values.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto mb-4">
+ <pre><code>{
+ <span class="text-blue-400">"provider"</span>: <span class="text-orange-400">"postgres"</span>,
+ <span class="text-blue-400">"server"</span>: <span class="text-orange-400">"db.example.com"</span>,
+ <span class="text-blue-400">"port"</span>: <span class="text-orange-400">5432</span>,
+ <span class="text-blue-400">"database"</span>: <span class="text-orange-400">"production"</span>,
+ <span class="text-blue-400">"username"</span>: <span class="text-orange-400">"app_user"</span>,
+ <span class="text-blue-400">"password"</span>: <span class="text-orange-400">"${DB_PASSWORD}"</span>,
+ <span class="text-blue-400">"schema"</span>: <span class="text-orange-400">"imports"</span>,
+ <span class="text-blue-400">"batchSize"</span>: <span class="text-orange-400">10000</span>,
+ <span class="text-blue-400">"createIndexes"</span>: <span class="text-purple-400">true</span>,
+ <span class="text-blue-400">"dropTableIfExists"</span>: <span class="text-purple-400">false</span>,
+ <span class="text-blue-400">"parallel"</span>: <span class="text-purple-400">true</span>,
+ <span class="text-blue-400">"timeout"</span>: <span class="text-orange-400">600</span>,
+ <span class="text-blue-400">"columnMappings"</span>: {
+ <span class="text-blue-400">"Original Column Name"</span>: <span class="text-orange-400">"new_column_name"</span>
+ },
+ <span class="text-blue-400">"columnTypes"</span>: {
+ <span class="text-blue-400">"id"</span>: <span class="text-orange-400">"BIGINT"</span>,
+ <span class="text-blue-400">"amount"</span>: <span class="text-orange-400">"DECIMAL"</span>
+ }
+}</code></pre>
+ </div>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>slurp data.csv -c config.json</code></pre>
+ </div>
+ </div>
+
+ <!-- Bulk Insert Details -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Bulk Insert by Provider</h2>
+ <div class="space-y-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">PostgreSQL (Fastest)</h3>
+ <p class="text-sm text-zinc-400">Uses <code>COPY BINARY</code> protocol via NpgsqlBinaryImporter for maximum throughput.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">SQL Server</h3>
+ <p class="text-sm text-zinc-400">Uses <code>SqlBulkCopy</code> with automatic column mappings. Supports Windows and SQL authentication.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">MySQL</h3>
+ <p class="text-sm text-zinc-400">Uses <code>MySqlBulkCopy</code> with configurable batch sizes and InnoDB engine.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">SQLite</h3>
+ <p class="text-sm text-zinc-400">Parameterized INSERT within transactions with WAL mode, synchronous OFF, and memory temp store for optimized writes.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Performance Tuning -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Performance Tuning</h2>
+ <div class="overflow-x-auto mb-4">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-4 py-3">Scenario</th>
+ <th class="px-4 py-3">Recommended Batch Size</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-4 py-2">Small files (&lt;10K rows)</td><td class="px-4 py-2">1,000 - 5,000</td></tr>
+ <tr><td class="px-4 py-2">Medium files (10K-1M rows)</td><td class="px-4 py-2">10,000 (default)</td></tr>
+ <tr><td class="px-4 py-2">Large files (&gt;1M rows)</td><td class="px-4 py-2">10,000 - 25,000</td></tr>
+ <tr><td class="px-4 py-2">Network latency / Memory constrained</td><td class="px-4 py-2">5,000</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Tips</h3>
+ <ul class="text-sm text-zinc-400 space-y-1 list-disc list-inside">
+ <li>Disable indexes for initial load (<code>--no-indexes</code>), then create them separately</li>
+ <li>Use <code>--drop</code> instead of manual cleanup for re-imports</li>
+ <li>Increase timeout for large files: <code>--timeout 600</code></li>
+ <li>Use <code>--no-parallel</code> if row order matters</li>
+ <li>Use SQLite for testing -- fastest setup, no server required</li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Supported Type Overrides -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Supported Type Overrides</h2>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm text-left">
+ <thead class="text-xs uppercase bg-white/[0.03] text-zinc-400">
+ <tr>
+ <th class="px-4 py-3">Type Name</th>
+ <th class="px-4 py-3">Aliases</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-4 py-2 font-mono text-xs">STRING</td><td class="px-4 py-2">TEXT, VARCHAR, NVARCHAR, CHAR</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">INTEGER</td><td class="px-4 py-2">INT, INT32</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">BIGINT</td><td class="px-4 py-2">INT64, LONG</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">DECIMAL</td><td class="px-4 py-2">NUMERIC, MONEY</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">BOOLEAN</td><td class="px-4 py-2">BIT, BOOL</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">DATETIME</td><td class="px-4 py-2">TIMESTAMP, DATETIME2</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">GUID</td><td class="px-4 py-2">UNIQUEIDENTIFIER, UUID</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">JSON</td><td class="px-4 py-2">JSONB</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Related Packages -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Related Packages</h2>
+ <div class="grid md:grid-cols-2 gap-4">
+ <a href="tuxedo.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Tuxedo</h3>
+ <p class="text-sm text-zinc-400">Core ORM for querying the data you import with Slurp.</p>
+ </a>
+ <a href="cufflink.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Cufflink</h3>
+ <p class="text-sm text-zinc-400">Generate fake data for testing instead of importing CSVs.</p>
+ </a>
+ <a href="bowtie.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Tuxedo.Bowtie</h3>
+ <p class="text-sm text-zinc-400">Attribute-based database migrations for schema management.</p>
+ </a>
+ <a href="connector.html" class="block bg-white/[0.03] rounded-lg p-4 hover:bg-white/[0.06] transition-colors">
+ <h3 class="font-semibold text-indigo-400 mb-1">Noundry.Connector</h3>
+ <p class="text-sm text-zinc-400">HTTP API client for fetching data from APIs before importing.</p>
+ </a>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>

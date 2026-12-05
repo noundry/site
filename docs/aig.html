@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+ <title>Noundry.AIG - AI Gateway - Noundry</title>
+ <%= head %>
+</head>
+<body class="bg-zinc-950 text-zinc-300 antialiased">
+ <%= header %>
+
+ <!-- Breadcrumb -->
+ <div class="pt-20 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <nav class="flex items-center text-sm text-zinc-500 py-4">
+ <a href="../docs.html" class="hover:text-indigo-400">Docs</a>
+ <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+ <span class="text-white">Noundry.AIG</span>
+ </nav>
+ </div>
+ </div>
+
+ <!-- Hero with gradient -->
+ <section class="pb-12 bg-zinc-950">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h1 class="text-4xl font-bold mb-4">Noundry.AIG - AI Gateway</h1>
+ <p class="text-xl text-zinc-400 mb-6">Unified AI Gateway for .NET -- access OpenAI, Anthropic, Google Gemini, and more through a single, consistent API with automatic failover, streaming, and prompt chaining.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code>$ dotnet add package Noundry.AIG.Client</code></pre>
+ </div>
+ </div>
+ </section>
+
+ <!-- Main Content -->
+ <section class="py-12">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+ <!-- Overview -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Overview</h2>
+ <p class="text-zinc-400 mb-4">
+ Noundry AI Gateway (AIG) is a production-ready .NET multi-provider AI gateway. It provides a unified interface for OpenAI, Anthropic, Google Gemini, and any OpenAI-compatible endpoint. The gateway is available as a hosted BYOK (Bring Your Own Key) service at <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">https://api.noundry.ai</code> or can be self-hosted.
+ </p>
+ <div class="grid md:grid-cols-2 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Multi-Provider Routing</h3>
+ <p class="text-sm text-zinc-400">Single API for OpenAI, Anthropic, Google, Nebius, Together AI, Groq, Ollama, and LM Studio.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Provider Fallback</h3>
+ <p class="text-sm text-zinc-400">Automatic failover using the <code class="text-xs bg-white/[0.06] px-1 rounded">order</code> parameter. First successful provider wins.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Streaming Support</h3>
+ <p class="text-sm text-zinc-400">Real-time SSE-based streaming from all providers via <code class="text-xs bg-white/[0.06] px-1 rounded">IAsyncEnumerable</code>.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Chain Prompting</h3>
+ <p class="text-sm text-zinc-400">Sequential prompts where each step's output feeds into the next input automatically.</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">TOON Serialization</h3>
+ <p class="text-sm text-zinc-400">Convert DataTable, DataSet, and collections to token-efficient TOON format (~40% token savings).</p>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4">
+ <h3 class="font-semibold text-white mb-2">Built-in Analytics</h3>
+ <p class="text-sm text-zinc-400">SQLite-based request logging via Noundry Tuxedo with usage statistics endpoints.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Architecture -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Architecture</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500">Noundry.AIG/</span>
+<span class="text-zinc-500">src/</span>
+ <span class="text-blue-400">Noundry.AIG.Core</span> <span class="text-zinc-500"># Models, interfaces, extensions</span>
+ <span class="text-blue-400">Noundry.AIG.Providers</span> <span class="text-zinc-500"># OpenAI, Anthropic, Google implementations</span>
+ <span class="text-blue-400">Noundry.AIG.Client</span> <span class="text-zinc-500"># Client library (NuGet package)</span>
+ <span class="text-blue-400">Noundry.AIG.Api</span> <span class="text-zinc-500"># ASP.NET Core Web API</span></code></pre>
+ </div>
+ <p class="text-sm text-zinc-400 mt-4">Design patterns: Factory (<code class="text-xs bg-white/[0.05] px-1 rounded">ProviderFactory</code>), Builder (<code class="text-xs bg-white/[0.05] px-1 rounded">PromptBuilder</code>), Strategy (<code class="text-xs bg-white/[0.05] px-1 rounded">IAiProvider</code>), Repository (<code class="text-xs bg-white/[0.05] px-1 rounded">IAnalyticsRepository</code>).</p>
+ </div>
+
+ <!-- Quick Start -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Quick Start</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> Noundry.AIG.Client;
+<span class="text-purple-400">using</span> Noundry.AIG.Client.Builders;
+<span class="text-purple-400">using</span> Noundry.AIG.Client.Configuration;
+<span class="text-purple-400">using</span> Noundry.AIG.Core.Extensions;
+<span class="text-purple-400">using</span> Noundry.AIG.Core.Models;
+<span class="text-purple-400">using</span> Noundry.AIG.Providers;
+
+<span class="text-zinc-500">// Configure the client</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">options</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">AigClientOptions</span>
+{
+ UseLocalProviders = <span class="text-orange-400">true</span>,
+ EnableRetries = <span class="text-orange-400">true</span>,
+ MaxRetries = <span class="text-orange-400">3</span>,
+ ProviderConfigs = <span class="text-purple-400">new</span> Dictionary&lt;<span class="text-yellow-400">string</span>, <span class="text-yellow-400">ProviderConfig</span>&gt;
+ {
+ [<span class="text-orange-400">"openai"</span>] = <span class="text-purple-400">new</span> <span class="text-yellow-400">ProviderConfig</span>
+ {
+ ApiKey = Environment.<span class="text-green-400">GetEnvironmentVariable</span>(<span class="text-orange-400">"OPENAI_API_KEY"</span>)
+ },
+ [<span class="text-orange-400">"anthropic"</span>] = <span class="text-purple-400">new</span> <span class="text-yellow-400">ProviderConfig</span>
+ {
+ ApiKey = Environment.<span class="text-green-400">GetEnvironmentVariable</span>(<span class="text-orange-400">"ANTHROPIC_API_KEY"</span>),
+ ApiVersionHeaderValue = <span class="text-orange-400">"2023-06-01"</span>
+ }
+ }
+};
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">aigClient</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">AigClient</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">ProviderFactory</span>(httpClientFactory), options);
+
+<span class="text-zinc-500">// Send a request</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">prompt</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">WithModel</span>(<span class="text-orange-400">"openai/gpt-4"</span>)
+ .<span class="text-green-400">WithTemperature</span>(<span class="text-orange-400">0.7f</span>)
+ .<span class="text-green-400">AddSystemMessage</span>(<span class="text-orange-400">"You are a helpful assistant."</span>)
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">"Explain quantum computing."</span>)
+ .<span class="text-green-400">Build</span>();
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">response</span> = <span class="text-purple-400">await</span> aigClient.<span class="text-green-400">SendAsync</span>(prompt);
+Console.<span class="text-green-400">WriteLine</span>(response.<span class="text-green-400">GetTextContent</span>());</code></pre>
+ </div>
+ </div>
+
+ <!-- Model String Format -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Model String Format</h2>
+ <p class="text-zinc-400 mb-4">Models use the format <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">{provider}/{model}</code>. The provider prefix routes the request to the correct API.</p>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm border border-white/10 rounded-lg">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-2 text-left text-white">Provider</th>
+ <th class="px-4 py-2 text-left text-white">Example Models</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5">
+ <tr><td class="px-4 py-2"><code class="text-orange-400">openai</code></td><td class="px-4 py-2 text-zinc-400"><code>openai/gpt-4</code>, <code>openai/gpt-4-turbo</code>, <code>openai/gpt-3.5-turbo</code></td></tr>
+ <tr><td class="px-4 py-2"><code class="text-orange-400">anthropic</code></td><td class="px-4 py-2 text-zinc-400"><code>anthropic/claude-sonnet-4</code>, <code>anthropic/claude-3-opus</code>, <code>anthropic/claude-3-haiku</code></td></tr>
+ <tr><td class="px-4 py-2"><code class="text-orange-400">google</code></td><td class="px-4 py-2 text-zinc-400"><code>google/gemini-pro</code>, <code>google/gemini-pro-vision</code></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p class="text-sm text-zinc-400 mt-4">Custom OpenAI-compatible endpoints (Nebius, Together AI, Groq, Ollama, LM Studio) are also supported by configuring a custom <code class="text-xs bg-white/[0.05] px-1 rounded">ApiEndpoint</code> on the provider config.</p>
+ </div>
+
+ <!-- PromptBuilder API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">PromptBuilder API</h2>
+ <p class="text-zinc-400 mb-4">The fluent <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">PromptBuilder</code> constructs <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">AiRequest</code> objects with type-safe configuration.</p>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Method Reference</h3>
+ <div class="overflow-x-auto">
+ <table class="w-full text-sm border border-white/10 rounded-lg">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-2 text-left text-white">Method</th>
+ <th class="px-4 py-2 text-left text-white">Description</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithModel</span>(string)</td><td class="px-4 py-2">Set single model in "provider/model" format</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithModels</span>(params string[])</td><td class="px-4 py-2">Set multiple models for fallback</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">AddSystemMessage</span>(string)</td><td class="px-4 py-2">Add system prompt message</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">AddUserMessage</span>(string)</td><td class="px-4 py-2">Add user message</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">AddAssistantMessage</span>(string)</td><td class="px-4 py-2">Add assistant message (multi-turn)</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithTemperature</span>(float)</td><td class="px-4 py-2">0.0 (deterministic) to 2.0 (creative)</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithMaxTokens</span>(int)</td><td class="px-4 py-2">Maximum tokens to generate</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithStreaming</span>(bool)</td><td class="px-4 py-2">Enable/disable streaming</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithTopP</span>(float)</td><td class="px-4 py-2">Top-p nucleus sampling (0.0 to 1.0)</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">WithStopSequences</span>(params string[])</td><td class="px-4 py-2">Set stop sequences</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs"><span class="text-green-400">Build</span>()</td><td class="px-4 py-2">Build the AiRequest object</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 class="text-lg font-semibold text-white mb-3 mt-6">Multi-Turn Conversation</h3>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">request</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">WithModel</span>(<span class="text-orange-400">"anthropic/claude-sonnet-4"</span>)
+ .<span class="text-green-400">AddSystemMessage</span>(<span class="text-orange-400">"You are a creative storyteller."</span>)
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">"Start a story about a robot."</span>)
+ .<span class="text-green-400">AddAssistantMessage</span>(<span class="text-orange-400">"In a world of circuits and steel..."</span>)
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">"What happens next?"</span>)
+ .<span class="text-green-400">Build</span>();</code></pre>
+ </div>
+ </div>
+
+ <!-- ChainPromptBuilder -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">ChainPromptBuilder</h2>
+ <p class="text-zinc-400 mb-4">Chain multiple AI calls where each step's output feeds into the next. Each step can use a different model.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">chain</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">ChainPromptBuilder</span>()
+ .<span class="text-green-400">WithDefaultModel</span>(<span class="text-orange-400">"anthropic/claude-sonnet-4"</span>)
+ .<span class="text-green-400">AddStep</span>(<span class="text-orange-400">"Generate Idea"</span>, _ =&gt;
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">"Give me a random creative writing topic."</span>))
+ .<span class="text-green-400">AddStep</span>(<span class="text-orange-400">"Write Content"</span>, previousOutput =&gt;
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">$"Write a short paragraph about: {previousOutput}"</span>))
+ .<span class="text-green-400">AddStep</span>(<span class="text-orange-400">"Translate"</span>, previousOutput =&gt;
+ <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">WithModel</span>(<span class="text-orange-400">"openai/gpt-4"</span>)
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">$"Translate to Spanish:\n{previousOutput}"</span>));
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">result</span> = <span class="text-purple-400">await</span> chain.<span class="text-green-400">ExecuteAsync</span>(aigClient);
+
+<span class="text-purple-400">if</span> (result.Success)
+{
+ Console.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"Final output: {result.FinalOutput}"</span>);
+ <span class="text-zinc-500">// Access individual step results</span>
+ <span class="text-purple-400">foreach</span> (<span class="text-purple-400">var</span> step <span class="text-purple-400">in</span> result.Steps)
+ Console.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"{step.StepName}: {step.Output}"</span>);
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Multi-Provider Fallback -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Multi-Provider Fallback</h2>
+ <p class="text-zinc-400 mb-4">Try multiple providers in order until one succeeds. Useful for high-availability scenarios.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">prompt</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">WithModels</span>(
+ <span class="text-orange-400">"openai/gpt-4"</span>,
+ <span class="text-orange-400">"anthropic/claude-sonnet-4"</span>,
+ <span class="text-orange-400">"google/gemini-pro"</span>
+ )
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">"Generate a story idea."</span>)
+ .<span class="text-green-400">Build</span>();
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">response</span> = <span class="text-purple-400">await</span> aigClient.<span class="text-green-400">SendMultiAsync</span>(prompt);
+
+<span class="text-purple-400">if</span> (response.HasSuccess)
+{
+ Console.<span class="text-green-400">WriteLine</span>(<span class="text-orange-400">$"Response from: {response.FirstSuccess.Provider}"</span>);
+ Console.<span class="text-green-400">WriteLine</span>(response.FirstSuccess.<span class="text-green-400">GetTextContent</span>());
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- Streaming -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Streaming</h2>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">var</span> <span class="text-blue-400">prompt</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">PromptBuilder</span>()
+ .<span class="text-green-400">WithModel</span>(<span class="text-orange-400">"openai/gpt-4"</span>)
+ .<span class="text-green-400">WithStreaming</span>(<span class="text-orange-400">true</span>)
+ .<span class="text-green-400">AddUserMessage</span>(<span class="text-orange-400">"Write a poem about nature."</span>)
+ .<span class="text-green-400">Build</span>();
+
+<span class="text-purple-400">await foreach</span> (<span class="text-purple-400">var</span> <span class="text-blue-400">chunk</span> <span class="text-purple-400">in</span> aigClient.<span class="text-green-400">SendStreamAsync</span>(prompt))
+{
+ Console.<span class="text-green-400">Write</span>(chunk.<span class="text-green-400">GetTextContent</span>());
+}</code></pre>
+ </div>
+ </div>
+
+ <!-- TOON Serialization -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">TOON Serialization</h2>
+ <p class="text-zinc-400 mb-4">Convert data structures to TOON (Token-Oriented Object Notation) format for efficient LLM consumption. TOON reduces token usage by ~40% compared to JSON while maintaining data fidelity.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-purple-400">using</span> Noundry.AIG.Core.Extensions;
+
+<span class="text-zinc-500">// DataTable to TOON</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">table</span> = <span class="text-purple-400">new</span> <span class="text-yellow-400">DataTable</span>(<span class="text-orange-400">"sales"</span>);
+table.Columns.<span class="text-green-400">Add</span>(<span class="text-orange-400">"product"</span>, <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">string</span>));
+table.Columns.<span class="text-green-400">Add</span>(<span class="text-orange-400">"qty"</span>, <span class="text-purple-400">typeof</span>(<span class="text-yellow-400">int</span>));
+table.Rows.<span class="text-green-400">Add</span>(<span class="text-orange-400">"Widget"</span>, <span class="text-orange-400">10</span>);
+
+<span class="text-purple-400">var</span> <span class="text-blue-400">toonData</span> = table.<span class="text-green-400">ToToon</span>();
+<span class="text-zinc-500">// Output: sales[1]{product,qty}:</span>
+<span class="text-zinc-500">// Widget,10</span>
+
+<span class="text-zinc-500">// Collection to TOON</span>
+<span class="text-purple-400">var</span> <span class="text-blue-400">users</span> = <span class="text-purple-400">new</span> List&lt;<span class="text-yellow-400">User</span>&gt; { <span class="text-purple-400">new</span> { Id = <span class="text-orange-400">1</span>, Name = <span class="text-orange-400">"Alice"</span> } };
+<span class="text-purple-400">var</span> <span class="text-blue-400">toon</span> = users.<span class="text-green-400">ToToon</span>(<span class="text-purple-400">new</span> <span class="text-yellow-400">ToonOptions</span> { RootName = <span class="text-orange-400">"users"</span> });</code></pre>
+ </div>
+ </div>
+
+ <!-- Hosted API -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Hosted API</h2>
+ <p class="text-zinc-400 mb-4">The AI Gateway is deployed at <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">https://api.noundry.ai</code> as a BYOK service. You provide your own provider API keys via the <code class="bg-white/[0.05] px-2 py-1 rounded text-sm">X-API-KEY</code> header.</p>
+ <div class="bg-zinc-900 rounded-lg p-4 font-mono text-sm text-zinc-400 overflow-x-auto">
+ <pre><code><span class="text-zinc-500"># Simple request via cURL</span>
+curl -X POST <span class="text-orange-400">"https://api.noundry.ai/v1/chat/completions"</span> \
+ -H <span class="text-orange-400">"Authorization: Bearer YOUR_GATEWAY_KEY"</span> \
+ -H <span class="text-orange-400">"X-API-KEY: Bearer YOUR_OPENAI_KEY"</span> \
+ -H <span class="text-orange-400">"Content-Type: application/json"</span> \
+ -d '{
+ <span class="text-green-400">"model"</span>: <span class="text-orange-400">"openai/gpt-4"</span>,
+ <span class="text-green-400">"messages"</span>: [{<span class="text-green-400">"role"</span>: <span class="text-orange-400">"user"</span>, <span class="text-green-400">"content"</span>: <span class="text-orange-400">"Hello!"</span>}]
+ }'</code></pre>
+ </div>
+ <div class="overflow-x-auto mt-4">
+ <table class="w-full text-sm border border-white/10 rounded-lg">
+ <thead class="bg-white/[0.03]">
+ <tr>
+ <th class="px-4 py-2 text-left text-white">Endpoint</th>
+ <th class="px-4 py-2 text-left text-white">Method</th>
+ <th class="px-4 py-2 text-left text-white">Description</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/5 text-zinc-400">
+ <tr><td class="px-4 py-2 font-mono text-xs">/v1/chat/completions</td><td class="px-4 py-2">POST</td><td class="px-4 py-2">Chat completion request</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">/v1/analytics/logs</td><td class="px-4 py-2">GET</td><td class="px-4 py-2">Request logs</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">/v1/analytics/usage</td><td class="px-4 py-2">GET</td><td class="px-4 py-2">Usage statistics</td></tr>
+ <tr><td class="px-4 py-2 font-mono text-xs">/health</td><td class="px-4 py-2">GET</td><td class="px-4 py-2">Health check (no auth)</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+
+ <!-- Supported Providers -->
+ <div class="mb-12">
+ <h2 class="text-2xl font-bold text-white mb-4">Supported Providers</h2>
+ <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+ <div class="bg-white/[0.03] rounded-lg p-4 text-center">
+ <div class="font-semibold text-white">OpenAI</div>
+ <div class="text-sm text-zinc-500">GPT-4, GPT-3.5</div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 text-center">
+ <div class="font-semibold text-white">Anthropic</div>
+ <div class="text-sm text-zinc-500">Claude 4, 3.5</div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 text-center">
+ <div class="font-semibold text-white">Google</div>
+ <div class="text-sm text-zinc-500">Gemini Pro</div>
+ </div>
+ <div class="bg-white/[0.03] rounded-lg p-4 text-center">
+ <div class="font-semibold text-white">Extensible</div>
+ <div class="text-sm text-zinc-500">Add your own</div>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- Related Packages -->
+ <section class="py-12 bg-white/[0.03]">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+ <h2 class="text-2xl font-bold mb-6">Related Packages</h2>
+ <div class="grid md:grid-cols-3 gap-4">
+ <a href="mcp.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">NoundryMCP</h3>
+ <p class="text-sm text-zinc-400">MCP server for AI-assisted development</p>
+ </a>
+ <a href="tuxedo.html" class="block bg-zinc-950 rounded-lg p-4 border border-white/10 hover:border-indigo-500/30 transition-colors">
+ <h3 class="font-semibold text-white">Tuxedo</h3>
+ <p class="text-sm text-zinc-400">ORM used for analytics storage</p>
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <%= footer %>
+</body>
+</html>
